@@ -8,28 +8,49 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 | Metric | Unit | Domain | Definition | Limitations | Observations loaded |
 |---|---|---|---|---|---|
-| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 1,716 |
-| **Change in establishments** (`establishment-growth`) | percent | economic | Percentage change in the number of establishments between two reference years of the same program. | Only valid within a single statistical program. | 2 |
-| **Change in value of shipments** (`value-of-shipments-growth`) | percent | economic | Percentage change in nominal value of shipments between two Economic Census years. | Not adjusted for price changes. | 1 |
-| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 1,835 |
-| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Economic Census and County Business Patterns counts differ; never mix them in one trend. | 1,720 |
-| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 944 |
-| **Value of shipments** (`value-of-shipments`) | USD | economic | Net selling values, f.o.b. plant, of all products shipped plus miscellaneous receipts. | Nominal dollars; not adjusted for price changes. Includes duplication where one plant's output is another's input. | 4 |
-| **TRI on-site air releases** (`tri-air-releases`) | pounds | environmental | Fugitive plus stack air emissions reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI on-site surface water discharges** (`tri-water-releases`) | pounds | environmental | Discharges to streams or water bodies reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste disposed of or released** (`tri-waste-released`) | pounds | environmental | Quantity disposed of or otherwise released (section 8.1). | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **TRI production-related waste recycled** (`tri-waste-recycled`) | pounds | environmental | Quantity recycled on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste treated** (`tri-waste-treated`) | pounds | environmental | Quantity treated on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI production-related waste used for energy recovery** (`tri-waste-energy-recovery`) | pounds | environmental | Quantity combusted for energy recovery on- and off-site. | Production-related waste managed, not released. | 295 |
-| **TRI reporting facilities** (`tri-reporting-facilities`) | facilities | environmental | Number of distinct facilities with primary NAICS 325 that filed at least one TRI form for the reporting year. | Only facilities meeting TRI thresholds report. | 295 |
-| **TRI total on- and off-site releases** (`tri-total-releases`) | pounds | environmental | Total on-site and off-site disposal or other releases reported to TRI. | Not a measure of exposure, toxicity, harm or violation. | 295 |
-| **Chemicals reported to CDR** (`cdr-chemicals-reported`) | chemicals | production | Number of chemical substances reported by manufacturers and importers in a Chemical Data Reporting cycle. | Not a count of all chemicals in commerce; reflects reporting thresholds and exemptions. | 2 |
-| **Fertilizer nutrient agricultural use** (`fertilizer-agricultural-use`) | tonnes of nutrient | production | Nutrients applied in agriculture, in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient production** (`fertilizer-production`) | tonnes of nutrient | production | Domestic production of fertilizer expressed as tonnes of nutrient (N, P2O5 or K2O). | May be estimated or imputed (see flag). | 192 |
-| **Export value** (`trade-exports-value`) | USD | trade | Total value of U.S. exports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
-| **Fertilizer nutrient exports** (`fertilizer-exports`) | tonnes of nutrient | trade | Export quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Fertilizer nutrient imports** (`fertilizer-imports`) | tonnes of nutrient | trade | Import quantity of fertilizer in tonnes of nutrient. | May be estimated or imputed (see flag). | 192 |
-| **Import value (general imports)** (`trade-imports-value`) | USD | trade | Total value of U.S. general imports of goods classified to the industry's products. | Nominal dollars; product-based classification. | none — shown as unavailable |
+| **Annual payroll** (`annual-payroll`) | USD | economic | Total annual wages, salaries, bonuses and other compensation paid to employees. | Nominal dollars of the reference year. May include noise infusion. | 3,900 |
+| **Average retail price of electricity** (`electricity-retail-price`) | cents per kWh | economic | Average revenue per kilowatthour sold to ultimate customers, by sector, including taxes. | Nominal; averages hide wide state and utility variation. | 584 |
+| **Crude oil price** (`crude-oil-price`) | USD per barrel | economic | Crude oil domestic first purchase price, import costs and refiner acquisition cost. | Nominal dollars. | 632 |
+| **Employment** (`employment`) | employees | economic | Paid employees. In CBP this is employment during the pay period including March 12; in CES it is a monthly sample-based estimate. | CBP values may include noise infusion (see noise flag). CES values in thousands are converted to persons. | 4,612 |
+| **Energy consumption per real dollar of GDP** (`energy-intensity-gdp`) | thousand Btu per chained 2017 USD | economic | Total primary energy consumption divided by real GDP (chained 2017 dollars). | Reflects economic structure as well as efficiency. | 77 |
+| **Energy expenditures as share of GDP** (`energy-expenditures-share-gdp`) | percent | economic | Total energy expenditures as a percentage of gross domestic product. | Published with a lag. | 77 |
+| **Establishments** (`establishments`) | establishments | economic | Number of single physical locations where business is conducted or services or industrial operations are performed. A company may operate many establishments. | Programs differ; never mix them in one trend. | 3,900 |
+| **Natural gas price** (`natural-gas-price`) | USD per thousand cubic feet | economic | Natural gas prices at the wellhead, citygate and delivered to residential, commercial, industrial and electric power consumers. | Nominal dollars; wellhead series discontinued after 2012. | 942 |
+| **Producer price index** (`producer-price-index`) | index | economic | Measure of average change over time in selling prices received by domestic producers. | Index base differs by series; compare changes, not levels. | 815 |
+| **Retail motor fuel price** (`retail-fuel-price`) | USD per gallon | economic | U.S. city average retail price of gasoline and on-highway diesel, including taxes. | Nominal dollars, including taxes. | 477 |
+| **State average energy price** (`state-average-energy-price`) | USD per million Btu | economic | Average price of energy (all end uses, or electricity) per million Btu. | Nominal dollars per million Btu, not per kWh. | 2,080 |
+| **State energy consumption per dollar of real GDP** (`state-energy-intensity-gdp`) | thousand Btu per chained 2017 USD | economic | Total energy consumption divided by real state GDP. | Reflects economic structure as well as efficiency. | 1,040 |
+| **State energy expenditures** (`state-energy-expenditures`) | million USD | economic | Total end-use energy expenditures in the state. | Nominal dollars. | 1,040 |
+| **Total energy expenditures** (`energy-expenditures`) | million USD | economic | Total U.S. end-use energy expenditures. | Nominal dollars; annual series published with a lag. | 77 |
+| **Energy-related CO2 emissions** (`energy-co2-emissions`) | million metric tons CO2 | environmental | Carbon dioxide emissions from energy consumption, by fuel. | Energy-related CO2 only; excludes other greenhouse gases and non-energy CO2. | 395 |
+| **Battery energy storage capacity** (`battery-energy-capacity`) | MWh | production | Nameplate energy capacity of operating battery storage generators. | Not every battery reports energy capacity; the total may be understated. | 43 |
+| **Coal supply** (`coal-supply`) | thousand short tons | production | Coal production, imports, exports and consumption. | Tonnage, not heat content. | 308 |
+| **Electricity net generation** (`electricity-net-generation`) | million kWh | production | Electricity generated, minus the electricity used by the generating station itself, by energy source, all sectors. | Excludes most small-scale (behind-the-meter) solar, which EIA estimates separately. | 1,884 |
+| **Electricity retail sales and end use** (`electricity-retail-sales`) | million kWh | production | Electricity sold to ultimate customers by sector, direct use, and total end use. | Retail sales exclude on-site generation consumed directly (shown separately as direct use). | 539 |
+| **Electricity supply and disposition** (`electricity-supply-balance`) | billion kWh | production | Net generation by sector, imports, exports and transmission and distribution losses and unaccounted for. | Losses include unaccounted-for electricity. | 462 |
+| **Energy consumption by end-use sector** (`sector-energy-consumption`) | trillion Btu | production | Energy consumed by the residential, commercial, industrial, transportation and electric power sectors, by source, including electricity sales and allocated electrical system losses. | Electrical system losses are allocated to end-use sectors in proportion to their electricity use. | 4,004 |
+| **Mean reported reactor power level** (`reactor-mean-power-level`) | percent | production | Average of all listed units' reported power as percent of licensed thermal power. | Unweighted: a small and a large unit count equally. Thermal, not electrical. | 364 |
+| **Natural gas supply** (`natural-gas-supply`) | billion cubic feet | production | Gross withdrawals, marketed and dry production, imports, exports and consumption of natural gas. | Volumes at standard conditions; heat content varies. | 462 |
+| **Nuclear capacity factor** (`nuclear-capacity-factor`) | percent | production | Actual net generation as a percentage of the maximum possible at net summer capacity. | Summer capacity basis can push values above 100 percent in cold months. | 149 |
+| **Nuclear net summer capacity** (`nuclear-net-summer-capacity`) | million kW | production | Net summer generating capacity of operable nuclear units. | Summer rating. | 69 |
+| **Nuclear share of electricity net generation** (`nuclear-share-of-generation`) | percent | production | Nuclear net generation as a percentage of total net generation. | Share of utility-scale generation. | 69 |
+| **Operable nuclear generating units** (`nuclear-operable-units`) | units | production | Number of nuclear generating units holding a full-power operating licence (or equivalent) at the end of the period. | A unit can be operable while in an outage. | 69 |
+| **Operating generating capacity** (`operating-generating-capacity`) | MW | production | Net summer capacity of operating generators, by technology group. | Preliminary monthly data; capacity is not generation. | 521 |
+| **Petroleum supply** (`petroleum-supply`) | thousand barrels per day | production | Crude oil and natural gas liquids production, biofuel production, imports, exports and products supplied. | Products supplied approximates consumption. | 616 |
+| **Planned generating capacity** (`planned-generating-capacity`) | MW | production | Net summer capacity of generators reported as planned (not yet operating), by technology group. | Plans change; many planned projects are delayed or cancelled. | 244 |
+| **Plants with operating generators** (`operating-generating-plants`) | plants | production | Number of distinct plants with at least one operating generator of the technology group. | A plant with several technologies is counted once per technology. | 521 |
+| **Plants with planned generators** (`planned-generating-plants`) | plants | production | Number of distinct plants with at least one planned generator of the technology group. | Plans change. | 244 |
+| **Power reactor units in the NRC daily report** (`reactor-units-reported`) | units | production | Number of commercial power reactor units listed in the NRC daily status report. | Includes units in outages. | 364 |
+| **Primary energy consumption** (`primary-energy-consumption`) | quadrillion Btu | production | Total primary energy consumed in the United States, by source. | Btu conversion conventions as above; petroleum excludes biofuels, which are counted in biomass. | 385 |
+| **Primary energy consumption per capita** (`energy-consumption-per-capita`) | million Btu | production | Total primary energy consumption divided by resident population. | Btu conventions as for primary energy. | 77 |
+| **Primary energy production** (`primary-energy-production`) | quadrillion Btu | production | Energy produced domestically from primary sources (fossil fuels, nuclear and renewables), expressed in British thermal units. | Non-combustible renewables and nuclear are converted to Btu using EIA's conventions (MER Appendix E). | 1,413 |
+| **Reactor units reported at zero power** (`reactor-units-at-zero`) | units | production | Number of listed units reported at 0 percent power on the day. | Does not distinguish refuelling, forced outage or extended shutdown. | 364 |
+| **Renewable energy production and consumption** (`renewable-energy`) | trillion Btu | production | Production and consumption of wood, waste, biofuels, hydro, geothermal, solar and wind energy. | Btu conversion conventions for non-combustible renewables. | 847 |
+| **State energy consumption** (`state-energy-consumption`) | billion Btu | production | Energy consumed in the state, total and by sector or fuel. | Model-based annual estimates published with a lag. | 11,440 |
+| **State energy consumption per capita** (`state-energy-consumption-per-capita`) | million Btu | production | Total energy consumption divided by state resident population. | Industry-heavy states have high per-capita values regardless of household use. | 1,040 |
+| **State primary energy production** (`state-energy-production`) | billion Btu | production | Primary energy produced in the state, total and by fuel. | Excludes federal offshore production. | 5,200 |
+| **Energy exports** (`energy-exports`) | quadrillion Btu | trade | Exports of coal, natural gas, crude oil, petroleum products and electricity, in Btu. | Quantities, not values. | 539 |
+| **Energy imports** (`energy-imports`) | quadrillion Btu | trade | Imports of coal, natural gas, crude oil, petroleum products and electricity, in Btu. | Quantities, not values. | 539 |
 
 ## Controlled vocabularies
 
@@ -43,7 +64,7 @@ Each observation stores one value for one metric, entity, region and reporting p
 
 ### `audit_logs`
 
-_19 rows after seeding._
+_15 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -71,7 +92,7 @@ _56 rows after seeding._
 
 ### `industry_relationships`
 
-Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _128 rows after seeding._
+Sector- and industry-level relationships (cross-sector flows, value-chain links). Never site-level. _116 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -111,7 +132,7 @@ _6 rows after seeding._
 
 ### `metrics`
 
-_22 rows after seeding._
+_43 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -126,7 +147,7 @@ _22 rows after seeding._
 
 ### `research_publications`
 
-_106 rows after seeding._
+_123 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -164,7 +185,7 @@ _16 rows after seeding._
 
 ### `simulation_runs`
 
-_15 rows after seeding._
+_6 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -178,7 +199,7 @@ _15 rows after seeding._
 
 ### `sources`
 
-_76 rows after seeding._
+_158 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -193,7 +214,7 @@ _76 rows after seeding._
 
 ### `user_profiles`
 
-_0 rows after seeding._
+_1 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -239,7 +260,7 @@ _0 rows after seeding._
 
 ### `chemical_families`
 
-_21 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -259,7 +280,7 @@ _21 rows after seeding._
 
 ### `chemicals`
 
-_54 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -291,7 +312,7 @@ _54 rows after seeding._
 
 ### `datasets`
 
-_10 rows after seeding._
+_7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -307,7 +328,7 @@ _10 rows after seeding._
 
 ### `facility_types`
 
-Generic, educational facility *types*. There is deliberately no table of real facilities. _14 rows after seeding._
+Generic, educational facility *types*. There is deliberately no table of real facilities. _19 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -327,7 +348,7 @@ Generic, educational facility *types*. There is deliberately no table of real fa
 
 ### `guidance_topics`
 
-_38 rows after seeding._
+_41 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -368,7 +389,7 @@ _0 rows after seeding._
 
 ### `incidents`
 
-_12 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -392,7 +413,7 @@ _12 rows after seeding._
 
 ### `industries`
 
-A node of an official statistical classification (NAICS). _55 rows after seeding._
+A node of an official statistical classification (NAICS). _38 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -429,7 +450,7 @@ Broader ecosystem categories that are *not* NAICS 325 (storage, distribution, se
 
 ### `knowledge_graph_nodes`
 
-_546 rows after seeding._
+_560 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -445,7 +466,7 @@ _546 rows after seeding._
 
 ### `learning_courses`
 
-_24 rows after seeding._
+_20 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -466,7 +487,7 @@ _24 rows after seeding._
 
 ### `materials`
 
-Raw materials and feedstock categories. _16 rows after seeding._
+Raw materials and feedstock categories. _13 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -506,7 +527,7 @@ _0 rows after seeding._
 
 ### `organizations`
 
-_69 rows after seeding._
+_54 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -564,7 +585,7 @@ _0 rows after seeding._
 
 ### `regulatory_documents`
 
-_20 rows after seeding._
+_31 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -657,7 +678,7 @@ A shareable public collection: an ordered list of *public* application paths wit
 
 ### `security_controls`
 
-_49 rows after seeding._
+_58 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -677,7 +698,7 @@ _49 rows after seeding._
 
 ### `segments`
 
-Editorial industry segment profiles (fertilizers, petrochemicals, industrial gases...). _6 rows after seeding._
+Editorial segment profiles: the subsectors of the active sector (for Energy: electricity, petroleum, natural gas...). _8 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -697,7 +718,7 @@ Editorial industry segment profiles (fertilizers, petrochemicals, industrial gas
 
 ### `simulation_models`
 
-_4 rows after seeding._
+_7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -717,7 +738,7 @@ _4 rows after seeding._
 
 ### `technologies`
 
-_29 rows after seeding._
+_35 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -737,7 +758,7 @@ _29 rows after seeding._
 
 ### `threat_categories`
 
-_13 rows after seeding._
+_16 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -757,7 +778,7 @@ _13 rows after seeding._
 
 ### `user_sessions`
 
-_0 rows after seeding._
+_1 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -784,7 +805,7 @@ _0 rows after seeding._
 
 ### `chemical_identifiers`
 
-_152 rows after seeding._
+_0 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -796,7 +817,7 @@ _152 rows after seeding._
 
 ### `dataset_versions`
 
-An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _8 rows after seeding._
+An immutable snapshot of a dataset. New retrievals add versions; they never overwrite old ones. _7 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -815,7 +836,7 @@ An immutable snapshot of a dataset. New retrievals add versions; they never over
 
 ### `incident_lessons`
 
-_36 rows after seeding._
+_49 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -828,7 +849,7 @@ _36 rows after seeding._
 
 ### `industry_classifications`
 
-Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _49 rows after seeding._
+Crosswalk from an ecosystem category (or industry) to codes in official classification systems. _31 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -842,7 +863,7 @@ Crosswalk from an ecosystem category (or industry) to codes in official classifi
 
 ### `knowledge_graph_edges`
 
-_2,625 rows after seeding._
+_3,850 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -864,7 +885,7 @@ _2,625 rows after seeding._
 
 ### `learning_modules`
 
-_57 rows after seeding._
+_79 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -879,7 +900,7 @@ _57 rows after seeding._
 
 ### `quizzes`
 
-One multiple-choice question belonging to a course. _116 rows after seeding._
+One multiple-choice question belonging to a course. _100 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -893,7 +914,7 @@ One multiple-choice question belonging to a course. _116 rows after seeding._
 
 ### `regulatory_versions`
 
-_52 rows after seeding._
+_64 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|
@@ -906,7 +927,7 @@ _52 rows after seeding._
 
 ### `statistical_observations`
 
-One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _9,352 rows after seeding._
+One number, with its own reporting period and provenance. A NULL value means *missing*, not zero. _53,424 rows after seeding._
 
 | Column | Type | Null | Key |
 |---|---|---|---|

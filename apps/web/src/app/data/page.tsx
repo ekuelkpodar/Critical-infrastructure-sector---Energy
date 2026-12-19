@@ -13,7 +13,7 @@ const CLASS: Record<string, string> = {
 const STEP: Record<string, string> = {
   "Source discovery": "Sources are registered with publisher, licence and access method before any data is fetched.", Ingestion: "Adapters download from the official endpoint with rate limits and retries, and record a checksum.",
   Validation: "Rows are checked against the data dictionary: known metric, permitted geography, unit, sign, duplicates, and missing-versus-suppressed.", Normalization: "Units, periods, NAICS codes and state codes are standardised.",
-  Aggregation: "Facility-level reports (TRI) are summed to state and nation in memory; facility attributes are never stored.", "Disclosure review": "Small cells are suppressed and source suppression is preserved.",
+  Aggregation: "Generator-level (EIA-860M) and unit-level (NRC) records are summed to state or nation in memory; plant and unit attributes are never stored.", "Disclosure review": "Small cells are suppressed and source suppression is preserved.",
   "Entity resolution": "Observations are matched to registered industries, nutrients and regions.", Storage: "Each load creates an immutable dataset version; earlier observations are never overwritten.",
   Review: "New versions enter a review queue with a quality report.", Publication: "Only an administrator can publish; only published, public-classified records reach the site, search, graph, exports and assistant.",
 };

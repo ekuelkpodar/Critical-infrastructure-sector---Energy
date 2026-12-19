@@ -33,7 +33,9 @@ export function AtlasExplorer() {
   if (opts.error || !opts.data) return <ErrorState message={opts.error ?? "No layers available"} onRetry={opts.reload} />;
   const allLayers = [...opts.data.layers, ...(cbp ? opts.data.derived : [])];
   if (!allLayers.length) return <EmptyState title="No geographic data is loaded">Run the ingestion commands in the README to load state-level statistics.</EmptyState>;
-  const groups = [["economic", "Economy"], ["environmental", "Environment (TRI)"]] as const;
+  // One option group per domain the API returns, so a new layer domain can never be silently hidden.
+  const DOMAIN_LABEL: Record<string, string> = { production: "Energy production, consumption and capacity", economic: "Economy and prices", environmental: "Environment" };
+  const groups = [...new Set(allLayers.map((l) => l.domain))].map((dom) => [dom, DOMAIN_LABEL[dom] ?? dom.charAt(0).toUpperCase() + dom.slice(1)] as const);
 
   function exportCsv() {
     if (!data.data) return;
@@ -119,7 +121,7 @@ export function AtlasExplorer() {
       )}
 
       <Callout title="Disclosure controls on this map">
-        {opts.data.geography} Values the source withholds stay withheld, and generator-inventory cells built from fewer than three generators are suppressed by the Atlas. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
+        {opts.data.geography} Values the source withholds stay withheld, and generator-inventory cells backed by fewer than three plants are suppressed by the Atlas. Layers planned but not yet available: {opts.data.planned_layers.join("; ")}.
       </Callout>
     </div>
   );

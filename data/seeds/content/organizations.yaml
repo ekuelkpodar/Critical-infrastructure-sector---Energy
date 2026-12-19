@@ -169,7 +169,7 @@ items:
     safety_commitments: The NRC's mission is protecting public health and safety and the environment and promoting the common defense and security in civilian uses of nuclear material.
     educational_resources:
     - https://www.nrc.gov/
-    - https://www.nrc.gov/security/domestic/phys-protect/cyber-security.html
+    - https://www.nrc.gov/facilities-safety/cybersecurity
   sources: [nrc, nrc-cyber]
   related: [segment:nuclear-power, regulation:nrc-10-cfr-73-54, regulation:nrc-10-cfr-50, sector:nuclear, safety:nuclear-safety-culture]
   last_verified: 2026-12-19

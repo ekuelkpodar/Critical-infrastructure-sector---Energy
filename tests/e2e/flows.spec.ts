@@ -33,6 +33,7 @@ test("energy flow explorer draws published flows and changes year through the UR
 
 test("atlas state selection is reflected in a shareable URL", async ({ page }) => {
   await page.goto("/atlas");
+  await expect(page.locator('optgroup[label^="Energy production"] option').first()).toBeAttached();   // energy layers are selectable
   await page.getByRole("row", { name: /Texas/ }).first().getByRole("button").first().click().catch(async () => { await page.getByText("Texas").first().click(); });
   await expect(page).toHaveURL(/48|TX/);
   await expect(page.getByText(/facility\s+locations/i).first()).toBeVisible();

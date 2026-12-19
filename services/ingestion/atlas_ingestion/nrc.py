@@ -14,7 +14,7 @@ from sector_core.settings import get_settings
 
 from .core import ObservationRecord, Snapshot, download, http_client, sha256_file
 
-URL = "https://www.nrc.gov/reading-rm/doc-collections/event-status/reactor-status/powerreactorstatusforlast365days.txt"
+URL = "https://www.nrc.gov/documents-reports/document-collections/events-reports-associated-with/power-reactor-status-reports/PowerReactorStatusForLast365Days.txt"
 
 
 def parse_nrc(text: str) -> list[ObservationRecord]:
