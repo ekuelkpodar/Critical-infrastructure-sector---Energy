@@ -1,0 +1,870 @@
+table: threat_categories
+sources:
+  - {slug: nist-ir-8323, name: "NIST IR 8323 Rev. 1, Foundational PNT Profile: Applying the Cybersecurity Framework for the Responsible Use of Positioning, Navigation, and Timing (PNT) Services", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ir/8323/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fbi-ic3, name: Internet Crime Complaint Center (IC3), publisher: Federal Bureau of Investigation, url: "https://www.ic3.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ai-rmf, name: "AI Risk Management Framework (AI RMF 1.0)", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/ai-risk-management-framework", license: U.S. Government work (public domain), access_method: manual}
+items:
+  - slug: ransomware
+    name: Ransomware
+    category: Extortion and disruption
+    summary: Ransomware is malicious software that makes systems or data unusable, usually by encrypting them, so criminals can demand payment. In the energy sector, even an attack confined to business IT can interrupt fuel or power delivery if operations depend on those systems.
+    details:
+      business_consequences:
+        - Loss of billing, scheduling, trading and customer systems
+        - Precautionary shutdown of pipelines or plants when operators cannot confirm that OT is unaffected or cannot bill and track deliveries
+        - Downstream fuel shortages, price spikes and public concern when supply is interrupted
+        - Exposure of employee, customer and operational information when data is stolen before encryption
+        - Regulatory notifications, investigations, recovery costs and reputational harm
+      defensive_principles:
+        - Design operations so that OT can keep running, or be shut down and restarted safely, without business IT
+        - Map which operational processes depend on IT and plan workarounds in advance
+        - Limit how far an intrusion can spread through segmentation and least privilege
+        - Make recovery dependable through backups an intruder cannot reach
+        - Decide in advance who has authority to isolate networks or halt operations
+      prevention:
+        - Require multifactor authentication for remote access, email and privileged accounts
+        - Remediate known exploited vulnerabilities on internet-facing systems promptly
+        - Segment IT from OT and restrict the connections between them
+        - Remove unused accounts, especially legacy remote-access accounts
+        - Train staff to recognise and report phishing
+      detection:
+        - Centralise logs and alert on unusual authentication and administrative activity
+        - Monitor for large-scale file changes, data staging and unusual outbound transfers
+        - Watch the IT/OT boundary for traffic that does not match approved flows
+        - Use endpoint protection capable of flagging suspicious behaviour where operationally suitable
+      incident_response:
+        - Activate the incident response plan and establish clear leadership early
+        - Involve operations, safety and control room staff in any decision that affects OT
+        - Report promptly to CISA, the FBI and the E-ISAC, and meet TSA, NERC, DOE (OE-417) and other notification duties that apply
+        - Preserve evidence and engage legal, insurance and specialist responders as planned
+        - Coordinate public communication with government partners when supply is affected
+      recovery:
+        - Restore from offline, tested backups in a priority order agreed beforehand
+        - Rebuild or verify systems before reconnecting them to OT
+        - Reset credentials that may have been exposed
+        - Restart operations under normal operating and safety procedures, with extra monitoring
+        - Review lessons learned and update plans and dependency maps
+      workforce_education:
+        - Recognising and reporting suspicious messages and system behaviour
+        - What to do, and not do, when a ransom note or unusual lockout appears
+        - Manual and fallback procedures for scheduling, metering and dispatch
+      guidance:
+        - CISA StopRansomware Guide
+        - CISA and FBI public reporting on the 2021 Colonial Pipeline ransomware incident
+        - TSA pipeline security directives
+        - NERC CIP standards and DOE C2M2
+        - NIST SP 800-61 incident response recommendations
+    sources: [cisa-stopransomware, cisa-colonial, tsa-pipeline, nist-sp-800-61, doe-oe-417]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - threat:service-disruption
+      - incident:colonial-pipeline-ransomware-2021
+      - technology:enterprise-it-systems
+      - technology:pipeline-scada-and-leak-detection
+      - "MITIGATED_BY control:offline-backups"
+      - "MITIGATED_BY control:it-ot-segmentation"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:incident-response-plans"
+      - "MITIGATED_BY control:restoration-testing"
+      - "MITIGATED_BY control:manual-operations-readiness"
+      - "MITIGATED_BY control:information-sharing-e-isac"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-19
+
+  - slug: phishing
+    name: Phishing
+    category: Social engineering
+    summary: Phishing uses deceptive emails, texts, calls or websites to trick people into revealing credentials, opening harmful files or taking actions such as changing payment details. It remains one of the most common ways intrusions into utilities begin.
+    details:
+      business_consequences:
+        - Stolen credentials that open the way to further intrusion, including toward operational networks
+        - Malware introduced onto business systems
+        - Fraudulent payments or changes to supplier bank details
+        - Exposure of customer data or sensitive grid and pipeline information
+      defensive_principles:
+        - Assume some messages will get through and limit what a single compromised account can reach
+        - Make reporting easy and reward it
+        - Protect high-risk roles such as control room engineers, administrators and finance staff with extra safeguards
+      prevention:
+        - Use phishing-resistant multifactor authentication where possible
+        - Filter email and web content and flag external senders
+        - Verify payment and bank-detail changes through a separate, known channel
+        - Separate engineering and OT workstations from email and general web browsing
+      detection:
+        - Provide a simple report button and triage reports quickly
+        - Alert on logins from unusual locations or devices
+        - Monitor for new mailbox forwarding rules and unusual mailbox access
+      incident_response:
+        - Reset affected credentials and revoke active sessions
+        - Search for and remove related messages across the organisation
+        - Check whether compromised accounts had OT or remote access and review that activity
+      recovery:
+        - Restore any altered accounts and payment records
+        - Share indicators with the E-ISAC and peers
+        - Use real examples, anonymised, in future training
+      workforce_education:
+        - Recognising pressure, urgency and impersonation cues
+        - Never approving unexpected multifactor prompts
+        - How and where to report quickly without fear of blame
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0
+        - NERC CIP security awareness requirements
+    sources: [cisa-cpg, nist-csf-2, nerc-cip]
+    related:
+      - threat:credential-compromise
+      - threat:ransomware
+      - threat:ai-social-engineering
+      - technology:enterprise-it-systems
+      - "MITIGATED_BY control:security-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:endpoint-protection"
+      - "MITIGATED_BY control:incident-escalation"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: credential-compromise
+    name: Credential compromise
+    category: Identity
+    summary: Credential compromise is the theft or misuse of usernames, passwords, keys or tokens. With valid credentials an intruder can look like a legitimate user, which makes detection harder and can provide a route toward control systems.
+    details:
+      business_consequences:
+        - Unauthorised access to business, market and operational systems
+        - Intrusions that persist undetected because activity looks legitimate
+        - Misuse of vendor or remote-access accounts to reach OT
+        - Investigation and credential reset costs across many systems
+      defensive_principles:
+        - Treat identity as a primary security boundary
+        - Grant only the access each role needs, for only as long as needed
+        - Keep OT identities separate from corporate identities where practical
+      prevention:
+        - Enforce multifactor authentication, prioritising remote and privileged access
+        - Use privileged access management for administrator and engineering accounts
+        - Remove default and shared accounts and disable accounts promptly when people leave
+        - Review access to BES cyber systems and pipeline OT periodically
+      detection:
+        - Alert on impossible travel, unusual hours and new device logins
+        - Monitor use of privileged and service accounts
+        - Watch for credentials used across the IT/OT boundary in unexpected ways
+      incident_response:
+        - Disable or reset affected accounts and revoke tokens and keys
+        - Determine what the account accessed and whether OT was reached
+        - Escalate to operations if engineering or control accounts are involved
+      recovery:
+        - Reissue credentials and keys under controlled procedures
+        - Tighten access reviews and remove unnecessary privileges found during investigation
+      workforce_education:
+        - Using password managers and unique passwords
+        - Recognising and rejecting unexpected multifactor prompts
+        - Protecting engineering credentials and portable devices
+      guidance:
+        - NERC CIP access management requirements
+        - TSA pipeline security directives on access control
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - DOE C2M2 identity and access management domain
+    sources: [nerc-cip, tsa-pipeline, cisa-cpg, doe-c2m2]
+    related:
+      - threat:phishing
+      - threat:unauthorized-remote-access
+      - threat:state-sponsored-prepositioning
+      - technology:enterprise-it-systems
+      - technology:process-historian
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:periodic-access-reviews"
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: insider-threats
+    name: Insider threats
+    category: People
+    summary: An insider threat is the risk that someone with authorised access, such as an employee, contractor or vendor, misuses it, deliberately or by mistake, in a way that harms safety, reliability or security.
+    details:
+      business_consequences:
+        - Sabotage or unsafe changes to control systems or protection settings
+        - Theft of sensitive grid, pipeline or plant information
+        - Accidental outages caused by errors made with privileged access
+        - Loss of trust and costly investigations
+      defensive_principles:
+        - Combine personnel security, access control and a supportive workplace culture
+        - Apply least privilege and separation of duties for critical functions
+        - Focus on behaviours and access patterns, not on profiling individuals
+      prevention:
+        - Conduct personnel risk assessments where required, such as under NERC CIP and NRC access authorisation rules
+        - Restrict and log privileged and engineering access
+        - Require two-person review for high-consequence changes
+        - Revoke access promptly when roles change or people leave
+      detection:
+        - Monitor for unusual data access, transfers and after-hours activity
+        - Compare installed configurations and settings against approved baselines
+        - Provide confidential channels for reporting concerns
+      incident_response:
+        - Involve human resources, legal and security together under a defined process
+        - Preserve evidence and protect the privacy of those involved
+        - Check and restore any affected settings or logic
+      recovery:
+        - Restore systems to known-good configurations
+        - Review access design and supervision arrangements
+      workforce_education:
+        - Recognising and reporting concerning behaviour respectfully
+        - Understanding why access is limited and logged
+        - Avoiding accidental insider incidents through procedure adherence
+      guidance:
+        - NERC CIP personnel and training requirements
+        - NRC access authorisation and insider mitigation programs
+        - CISA insider threat mitigation resources (see CISA ICS)
+    sources: [nerc-cip, nrc-cyber, cisa-ics]
+    related:
+      - threat:information-theft
+      - threat:cyber-physical
+      - technology:light-water-reactor
+      - technology:protective-relays
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:periodic-access-reviews"
+      - "MITIGATED_BY control:account-lifecycle-management"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "MITIGATED_BY control:engineering-change-management"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:nrc-10-cfr-73-54"
+    last_verified: 2026-12-19
+
+  - slug: third-party-compromise
+    name: Third-party and vendor compromise
+    category: Supply chain
+    summary: Energy companies depend on equipment manufacturers, integrators, service providers and aggregators, many with remote access or software running on critical systems. A compromise of one supplier can affect many utilities at once.
+    details:
+      business_consequences:
+        - Intrusion through trusted vendor remote access or support channels
+        - Simultaneous impact across many customers of a common supplier
+        - Loss of monitoring or control of fleets managed through vendor platforms, such as inverters or batteries
+        - Contractual disputes and complex, multi-party incident response
+      defensive_principles:
+        - Know which suppliers have access to what, and why
+        - Make security expectations part of procurement and contracts
+        - Treat vendor connections as untrusted until verified
+      prevention:
+        - Include security requirements in procurement, consistent with NERC CIP supply chain standards
+        - Require multifactor authentication and session controls for vendor remote access
+        - Limit vendor access to specific systems and time windows
+        - Assess critical suppliers and require notification of their security incidents
+      detection:
+        - Log and review vendor remote sessions
+        - Monitor vendor-managed devices and connections for unexpected behaviour
+        - Track supplier advisories and public reporting
+      incident_response:
+        - Suspend affected vendor connections quickly while maintaining safe operations
+        - Coordinate with the supplier and with the E-ISAC and CISA
+        - Assess exposure across all systems the supplier touches
+      recovery:
+        - Restore vendor access only after verification and with tighter controls
+        - Update supplier risk assessments and contracts
+      workforce_education:
+        - Procurement staff understanding security requirements
+        - Operations staff supervising vendor work and sessions
+      guidance:
+        - NERC CIP-013 supply chain risk management (part of NERC CIP)
+        - DOE CESER supply chain security programs
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [nerc-cip, doe-ceser, cisa-cpg]
+    related:
+      - threat:software-supply-chain
+      - threat:unauthorized-remote-access
+      - technology:derms
+      - technology:inverter-based-resources
+      - technology:cloud-and-remote-services
+      - "MITIGATED_BY control:supplier-governance"
+      - "MITIGATED_BY control:remote-access-control"
+      - "MITIGATED_BY control:secure-remote-access-architecture"
+      - "MITIGATED_BY control:centralized-security-logging"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: unauthorized-remote-access
+    name: Unauthorised remote access
+    category: Access
+    summary: Unauthorised remote access is the use of remote connections, such as VPNs, remote desktop tools or vendor support links, by people who should not have them, including to reach control systems at unstaffed sites.
+    details:
+      business_consequences:
+        - Direct interaction with SCADA, plant control or field devices from outside
+        - Unsafe or unexpected operation of equipment
+        - Loss of confidence in control system integrity, leading to precautionary shutdowns
+      defensive_principles:
+        - Allow remote access to OT only where needed, through a controlled, monitored path
+        - Make remote access to critical systems require deliberate approval
+        - Ensure local operators can always override or disconnect remote sessions
+      prevention:
+        - Route remote access through intermediate systems with multifactor authentication, as required for many BES cyber systems
+        - Inventory and remove unmanaged remote-access tools and connections
+        - Avoid exposing OT devices and interfaces directly to the internet
+        - Use time-limited, approved sessions for vendors
+      detection:
+        - Alert on remote sessions outside approved windows or from unexpected sources
+        - Monitor OT networks for new external connections
+        - Periodically check for internet-exposed OT assets owned by the organisation
+      incident_response:
+        - Terminate suspicious sessions and disable the access path
+        - Verify the state of affected equipment with operations staff
+        - Report to the E-ISAC, CISA and regulators as required
+      recovery:
+        - Restore approved configurations and logic
+        - Rebuild the remote access architecture if it was bypassed
+      workforce_education:
+        - Not installing unapproved remote-access tools
+        - Recognising and reporting unexpected screen activity
+      guidance:
+        - NERC CIP interactive remote access requirements
+        - TSA pipeline security directives
+        - CISA public reporting on 2015-2016 attacks on Ukraine's grid (remote access was a central lesson)
+        - NIST SP 800-82 Rev. 3
+    sources: [nerc-cip, tsa-pipeline, cisa-ukraine-2016, nist-sp-800-82r3]
+    related:
+      - threat:credential-compromise
+      - threat:third-party-compromise
+      - threat:cyber-physical
+      - incident:ukraine-grid-attacks-2015-2016
+      - technology:scada
+      - technology:rtu-plc
+      - technology:wind-turbine
+      - "MITIGATED_BY control:remote-access-control"
+      - "MITIGATED_BY control:remote-access-governance"
+      - "MITIGATED_BY control:secure-remote-access-architecture"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:electronic-security-perimeters"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: information-theft
+    name: Information theft and espionage
+    category: Data
+    summary: Information theft is the unauthorised collection of sensitive data, such as grid models, engineering drawings, customer data, market strategies or security plans, by criminals, competitors or foreign intelligence services.
+    details:
+      business_consequences:
+        - Exposure of critical energy infrastructure information that could aid future harm
+        - Privacy breaches involving customer usage and personal data
+        - Loss of commercial advantage in markets and technology
+        - Regulatory and legal consequences
+      defensive_principles:
+        - Identify and classify sensitive information, including critical energy infrastructure information
+        - Share sensitive details on a need-to-know basis
+        - Monitor where sensitive information is stored and moved
+      prevention:
+        - Apply access controls and encryption to sensitive repositories
+        - Protect BES cyber system information as required by NERC CIP
+        - Minimise sensitive detail in public filings and documents where permitted
+        - Control removable media and personal cloud services
+      detection:
+        - Monitor for unusual bulk downloads and outbound transfers
+        - Alert on access to sensitive repositories by unexpected accounts
+      incident_response:
+        - Contain access and determine what was taken
+        - Notify affected individuals and regulators as required
+        - Coordinate with law enforcement and the E-ISAC
+      recovery:
+        - Change plans or configurations whose details were exposed where practical
+        - Strengthen classification and handling procedures
+      workforce_education:
+        - Handling critical energy infrastructure information
+        - Recognising elicitation attempts, including at conferences and online
+      guidance:
+        - NERC CIP information protection requirements
+        - FERC critical energy/electric infrastructure information (CEII) rules (see FERC)
+        - NIST Cybersecurity Framework 2.0
+    sources: [nerc-cip, ferc, nist-csf-2]
+    related:
+      - threat:insider-threats
+      - threat:state-sponsored-prepositioning
+      - technology:process-historian
+      - technology:digital-twins
+      - technology:advanced-metering-infrastructure
+      - "MITIGATED_BY control:least-privilege"
+      - "MITIGATED_BY control:centralized-security-logging"
+      - "MITIGATED_BY control:behavioral-analytics"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: industrial-malware
+    name: Industrial control system malware
+    category: Operational technology
+    summary: ICS malware is malicious software built to interact with industrial control systems. Public government reporting on attacks against Ukraine's grid and on the PIPEDREAM toolset showed that such capabilities exist and can target energy equipment.
+    details:
+      business_consequences:
+        - Loss of control or visibility over substations, plants or pipelines
+        - Outages affecting customers and potentially wide areas
+        - Equipment damage and extended restoration if protection is affected
+        - Long investigations and reduced confidence in system integrity
+      defensive_principles:
+        - Know your OT assets and what normal looks like
+        - Make it hard to move from IT into OT and between OT zones
+        - Protect safety and protection systems as independent layers
+        - Be ready to operate manually and restore from known-good configurations
+      prevention:
+        - Segment OT and enforce electronic security perimeters
+        - Control engineering workstations, portable media and software installation
+        - Allow only approved software on critical OT hosts where feasible
+        - Apply tested, risk-based patching or compensating controls
+      detection:
+        - Monitor OT networks passively for unexpected protocols, commands and devices
+        - Compare controller logic and settings with known-good copies
+        - Use threat intelligence from CISA, DOE and the E-ISAC to tune monitoring
+      incident_response:
+        - Engage operations, engineering and safety staff immediately
+        - Isolate affected zones while maintaining safe operations or transitioning to manual control
+        - Report to CISA, the E-ISAC and regulators and seek specialist ICS support
+      recovery:
+        - Restore logic and configurations from verified offline backups
+        - Verify protection and safety functions before returning to normal operation
+        - Rebuild compromised engineering workstations
+      workforce_education:
+        - OT staff recognising abnormal system behaviour
+        - Portable media and laptop discipline in substations and plants
+      guidance:
+        - CISA advisory on PIPEDREAM (2022) and analysis of 2015-2016 Ukraine grid attacks
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+        - MITRE ATT&CK for ICS as a defensive reference
+    sources: [cisa-pipedream, cisa-ukraine-2016, nist-sp-800-82r3, mitre-attack-ics]
+    related:
+      - threat:cyber-physical
+      - threat:state-sponsored-prepositioning
+      - incident:pipedream-ics-tools-2022
+      - incident:ukraine-grid-attacks-2015-2016
+      - technology:rtu-plc
+      - technology:scada
+      - technology:safety-instrumented-systems
+      - technology:ot-network-monitoring
+      - "MITIGATED_BY control:industrial-network-monitoring"
+      - "MITIGATED_BY control:application-allowlisting"
+      - "MITIGATED_BY control:electronic-security-perimeters"
+      - "MITIGATED_BY control:safety-system-independence"
+      - "MITIGATED_BY control:offline-backups"
+      - "MITIGATED_BY control:manual-operations-readiness"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: software-supply-chain
+    name: Software supply chain compromise
+    category: Supply chain
+    summary: A software supply chain compromise occurs when malicious code or vulnerabilities enter through trusted software, firmware or updates, for example through a compromised vendor build or update channel.
+    details:
+      business_consequences:
+        - Malicious code distributed widely through legitimate updates
+        - Compromise of control system, inverter or monitoring software across a fleet
+        - Difficult, prolonged remediation that depends on suppliers
+      defensive_principles:
+        - Verify what you install and where it came from
+        - Limit the privileges and connectivity of software so a compromise has less reach
+        - Prefer suppliers with mature secure development practices
+      prevention:
+        - Verify software integrity and authenticity before installation, as required by NERC CIP for applicable systems
+        - Request software bills of materials and security information from suppliers
+        - Test updates in a representative environment before deployment to OT
+        - Maintain an approved software list
+      detection:
+        - Monitor for unexpected behaviour after updates
+        - Track supplier advisories and CISA alerts
+      incident_response:
+        - Identify every system running affected software
+        - Isolate or roll back where safe, coordinating with operations
+        - Coordinate with the supplier, CISA and the E-ISAC
+      recovery:
+        - Reinstall verified versions and validate system behaviour
+        - Update supplier risk assessments
+      workforce_education:
+        - Engineers following software verification procedures
+        - Procurement staff asking the right security questions
+      guidance:
+        - NERC CIP supply chain and configuration management requirements
+        - DOE CESER supply chain programs
+        - ISA/IEC 62443 secure development requirements
+    sources: [nerc-cip, doe-ceser, isa-62443]
+    related:
+      - threat:third-party-compromise
+      - technology:inverter-based-resources
+      - technology:grid-forming-inverter
+      - technology:derms
+      - technology:solar-photovoltaics
+      - "MITIGATED_BY control:approved-software-management"
+      - "MITIGATED_BY control:tested-software-updates"
+      - "MITIGATED_BY control:supplier-governance"
+      - "MITIGATED_BY control:configuration-management"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: misconfiguration
+    name: Misconfiguration and security hygiene gaps
+    category: Hygiene
+    summary: Many incidents exploit simple weaknesses, such as default passwords, unnecessary services, internet-exposed devices, incorrect settings or forgotten accounts, rather than sophisticated techniques.
+    details:
+      business_consequences:
+        - Easy entry points for intruders
+        - Outages caused by incorrect protection or control settings
+        - Audit findings and regulatory penalties
+      defensive_principles:
+        - Define secure baselines and keep systems aligned to them
+        - Make changes deliberately, reviewed and recorded
+        - Regularly verify rather than assume
+      prevention:
+        - Establish configuration baselines and monitor for deviations, as NERC CIP requires for applicable systems
+        - Change default credentials and disable unused ports and services
+        - Use engineering change management for protection and control settings
+        - Retire or isolate unsupported systems with compensating controls
+      detection:
+        - Run periodic configuration comparisons and vulnerability assessments safe for OT
+        - Check for organisation-owned assets exposed to the internet
+      incident_response:
+        - Correct the setting through controlled change procedures
+        - Determine whether the gap was used and investigate if so
+      recovery:
+        - Update baselines and procedures to prevent recurrence
+      workforce_education:
+        - Configuration discipline for engineers and administrators
+        - Why default settings and shortcuts create risk
+      guidance:
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NERC CIP configuration change management requirements
+        - NIST SP 800-82 Rev. 3
+    sources: [cisa-cpg, nerc-cip, nist-sp-800-82r3]
+    related:
+      - threat:unauthorized-remote-access
+      - technology:protective-relays
+      - technology:distribution-management-system
+      - technology:solar-photovoltaics
+      - technology:cloud-and-remote-services
+      - incident:southwest-blackout-2011
+      - "MITIGATED_BY control:secure-configuration-management"
+      - "MITIGATED_BY control:configuration-management"
+      - "MITIGATED_BY control:asset-inventory"
+      - "MITIGATED_BY control:protection-system-integrity"
+      - "MITIGATED_BY control:engineering-change-management"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: service-disruption
+    name: Service disruption and denial of service
+    category: Availability
+    summary: Service disruption covers attacks or failures that make systems or communications unavailable, such as denial-of-service attacks on websites and networks, or loss of telecom and cloud services that energy operations rely on.
+    details:
+      business_consequences:
+        - Customers unable to reach outage maps, payment or emergency information
+        - Loss of communications between control centers and field sites
+        - Disruption of market, scheduling and trading interfaces
+        - Reduced situational awareness during storms or emergencies
+      defensive_principles:
+        - Design critical communications with diversity and backups
+        - Separate public-facing services from operational systems
+        - Plan for operating through loss of services
+      prevention:
+        - Use upstream denial-of-service protection for public services
+        - Build path diversity into operational communications
+        - Maintain backup control centers and backup voice communications
+      detection:
+        - Monitor service availability and traffic levels
+        - Coordinate with providers on early warning
+      incident_response:
+        - Activate provider mitigation and failover arrangements
+        - Use alternate channels for customer and partner communication
+        - Report significant events through DOE OE-417 and to the E-ISAC as applicable
+      recovery:
+        - Restore services and review capacity and diversity
+      workforce_education:
+        - Operators using backup communications and procedures
+        - Customer service staff using alternate channels
+      guidance:
+        - NERC CIP and operating reliability standards on backup capability
+        - DOE OE-417 electric emergency incident and disturbance reporting
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [doe-oe-417, nerc-standards, cisa-cpg]
+    related:
+      - threat:ransomware
+      - threat:gps-and-timing-disruption
+      - technology:utility-communications-networks
+      - technology:energy-management-system
+      - technology:advanced-metering-infrastructure
+      - "MITIGATED_BY control:business-continuity"
+      - "MITIGATED_BY control:communications-planning"
+      - "MITIGATED_BY control:manual-operations-readiness"
+      - "MITIGATED_BY control:controlled-communication"
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: ai-social-engineering
+    name: AI-enabled social engineering
+    category: Social engineering
+    summary: Generative AI makes it easier to produce convincing phishing messages, cloned voices and fake video that impersonate executives, colleagues or vendors, raising the risk of fraud and unauthorised actions.
+    details:
+      business_consequences:
+        - Fraudulent payments or bank-detail changes authorised after realistic impersonation
+        - Credentials or access granted to impostors posing as staff or vendors
+        - Misinformation during emergencies, such as fake outage or safety notices
+      defensive_principles:
+        - Do not rely on voice, video or writing style alone to confirm identity
+        - Require verification through independent channels for high-risk requests
+        - Prepare to correct misinformation quickly through trusted channels
+      prevention:
+        - Set call-back and two-person approval rules for payments, access and operational changes
+        - Use phishing-resistant authentication so stolen passwords are less useful
+        - Agree verification procedures with key vendors and partners
+      detection:
+        - Encourage staff to pause and report unusual requests, even from senior people
+        - Monitor for impersonation of the organisation's brand and executives
+      incident_response:
+        - Stop and reverse any fraudulent transactions or access changes
+        - Report to the FBI IC3 and share with the E-ISAC
+        - Issue corrections through official channels if public misinformation spreads
+      recovery:
+        - Update verification procedures and training based on what happened
+      workforce_education:
+        - Awareness that voices and videos can be faked
+        - Permission to challenge and verify, regardless of seniority
+      guidance:
+        - FBI IC3 public service announcements on criminal use of generative AI
+        - NIST AI Risk Management Framework
+        - CISA Cross-Sector Cybersecurity Performance Goals
+    sources: [fbi-ic3, nist-ai-rmf, cisa-cpg]
+    related:
+      - threat:phishing
+      - threat:credential-compromise
+      - technology:ai-for-grid-operations
+      - technology:enterprise-it-systems
+      - "MITIGATED_BY control:security-training"
+      - "MITIGATED_BY control:multifactor-authentication"
+      - "MITIGATED_BY control:human-oversight"
+      - "MITIGATED_BY control:communications-planning"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: cyber-physical
+    name: Cyber-physical consequences
+    category: Operational technology
+    summary: Cyber-physical risk is the possibility that a cyber incident produces physical effects, such as outages, equipment damage, releases or safety hazards, because digital systems control physical energy infrastructure.
+    details:
+      business_consequences:
+        - Customer outages and fuel supply interruptions
+        - Damage to long-lead equipment such as large transformers or turbines
+        - Safety and environmental consequences at plants and pipelines
+        - Extended restoration and significant public impact
+      defensive_principles:
+        - Engineer systems so that a cyber failure cannot directly cause a dangerous outcome
+        - Maintain independent protection and safety layers, including non-digital ones where appropriate
+        - Coordinate cybersecurity with process safety and reliability engineering
+        - Practise operating and restoring manually
+      prevention:
+        - Keep protection and safety systems independent and tightly change-controlled
+        - Identify the highest-consequence functions and protect them first (consequence-driven approaches)
+        - Segment OT and restrict remote access
+      detection:
+        - Monitor process and electrical behaviour alongside network activity
+        - Investigate unexplained operations or setting changes
+      incident_response:
+        - Prioritise safety and transition to safe or manual operation
+        - Involve engineering, safety and emergency response teams
+        - Coordinate with authorities and mutual assistance partners
+      recovery:
+        - Verify protection and safety functions before restart
+        - Restore in a controlled order consistent with system restoration plans
+      workforce_education:
+        - Joint exercises for cybersecurity, operations and safety staff
+        - Recognising when abnormal behaviour might have a cyber cause
+      guidance:
+        - NIST SP 800-82 Rev. 3
+        - DOE CESER consequence-driven and cyber-informed engineering programs
+        - NERC CIP and operating reliability standards
+        - NRC cyber security rule for nuclear plants
+    sources: [nist-sp-800-82r3, doe-ceser, nerc-cip, nrc-cyber]
+    related:
+      - threat:industrial-malware
+      - threat:physical-attacks-on-grid-assets
+      - incident:ukraine-grid-attacks-2015-2016
+      - technology:protective-relays
+      - technology:safety-instrumented-systems
+      - technology:battery-energy-storage
+      - technology:light-water-reactor
+      - "MITIGATED_BY control:safety-system-independence"
+      - "MITIGATED_BY control:protection-system-integrity"
+      - "MITIGATED_BY control:cyber-process-safety-coordination"
+      - "MITIGATED_BY control:manual-operations-readiness"
+      - "MITIGATED_BY control:safe-operational-recovery"
+      - "MITIGATED_BY control:coordination-with-safety-and-authorities"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:nrc-10-cfr-73-54"
+    last_verified: 2026-12-19
+
+  - slug: state-sponsored-prepositioning
+    name: State-sponsored pre-positioning
+    category: Nation-state
+    summary: U.S. government agencies have publicly warned that state-sponsored actors seek long-term, hidden access to critical infrastructure networks, including energy, so that they could disrupt them during a future crisis.
+    details:
+      business_consequences:
+        - Hidden, persistent access that could be used for disruption at a time of the actor's choosing
+        - Exposure of operational and network information
+        - Costly, extensive investigation and remediation once discovered
+        - Potential for coordinated impacts across sectors and regions
+      defensive_principles:
+        - Assume a capable actor may already be present and hunt for it
+        - Reduce reliance on any single control; layer defences
+        - Prioritise visibility into network edge devices and identity systems
+        - Share and act on government threat intelligence
+      prevention:
+        - Patch and harden internet-facing and network edge devices promptly, replacing unsupported ones
+        - Enforce phishing-resistant multifactor authentication and protect privileged credentials
+        - Segment OT and restrict IT-to-OT pathways
+        - Apply the mitigations listed in CISA joint advisories
+      detection:
+        - Centralise and retain logs long enough to find slow, quiet activity
+        - Look for misuse of legitimate administrative tools and valid accounts
+        - Conduct proactive threat hunting informed by CISA, FBI and DOE advisories
+        - Monitor OT networks for unexpected reconnaissance or connections
+      incident_response:
+        - Report suspected activity to CISA, the FBI and the E-ISAC immediately
+        - Plan eviction carefully so the actor cannot regain access
+        - Coordinate with government partners on broader exposure
+      recovery:
+        - Rebuild or replace compromised infrastructure and reset credentials broadly
+        - Validate that OT configurations and logic are intact
+        - Strengthen logging and segmentation found lacking
+      workforce_education:
+        - Leaders understanding the strategic nature of the threat
+        - Administrators recognising misuse of legitimate tools
+      guidance:
+        - CISA joint advisory on Volt Typhoon pre-positioning in U.S. critical infrastructure (2024)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NERC CIP and DOE C2M2
+        - E-ISAC threat intelligence sharing
+    sources: [cisa-volt-typhoon, cisa-cpg, e-isac, nerc-cip]
+    related:
+      - threat:credential-compromise
+      - threat:industrial-malware
+      - threat:information-theft
+      - incident:volt-typhoon-advisory-2024
+      - incident:pipedream-ics-tools-2022
+      - technology:energy-management-system
+      - technology:scada
+      - technology:ot-network-monitoring
+      - "MITIGATED_BY control:centralized-security-logging"
+      - "MITIGATED_BY control:defensive-monitoring"
+      - "MITIGATED_BY control:it-ot-segmentation"
+      - "MITIGATED_BY control:risk-based-patch-management"
+      - "MITIGATED_BY control:information-sharing-e-isac"
+      - "MITIGATED_BY control:privileged-access-management"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: physical-attacks-on-grid-assets
+    name: Physical attacks on grid assets
+    category: Physical security
+    summary: Physical attacks, such as vandalism, gunfire or intrusion at substations and other grid facilities, can damage equipment and cause outages. Public investigations of the 2013 Metcalf and 2022 Moore County incidents prompted renewed focus on substation protection.
+    details:
+      business_consequences:
+        - Local or regional outages affecting homes, businesses and critical services
+        - Damage to transformers and other equipment with long replacement lead times
+        - Costs for repair, security upgrades and investigation
+        - Public safety concerns and community disruption
+      defensive_principles:
+        - Identify the facilities whose loss would have the greatest system impact and protect them proportionately, as NERC CIP-014 requires for applicable transmission
+        - Combine deterrence, detection, delay and response
+        - Plan for resilience through spares, redundancy and rapid restoration
+        - Integrate physical and cyber security
+      prevention:
+        - Assess physical risks and implement security plans for critical substations
+        - Use barriers, lighting, access control and protective measures appropriate to the site
+        - Coordinate with law enforcement and share threat information
+        - Participate in spare equipment programs and keep strategic spares
+      detection:
+        - Use intrusion detection, video and alarm monitoring with clear response procedures
+        - Encourage reporting of suspicious activity by staff and the public
+      incident_response:
+        - Ensure personnel safety first and contact law enforcement
+        - Reroute power and restore service using system operations procedures
+        - Report through DOE OE-417, the E-ISAC and NERC as required
+      recovery:
+        - Repair or replace damaged equipment, drawing on spares and mutual assistance
+        - Review and strengthen security plans
+      workforce_education:
+        - Recognising and reporting suspicious activity near facilities
+        - Personal safety procedures during and after an incident
+      guidance:
+        - NERC CIP-014 physical security standard
+        - FERC report on the Metcalf substation attack and DOE public reporting on Moore County
+        - E-ISAC physical security resources
+    sources: [nerc-cip, ferc-metcalf, doe-moore-county, e-isac]
+    related:
+      - threat:cyber-physical
+      - incident:metcalf-substation-attack-2013
+      - incident:moore-county-substation-attacks-2022
+      - technology:substation-automation
+      - technology:hvdc-transmission
+      - "MITIGATED_BY control:substation-physical-protection"
+      - "MITIGATED_BY control:information-sharing-e-isac"
+      - "MITIGATED_BY control:coordination-with-safety-and-authorities"
+      - "MITIGATED_BY control:business-continuity"
+      - "GUIDED_BY regulation:nerc-cip-014"
+      - "GUIDED_BY regulation:fast-act-grid-security"
+    last_verified: 2026-12-19
+
+  - slug: gps-and-timing-disruption
+    name: GPS and timing disruption
+    category: Availability
+    summary: Many energy systems depend on precise time, often from satellite navigation signals. Interference, spoofing or loss of these signals, whether deliberate or natural, can degrade measurements, protection and communications.
+    details:
+      business_consequences:
+        - Degraded synchrophasor data and event analysis
+        - Problems with protection schemes and communications that depend on accurate time
+        - Incorrect time stamps in logs, complicating operations and investigations
+      defensive_principles:
+        - Know which systems depend on external time and how they behave if it is lost or wrong
+        - Use multiple, diverse time sources and holdover capability
+        - Detect timing anomalies rather than silently trusting them
+      prevention:
+        - Add holdover clocks and alternative time sources such as terrestrial networks
+        - Protect antennas and receivers and follow manufacturer security guidance
+        - Design applications to fail safely when timing is degraded
+      detection:
+        - Monitor time sources for jumps, drift and signal anomalies
+        - Compare multiple time sources and alarm on disagreement
+      incident_response:
+        - Switch to alternative or holdover timing and inform affected operations
+        - Report suspected interference to the appropriate authorities and the E-ISAC
+      recovery:
+        - Verify time accuracy before relying on affected measurements and logs again
+      workforce_education:
+        - Engineers understanding time dependencies of protection and measurement
+        - Operators recognising symptoms of timing problems
+      guidance:
+        - NIST IR 8323, Foundational PNT Profile
+        - Executive Order 13905 on strengthening national resilience through responsible use of PNT services (see NIST profile)
+        - NERC reliability standards on disturbance monitoring
+    sources: [nist-ir-8323, nerc-standards]
+    related:
+      - threat:service-disruption
+      - technology:phasor-measurement-units
+      - technology:utility-communications-networks
+      - technology:protective-relays
+      - "MITIGATED_BY control:time-source-resilience"
+      - "MITIGATED_BY control:defensive-monitoring"
+      - "MITIGATED_BY control:business-continuity"
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19

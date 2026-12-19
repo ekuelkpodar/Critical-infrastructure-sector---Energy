@@ -1,0 +1,1306 @@
+table: technologies
+sources:
+  - {slug: nist-ai-rmf, name: "AI Risk Management Framework (AI RMF 1.0)", publisher: National Institute of Standards and Technology, url: "https://www.nist.gov/itl/ai-risk-management-framework", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-fecm, name: Office of Fossil Energy and Carbon Management, publisher: U.S. Department of Energy, url: "https://www.energy.gov/fecm/office-fossil-energy-and-carbon-management", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-geothermal, name: Geothermal Technologies Office, publisher: U.S. Department of Energy, url: "https://www.energy.gov/eere/geothermal/geothermal-technologies-office", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-vehicle-technologies, name: Vehicle Technologies Office, publisher: U.S. Department of Energy, url: "https://www.energy.gov/eere/vehicles/vehicle-technologies-office", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: nist-ir-8323, name: "NIST IR 8323 Rev. 1, Foundational PNT Profile: Applying the Cybersecurity Framework for the Responsible Use of Positioning, Navigation, and Timing (PNT) Services", publisher: National Institute of Standards and Technology, url: "https://csrc.nist.gov/pubs/ir/8323/r1/final", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: doe-oe, name: Office of Electricity, publisher: U.S. Department of Energy, url: "https://www.energy.gov/oe/office-electricity", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ---------------------------------------------------------------- Grid operations
+  - slug: scada
+    name: Supervisory control and data acquisition (SCADA)
+    category: Control systems
+    summary: SCADA systems let a small team of operators watch and control equipment spread over very large areas, such as substations across a state or valves and compressors along a pipeline. They gather measurements from remote sites and send operator commands back.
+    details:
+      layer: ot
+      what_it_does: Collects status and measurements (breaker positions, voltages, flows, pressures) from remote field devices over communication links, displays them to operators in a control center, raises alarms, and carries supervisory commands such as opening a breaker or changing a setpoint back to the field.
+      why_it_matters: Electric grids and pipelines are too large and too fast-moving to run by sending people to every site. SCADA is the nervous system that gives operators situational awareness and remote control, so its availability and integrity directly affect reliability.
+      role_in_energy_operations: Underpins transmission and distribution control centers, gas and liquids pipeline control rooms, generation fleet monitoring and many renewable plants. Higher-level applications such as energy management and distribution management systems are built on top of SCADA data.
+      related_systems:
+        - Remote terminal units and programmable logic controllers at field sites
+        - Energy management and distribution management systems that analyse SCADA data
+        - Utility communications networks that carry SCADA traffic
+        - Process historians that store SCADA measurements for analysis
+      safety_considerations: An incorrect or unauthorised command can de-energise customers, overload equipment or change pipeline pressures. Utilities therefore rely on operator procedures, interlocks, protection systems that act independently of SCADA, and the ability to operate key equipment locally and manually.
+      defensive_practices:
+        - Keep an authorised inventory of SCADA servers, workstations, field devices and communication paths
+        - Separate SCADA networks from corporate IT and restrict and monitor every crossing point
+        - Govern remote access tightly and require multifactor authentication for it
+        - Monitor SCADA traffic passively for unexpected devices, commands and connections
+        - Maintain offline backups of configurations and practise manual and degraded-mode operations
+      standards_and_resources:
+        - NERC Critical Infrastructure Protection (CIP) standards for bulk electric system cyber systems
+        - TSA pipeline security directives and API Standard 1164 for pipeline SCADA
+        - NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, nerc-cip, api-1164, cisa-ics]
+    related:
+      - technology:energy-management-system
+      - technology:distribution-management-system
+      - technology:rtu-plc
+      - technology:utility-communications-networks
+      - technology:pipeline-scada-and-leak-detection
+      - "USED_IN facility:grid-control-center"
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:oil-pipeline-system"
+      - "USED_IN facility:compressor-station"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:natural-gas"
+      - "BELONGS_TO segment:petroleum"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:electronic-security-perimeters"
+      - "PROTECTED_BY control:remote-access-control"
+      - "PROTECTED_BY control:industrial-network-monitoring"
+      - "PROTECTED_BY control:manual-operations-readiness"
+      - threat:industrial-malware
+      - threat:unauthorized-remote-access
+      - threat:state-sponsored-prepositioning
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:api-1164"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: energy-management-system
+    name: Energy management system (EMS)
+    category: Grid operations
+    summary: An energy management system is the main software platform transmission operators use to monitor, analyse and control the high-voltage grid. It turns raw SCADA data into a picture of grid conditions and helps operators keep supply and demand in balance.
+    details:
+      layer: ot
+      what_it_does: Combines SCADA data with network models to estimate the state of the transmission system, run contingency analysis ("what happens if this line trips?"), schedule and dispatch generation, and support automatic generation control that keeps frequency and interchange on target.
+      why_it_matters: Grid operators must keep the system secure against the loss of any major element at any moment. The EMS gives them the analysis to do that; losing it or losing confidence in its data reduces situational awareness, which investigations of major blackouts have repeatedly identified as a contributing factor.
+      role_in_energy_operations: Runs in transmission operator, balancing authority and reliability coordinator control centers, with backup control centers maintained so operations can continue if a primary site is lost.
+      related_systems:
+        - SCADA and remote terminal units supplying measurements
+        - Phasor measurement unit data and wide-area monitoring applications
+        - Market management systems in organised wholesale markets
+        - Outage management and distribution management systems at neighbouring utilities
+      safety_considerations: EMS outputs inform decisions that affect the whole interconnection. Operators are trained to recognise loss or corruption of EMS functions and to fall back on procedures, telephone coordination and conservative operating limits.
+      defensive_practices:
+        - Classify EMS assets under NERC CIP and protect them inside electronic security perimeters
+        - Maintain and regularly test backup control center capability
+        - Restrict and log administrative and vendor access
+        - Monitor for unexpected changes to network models, displays and control logic
+        - Train operators to operate through loss of EMS functions
+      standards_and_resources:
+        - NERC CIP standards and NERC operating reliability standards
+        - NIST SP 800-82 Rev. 3
+        - DOE Cybersecurity Capability Maturity Model (C2M2)
+    sources: [nerc-cip, nerc-standards, blackout-2003-report, nist-sp-800-82r3]
+    related:
+      - technology:scada
+      - technology:phasor-measurement-units
+      - technology:ai-for-grid-operations
+      - "USED_IN facility:grid-control-center"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:bes-cyber-system-categorization"
+      - "PROTECTED_BY control:electronic-security-perimeters"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:business-continuity"
+      - "PROTECTED_BY control:manual-operations-readiness"
+      - threat:state-sponsored-prepositioning
+      - threat:service-disruption
+      - incident:northeast-blackout-2003
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: distribution-management-system
+    name: Distribution management system (DMS) and advanced DMS
+    category: Grid operations
+    summary: A distribution management system helps utilities monitor and control the lower-voltage networks that deliver power to homes and businesses. Advanced versions combine outage management, switching and voltage optimisation in one platform.
+    details:
+      layer: ot
+      what_it_does: Models the distribution network, monitors feeders and switches, supports operators planning switching, locates faults and helps restore unaffected sections automatically, and manages voltage and reactive power along feeders.
+      why_it_matters: Most outages customers experience originate on the distribution system. Good distribution visibility and automation shorten outages, help integrate rooftop solar and other distributed resources, and improve crew safety during switching.
+      role_in_energy_operations: Used in distribution control centers, often integrated with outage management, geographic information systems, advanced metering and field crew dispatch.
+      related_systems:
+        - Distributed energy resource management systems
+        - Advanced metering infrastructure
+        - Outage management and geographic information systems
+        - Field devices such as reclosers, capacitor controls and feeder switches
+      safety_considerations: Switching errors can energise lines where crews are working. Distribution control relies on clearance and tagging procedures, switching orders and verification in the field in addition to software.
+      defensive_practices:
+        - Separate distribution operations networks from corporate IT
+        - Authenticate and restrict access to switching and control functions
+        - Monitor field device communications for unexpected commands
+        - Keep offline copies of network models and configurations
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - NISTIR 7628, Guidelines for Smart Grid Cybersecurity
+        - DOE C2M2
+    sources: [nist-ir-7628, nist-sp-800-82r3, doe-c2m2]
+    related:
+      - technology:scada
+      - technology:derms
+      - technology:advanced-metering-infrastructure
+      - "USED_IN facility:grid-control-center"
+      - "USED_IN facility:distribution-substation"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:least-privilege"
+      - "PROTECTED_BY control:secure-backups"
+      - threat:misconfiguration
+      - threat:service-disruption
+      - "GUIDED_BY regulation:nist-ir-7628"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: derms
+    name: Distributed energy resource management system (DERMS)
+    category: Grid operations
+    summary: A DERMS coordinates large numbers of small energy resources, such as rooftop solar, batteries, electric vehicle chargers and flexible loads, so the utility or an aggregator can use them to support the grid.
+    details:
+      layer: ot
+      what_it_does: Keeps a registry of distributed resources, forecasts their output, and sends schedules or signals (for example to limit export or provide reactive power) either directly or through aggregators and device manufacturers' platforms.
+      why_it_matters: Distributed resources are growing quickly and can either strain local networks or help them. Coordinated control lets utilities host more of them safely and can provide services that defer network upgrades.
+      role_in_energy_operations: Used by distribution utilities and, increasingly, by aggregators participating in wholesale markets. It often relies on cloud services and internet communications, which widens the set of parties and connections to secure.
+      related_systems:
+        - Distribution management systems
+        - Inverter-based resources and smart inverters
+        - Vehicle-grid integration platforms
+        - Aggregator and manufacturer cloud platforms
+      safety_considerations: Simultaneous changes across many devices can affect voltage and frequency. Utilities limit the authority delegated to remote platforms and keep local protective functions in the devices themselves.
+      defensive_practices:
+        - Define and govern which third parties can send signals to which resources
+        - Require strong device and user authentication end to end
+        - Apply supplier security requirements to aggregator and cloud providers
+        - Validate and rate-limit fleet-wide commands
+      standards_and_resources:
+        - IEEE 1547 interconnection and interoperability standard
+        - NISTIR 7628
+        - FERC Order No. 2222 on distributed resource aggregation in wholesale markets (see FERC)
+    sources: [ieee-1547, nist-ir-7628, ferc]
+    related:
+      - technology:distribution-management-system
+      - technology:inverter-based-resources
+      - technology:vehicle-grid-integration
+      - technology:cloud-and-remote-services
+      - "USED_IN facility:grid-control-center"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:renewable-energy"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:controlled-communication"
+      - threat:third-party-compromise
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:ieee-1547"
+      - "GUIDED_BY regulation:nist-ir-7628"
+    last_verified: 2026-12-19
+
+  - slug: advanced-metering-infrastructure
+    name: Advanced metering infrastructure (AMI)
+    category: Grid operations
+    summary: Advanced metering infrastructure is the network of smart meters, communications and back-office systems that measure customer electricity (and sometimes gas or water) use and send it to the utility automatically.
+    details:
+      layer: cross
+      what_it_does: Records consumption at short intervals, reports it over radio, cellular or power-line networks to a head-end system, supports remote connect and disconnect, and can report outages and voltage conditions at the customer.
+      why_it_matters: AMI enables accurate billing without manual reads, faster outage detection, time-varying rates and better planning data. It also holds customer usage data that must be protected for privacy.
+      role_in_energy_operations: Spans customer premises, field networks and utility data centers, feeding billing, customer service, outage management and distribution planning.
+      related_systems:
+        - Meter data management and customer information systems
+        - Outage management and distribution management systems
+        - Utility communications networks
+      safety_considerations: Remote disconnect functions affect customers who may depend on power for medical equipment or heating. Utilities apply authorisation, verification and customer-protection procedures to them.
+      defensive_practices:
+        - Protect head-end systems as high-value assets with restricted administrative access
+        - Require authorisation workflows for bulk or remote disconnect actions
+        - Encrypt and authenticate meter communications and manage keys over the device lifecycle
+        - Minimise and protect customer usage data
+      standards_and_resources:
+        - NISTIR 7628, Guidelines for Smart Grid Cybersecurity
+        - DOE C2M2
+    sources: [nist-ir-7628, doe-c2m2, eia-electricity]
+    related:
+      - technology:distribution-management-system
+      - technology:utility-communications-networks
+      - technology:enterprise-it-systems
+      - "USED_IN facility:distribution-substation"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:privileged-access-management"
+      - "PROTECTED_BY control:configuration-management"
+      - "PROTECTED_BY control:account-lifecycle-management"
+      - threat:information-theft
+      - threat:service-disruption
+      - "GUIDED_BY regulation:nist-ir-7628"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Protection and measurement
+  - slug: protective-relays
+    name: Protective relays
+    category: Protection and measurement
+    summary: Protective relays are devices that detect faults such as short circuits on power lines and equipment and order circuit breakers to open within fractions of a second, isolating the problem before it damages equipment or spreads.
+    details:
+      layer: safety
+      what_it_does: Continuously measures current and voltage, compares them with settings that define abnormal conditions, and trips breakers or blocks reclosing when a fault is detected. Modern relays are microprocessor-based and also record events and communicate data.
+      why_it_matters: Protection is the grid's fastest line of defence. Correct relay settings and coordination keep faults local; misoperations or incorrect settings have contributed to cascading outages.
+      role_in_energy_operations: Installed at every transmission and distribution substation, at generators and at large customer interconnections, and coordinated across neighbouring utilities.
+      related_systems:
+        - Circuit breakers and instrument transformers
+        - Substation automation systems and communication-assisted protection schemes
+        - Remedial action schemes and special protection systems
+        - Event recorders and phasor measurement units
+      safety_considerations: Relays protect people and equipment. Changes to settings or firmware can disable or mis-coordinate protection, so they follow engineering review, testing and controlled change procedures.
+      defensive_practices:
+        - Manage relay settings and firmware under formal change control with verification after each change
+        - Restrict engineering access to relays and record every connection
+        - Keep authoritative copies of approved settings and compare them periodically with installed settings
+        - Test protection systems on the maintenance schedules required by reliability standards
+      standards_and_resources:
+        - NERC protection system maintenance and misoperation standards (see NERC reliability standards)
+        - NERC CIP standards for protection systems that are BES cyber assets
+        - IEC 61850 and IEC 62351 for substation communication and its security
+    sources: [nerc-standards, nerc-cip, iec-61850]
+    related:
+      - technology:substation-automation
+      - technology:phasor-measurement-units
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:distribution-substation"
+      - "USED_IN facility:thermal-power-plant"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:protection-system-integrity"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "PROTECTED_BY control:secure-configuration-management"
+      - threat:misconfiguration
+      - threat:cyber-physical
+      - incident:southwest-blackout-2011
+      - incident:northeast-blackout-2003
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:iec-61850-62351"
+    last_verified: 2026-12-19
+
+  - slug: phasor-measurement-units
+    name: Phasor measurement units (PMUs) and synchrophasors
+    category: Protection and measurement
+    summary: Phasor measurement units take very fast, precisely time-stamped measurements of voltage and current so operators can see how the grid behaves across a whole region at the same instant.
+    details:
+      layer: ot
+      what_it_does: Measures the magnitude and phase angle of voltage and current many times per second, stamps each measurement with an accurate time reference, and streams the data to phasor data concentrators and wide-area monitoring applications.
+      why_it_matters: Synchronised measurements reveal oscillations, stress and separation risks that slower SCADA data can miss, and are valuable for analysing disturbances after the fact.
+      role_in_energy_operations: Deployed at major transmission substations and generators; data supports reliability coordinators, event analysis and model validation.
+      related_systems:
+        - Energy management systems and wide-area monitoring applications
+        - Satellite and terrestrial time sources
+        - Protective relays, many of which include phasor measurement functions
+      safety_considerations: Because PMUs depend on precise timing, a lost or degraded time source reduces data quality. Applications should detect timing problems rather than act on bad data.
+      defensive_practices:
+        - Provide resilient time sources with holdover and monitoring for timing anomalies
+        - Authenticate and protect synchrophasor data streams
+        - Validate data quality before using it in automated applications
+      standards_and_resources:
+        - NERC reliability standards on disturbance monitoring
+        - NIST IR 8323, Foundational PNT Profile
+        - IEC 61850 and IEC 62351
+    sources: [nerc-standards, nist-ir-8323, doe-oe]
+    related:
+      - technology:energy-management-system
+      - technology:protective-relays
+      - technology:ai-for-grid-operations
+      - "USED_IN facility:transmission-substation"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:time-source-resilience"
+      - "PROTECTED_BY control:controlled-communication"
+      - threat:gps-and-timing-disruption
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:iec-61850-62351"
+    last_verified: 2026-12-19
+
+  - slug: substation-automation
+    name: Substation automation systems
+    category: Protection and measurement
+    summary: Substation automation systems connect a substation's relays, meters, controllers and local operator interfaces on a station network so that protection, control and monitoring can be coordinated and supervised remotely.
+    details:
+      layer: ot
+      what_it_does: Integrates intelligent electronic devices over station and process networks, provides local human-machine interfaces, gateways to SCADA, event and fault recording, and automated sequences such as bus transfer or load shedding.
+      why_it_matters: Digital substations reduce wiring, improve data and speed restoration, but they also turn a substation into a networked computing environment that must be managed and protected like other OT.
+      role_in_energy_operations: Found in modern transmission and distribution substations and in generating plant switchyards.
+      related_systems:
+        - Protective relays and intelligent electronic devices
+        - Remote terminal units and substation gateways
+        - Utility communications networks and time sources
+      safety_considerations: Automation logic and protection functions affect equipment and personnel safety; changes are tested before energisation and managed under engineering change control.
+      defensive_practices:
+        - Inventory every intelligent electronic device and its firmware version
+        - Segment station networks and control the gateway to the wide-area network
+        - Disable unused services and ports under secure configuration baselines
+        - Control portable media and maintenance laptops brought into the substation
+        - Combine cyber controls with substation physical protection
+      standards_and_resources:
+        - IEC 61850 (communication) and IEC 62351 (security)
+        - NERC CIP standards
+        - NIST SP 800-82 Rev. 3
+    sources: [iec-61850, iec-62351, nerc-cip]
+    related:
+      - technology:protective-relays
+      - technology:rtu-plc
+      - technology:utility-communications-networks
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:distribution-substation"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:electronic-security-perimeters"
+      - "PROTECTED_BY control:substation-physical-protection"
+      - "PROTECTED_BY control:secure-configuration-management"
+      - threat:industrial-malware
+      - threat:physical-attacks-on-grid-assets
+      - "GUIDED_BY regulation:iec-61850-62351"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Control systems
+  - slug: rtu-plc
+    name: Remote terminal units (RTUs) and programmable logic controllers (PLCs)
+    category: Control systems
+    summary: RTUs and PLCs are rugged field computers that read sensors and operate equipment at remote sites such as substations, well pads, pump and compressor stations, and renewable plants.
+    details:
+      layer: ot
+      what_it_does: Gathers inputs from sensors and switches, executes local control logic, and exchanges data and commands with SCADA masters over utility or pipeline communications networks.
+      why_it_matters: These devices are where digital commands become physical action. They often remain in service for many years, which means they may run older software and protocols that need compensating protections.
+      role_in_energy_operations: Deployed in very large numbers across electricity, oil and gas, and renewable operations, frequently at unstaffed sites.
+      related_systems:
+        - SCADA master stations
+        - Substation automation and protective relays
+        - Pipeline SCADA and leak detection
+        - Safety instrumented systems, which remain separate from basic control
+      safety_considerations: An unauthorised logic change can operate equipment unexpectedly. Changes go through engineering change management, and safety functions are kept in independent systems.
+      defensive_practices:
+        - Keep known-good copies of controller logic and compare them with running logic
+        - Restrict programming access and use key switches or modes where available
+        - Avoid direct exposure of field devices to the internet
+        - Use passive monitoring to detect unexpected programming or firmware activity
+      standards_and_resources:
+        - ISA/IEC 62443 series
+        - NIST SP 800-82 Rev. 3
+        - CISA Industrial Control Systems resources
+    sources: [isa-62443, nist-sp-800-82r3, cisa-ics]
+    related:
+      - technology:scada
+      - technology:substation-automation
+      - technology:safety-instrumented-systems
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:compressor-station"
+      - "USED_IN facility:oil-and-gas-production-site"
+      - "USED_IN facility:wind-farm"
+      - "USED_IN facility:solar-farm"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:natural-gas"
+      - "BELONGS_TO segment:petroleum"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "PROTECTED_BY control:offline-backups"
+      - "PROTECTED_BY control:industrial-anomaly-detection"
+      - threat:industrial-malware
+      - threat:unauthorized-remote-access
+      - incident:pipedream-ics-tools-2022
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: plant-distributed-control-system
+    name: Plant distributed control system (DCS)
+    category: Control systems
+    summary: A distributed control system is the integrated platform that runs a large generating plant, refinery or gas processing plant, coordinating many controllers through shared operator consoles and engineering tools.
+    details:
+      layer: ot
+      what_it_does: Runs continuous control loops for boilers, turbines, reactors' balance-of-plant systems, distillation units and compressors; provides operator displays, alarms, sequence control and engineering configuration.
+      why_it_matters: The DCS keeps a complex plant stable and within operating limits around the clock. Its availability is essential to safe, reliable output.
+      role_in_energy_operations: The operational core of thermal and combined-cycle power plants, refineries, natural gas processing plants and LNG terminals.
+      related_systems:
+        - Safety instrumented systems kept independent of basic control
+        - Process historians and plant performance applications
+        - Turbine and emissions control systems
+        - Enterprise systems for maintenance and planning
+      safety_considerations: The DCS is one protection layer among several. Alarm management, operator training and independent safety systems ensure that a control fault does not lead directly to a hazardous event.
+      defensive_practices:
+        - Separate the plant control network from the business network with a controlled demilitarised zone
+        - Govern vendor and remote engineering access
+        - Maintain tested offline backups of configurations and control logic
+        - Apply patches through tested, risk-based processes during planned outages where needed
+      standards_and_resources:
+        - ISA/IEC 62443 series
+        - NIST SP 800-82 Rev. 3
+        - NERC CIP (where plant systems are BES cyber systems)
+        - OSHA Process Safety Management for refineries and gas processing
+    sources: [nist-sp-800-82r3, isa-62443, nerc-cip, osha-psm]
+    related:
+      - technology:safety-instrumented-systems
+      - technology:process-historian
+      - technology:combined-cycle-gas-turbine
+      - "USED_IN facility:thermal-power-plant"
+      - "USED_IN facility:combined-cycle-plant"
+      - "USED_IN facility:petroleum-refinery"
+      - "USED_IN facility:natural-gas-processing-plant"
+      - "USED_IN facility:lng-terminal"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:petroleum"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:tested-software-updates"
+      - "PROTECTED_BY control:secure-remote-access-architecture"
+      - "PROTECTED_BY control:cyber-process-safety-coordination"
+      - threat:ransomware
+      - threat:industrial-malware
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:osha-psm"
+    last_verified: 2026-12-19
+
+  - slug: pipeline-scada-and-leak-detection
+    name: Pipeline SCADA and leak detection systems
+    category: Control systems
+    summary: Pipeline operators use SCADA to monitor and control pumps, compressors and valves along pipelines from a central control room, together with leak detection systems that watch for signs of product loss.
+    details:
+      layer: ot
+      what_it_does: Monitors pressures, flows, temperatures and equipment status along the pipeline, executes operator commands, and runs computational or other leak detection methods that alert controllers to possible releases.
+      why_it_matters: Pipelines move crude oil, refined products and natural gas over long distances. Reliable monitoring supports safe operation, rapid response to leaks and continuity of fuel supply to downstream markets.
+      role_in_energy_operations: Operated from pipeline control rooms staffed by qualified controllers working under federal control room management requirements.
+      related_systems:
+        - Remote terminal units and PLCs at pump and compressor stations
+        - Measurement and custody transfer systems
+        - Business systems for scheduling, nominations and billing
+      safety_considerations: Controllers must be able to recognise abnormal conditions and shut down or isolate segments. Control room management rules address alarm management, fatigue, shift handover and controller training.
+      defensive_practices:
+        - Segment pipeline OT from business IT so that business system outages do not force operational shutdowns
+        - Identify the operational dependencies on business systems and plan workarounds in advance
+        - Govern remote access and require multifactor authentication
+        - Test the ability to operate and restore pipelines manually
+      standards_and_resources:
+        - TSA pipeline security directives and pipeline security guidelines
+        - PHMSA pipeline safety and control room management regulations
+        - API Standard 1164, Pipeline Control Systems Cybersecurity
+    sources: [tsa-pipeline, phmsa, api-1164, cisa-colonial]
+    related:
+      - technology:scada
+      - technology:rtu-plc
+      - technology:process-historian
+      - "USED_IN facility:oil-pipeline-system"
+      - "USED_IN facility:compressor-station"
+      - "USED_IN facility:petroleum-terminal"
+      - "USED_IN facility:underground-gas-storage"
+      - "BELONGS_TO segment:petroleum"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:remote-access-control"
+      - "PROTECTED_BY control:manual-operations-readiness"
+      - "PROTECTED_BY control:incident-response-plans"
+      - threat:ransomware
+      - threat:unauthorized-remote-access
+      - incident:colonial-pipeline-ransomware-2021
+      - incident:san-bruno-pipeline-2010
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:phmsa-control-room-management"
+      - "GUIDED_BY regulation:api-1164"
+    last_verified: 2026-12-19
+
+  - slug: process-historian
+    name: Process historians and operational data platforms
+    category: Control systems
+    summary: A historian is a specialised database that stores time-series measurements from control systems so engineers, analysts and business systems can review performance, investigate events and plan maintenance.
+    details:
+      layer: cross
+      what_it_does: Collects and compresses large volumes of time-stamped data from SCADA, DCS and field devices, and makes it available for trending, reporting, analytics and integration with enterprise applications.
+      why_it_matters: Historians support reliability analysis, regulatory reporting and performance optimisation. Because they sit between OT and IT, they are a common integration point and must be architected so they do not become a pathway into control networks.
+      role_in_energy_operations: Used in power plants, control centers, pipelines, refineries and renewable fleets, often with a replicated copy in a demilitarised zone serving business users.
+      related_systems:
+        - SCADA and DCS
+        - Asset performance management and maintenance systems
+        - Cloud analytics and digital twin platforms
+      safety_considerations: Historian data informs operating and maintenance decisions; data integrity matters. Historians should not be able to write back to control systems unless explicitly designed and approved.
+      defensive_practices:
+        - Place business-facing historian replicas in a demilitarised zone with one-way or tightly restricted flows
+        - Restrict who can modify historical records and log changes
+        - Protect integration accounts and service credentials
+      standards_and_resources:
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443 series
+    sources: [nist-sp-800-82r3, isa-62443]
+    related:
+      - technology:scada
+      - technology:plant-distributed-control-system
+      - technology:digital-twins
+      - technology:enterprise-it-systems
+      - "USED_IN facility:grid-control-center"
+      - "USED_IN facility:thermal-power-plant"
+      - "USED_IN facility:petroleum-refinery"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:petroleum"
+      - "PROTECTED_BY control:controlled-communication"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - threat:information-theft
+      - threat:credential-compromise
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: safety-instrumented-systems
+    name: Safety instrumented systems (SIS) and plant protection systems
+    category: Control systems
+    summary: Safety instrumented systems are independent automated systems that bring a process to a safe state, for example by shutting down a unit or isolating a fuel supply, when conditions become dangerous.
+    details:
+      layer: safety
+      what_it_does: Monitors dedicated sensors and, when a defined hazardous condition is reached, acts through final elements such as shutdown valves or trips without depending on the basic control system or operator action.
+      why_it_matters: The SIS is a last automated layer of protection against fires, explosions, overpressure and equipment damage at refineries, gas plants, LNG terminals, boilers and turbines. Its independence and integrity are essential.
+      role_in_energy_operations: Used in refineries, natural gas processing, LNG, compressor stations, thermal and combined-cycle plants (burner management and turbine protection) and nuclear plant protection systems, which are governed by NRC requirements.
+      related_systems:
+        - Plant distributed control systems (kept separate)
+        - Burner management and turbine protection systems
+        - Fire and gas detection systems
+      safety_considerations: Safety systems must not be bypassed, modified or connected to other networks without rigorous engineering and safety review. Public reporting on malware designed to affect safety systems at an industrial facility reinforced the need for strict independence and change control.
+      defensive_practices:
+        - Keep safety systems logically and, where possible, physically independent from basic control and business networks
+        - Use key switches or equivalent protections for programming modes and keep them in run mode
+        - Manage every change under management of change with safety and engineering sign-off
+        - Monitor for unexpected engineering connections to safety controllers
+      standards_and_resources:
+        - IEC 61511 functional safety for the process industry (summarised; see IEC)
+        - ISA/IEC 62443 series
+        - OSHA Process Safety Management
+    sources: [isa-62443, osha-psm, cisa-ics]
+    related:
+      - technology:plant-distributed-control-system
+      - technology:rtu-plc
+      - "USED_IN facility:petroleum-refinery"
+      - "USED_IN facility:natural-gas-processing-plant"
+      - "USED_IN facility:lng-terminal"
+      - "USED_IN facility:combined-cycle-plant"
+      - "BELONGS_TO segment:petroleum"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:safety-system-independence"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "PROTECTED_BY control:cyber-process-safety-coordination"
+      - threat:industrial-malware
+      - threat:cyber-physical
+      - incident:bp-texas-city-2005
+      - "GUIDED_BY regulation:osha-psm"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Generation and storage
+  - slug: inverter-based-resources
+    name: Inverter-based resources (IBR)
+    category: Generation
+    summary: Inverter-based resources are generators and storage, such as solar, wind and batteries, that connect to the grid through power electronics rather than large spinning machines.
+    details:
+      layer: ot
+      what_it_does: Converts direct current or variable-frequency power into grid-synchronised alternating current, following control settings for real and reactive power, voltage and frequency response and ride-through during disturbances.
+      why_it_matters: Inverter-based resources are a fast-growing share of new capacity. Their behaviour during grid disturbances is set by software and settings, and NERC disturbance reports have documented unexpected reductions in output from inverter-based resources during faults, prompting new performance requirements.
+      role_in_energy_operations: Found at utility-scale solar, wind and battery plants and in distributed rooftop and commercial installations; plant controllers coordinate many inverters to meet interconnection requirements.
+      related_systems:
+        - Plant controllers and power plant SCADA
+        - Grid-forming inverters
+        - DERMS and aggregator platforms for distributed installations
+        - Manufacturer remote monitoring and update services
+      safety_considerations: Ride-through and protection settings must match interconnection requirements; incorrect settings can turn a local fault into a wider loss of generation.
+      defensive_practices:
+        - Verify settings against interconnection requirements at commissioning and after changes
+        - Govern manufacturer remote access and firmware update channels
+        - Inventory inverters, plant controllers and their communication paths
+        - Include inverter fleets in OT monitoring
+      standards_and_resources:
+        - IEEE 1547 (distributed resources) and NERC reliability standards for bulk-system IBR
+        - NERC reliability assessments and disturbance reports
+        - DOE resources on inverter-based resource cybersecurity (see DOE CESER)
+    sources: [ieee-1547, nerc-standards, nerc-reliability-assessments, doe-ceser]
+    related:
+      - technology:grid-forming-inverter
+      - technology:solar-photovoltaics
+      - technology:wind-turbine
+      - technology:battery-energy-storage
+      - technology:derms
+      - "USED_IN facility:solar-farm"
+      - "USED_IN facility:wind-farm"
+      - "USED_IN facility:battery-storage-facility"
+      - "BELONGS_TO segment:renewable-energy"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:remote-access-control"
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:secure-configuration-management"
+      - threat:third-party-compromise
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:ieee-1547"
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: grid-forming-inverter
+    name: Grid-forming inverters
+    category: Generation
+    summary: Grid-forming inverters are power electronics that can set the grid's voltage and frequency themselves, rather than only following signals from conventional generators, helping keep a power system stable as more resources connect through inverters.
+    details:
+      layer: ot
+      what_it_does: Behaves like a voltage source that establishes and holds voltage and frequency, responds immediately to disturbances and can support restarting part of a system.
+      why_it_matters: Conventional machines provide inherent inertia and voltage strength. As their share declines, grid-forming capability helps maintain stability, and is being studied and piloted by system operators and national laboratories.
+      role_in_energy_operations: Increasingly specified for battery storage plants and, in some systems, for island grids and microgrids; requirements and testing practices are still evolving.
+      related_systems:
+        - Battery energy storage systems
+        - Inverter-based resources and plant controllers
+        - System restoration and black start plans
+      safety_considerations: Control behaviour is defined in software; validation, model accuracy and change control for control parameters are central to reliable operation.
+      defensive_practices:
+        - Treat control parameter changes as engineering changes with study and testing
+        - Protect firmware integrity and update channels
+        - Validate dynamic models used in planning studies
+      standards_and_resources:
+        - NERC reliability guidelines on grid-forming technology (see NERC)
+        - IEEE 1547
+        - DOE Office of Electricity grid research
+    sources: [nerc, doe-oe, ieee-1547]
+    related:
+      - technology:inverter-based-resources
+      - technology:battery-energy-storage
+      - "USED_IN facility:battery-storage-facility"
+      - "USED_IN facility:solar-farm"
+      - "BELONGS_TO segment:energy-storage"
+      - "BELONGS_TO segment:renewable-energy"
+      - "PROTECTED_BY control:engineering-change-management"
+      - "PROTECTED_BY control:tested-software-updates"
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: battery-energy-storage
+    name: Battery energy storage systems (BESS)
+    category: Storage
+    summary: Battery energy storage systems store electricity in large banks of batteries and release it when needed, helping balance supply and demand, support frequency and shift solar output into the evening.
+    details:
+      layer: ot
+      what_it_does: Combines battery modules, a battery management system, inverters, thermal management, fire detection and suppression, and a plant controller that responds to market or operator dispatch.
+      why_it_matters: Storage provides fast, flexible capacity and grid services. Its software-defined behaviour and dependence on manufacturer remote services make cybersecurity and supply-chain governance important, and battery fire safety requires specialised design and emergency planning.
+      role_in_energy_operations: Deployed at standalone storage sites, paired with solar or wind, at substations and behind the meter at customer sites.
+      related_systems:
+        - Inverter-based resources and grid-forming inverters
+        - Battery management and thermal management systems
+        - Market and dispatch systems
+        - Fire detection and suppression systems
+      safety_considerations: Thermal runaway in lithium-ion batteries can lead to fires and toxic gases. Design codes, separation, detection, ventilation and coordination with fire services are essential; battery management and safety functions must not be disabled by remote changes.
+      defensive_practices:
+        - Keep battery safety functions independent from remote dispatch and monitoring connections
+        - Govern manufacturer and integrator remote access
+        - Inventory controllers and communication paths and include them in OT monitoring
+        - Plan emergency response jointly with local fire services
+      standards_and_resources:
+        - NFPA 855 standard for stationary energy storage installation (summarised; see NFPA)
+        - IEEE 1547
+        - DOE energy storage program resources
+    sources: [doe-storage, ieee-1547, doe-ceser]
+    related:
+      - technology:inverter-based-resources
+      - technology:grid-forming-inverter
+      - technology:long-duration-energy-storage
+      - "USED_IN facility:battery-storage-facility"
+      - "USED_IN facility:solar-farm"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:safety-system-independence"
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:remote-access-control"
+      - threat:third-party-compromise
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:ieee-1547"
+    last_verified: 2026-12-19
+
+  - slug: pumped-storage-hydro
+    name: Pumped storage hydropower
+    category: Storage
+    summary: Pumped storage hydropower stores energy by pumping water to an upper reservoir when electricity is plentiful and releasing it through turbines to generate power when it is needed.
+    details:
+      layer: ot
+      what_it_does: Uses reversible pump-turbines or separate pumps and turbines, governed by plant control systems, to move water between two reservoirs at different elevations.
+      why_it_matters: Pumped storage is a long-established form of grid energy storage that provides large-scale, long-duration flexibility, inertia and black start capability in some systems.
+      role_in_energy_operations: Operates as a dispatchable resource responding to grid operators and markets; plants are also water infrastructure overlapping with the Dams sector.
+      related_systems:
+        - Plant control systems, governors and excitation systems
+        - Dam safety monitoring instrumentation
+        - Energy management systems of the balancing authority
+      safety_considerations: Plant operation affects dams, reservoirs and downstream water levels. Dam safety programs and emergency action plans apply alongside electrical safety.
+      defensive_practices:
+        - Separate plant control and dam safety monitoring networks from business IT
+        - Govern remote access to unattended plants
+        - Coordinate cybersecurity with dam safety and emergency action planning
+      standards_and_resources:
+        - NERC CIP and reliability standards
+        - FERC dam safety program (see FERC)
+        - DOE energy storage program resources
+    sources: [doe-storage, ferc, eia-energy-explained]
+    related:
+      - technology:long-duration-energy-storage
+      - technology:plant-distributed-control-system
+      - "USED_IN facility:hydroelectric-plant"
+      - "BELONGS_TO segment:energy-storage"
+      - "BELONGS_TO segment:renewable-energy"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:remote-access-control"
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: combined-cycle-gas-turbine
+    name: Combined-cycle gas turbines
+    category: Generation
+    summary: A combined-cycle plant burns natural gas in a gas turbine and then uses the hot exhaust to make steam for a second, steam turbine, producing more electricity from the same fuel than either turbine alone.
+    details:
+      layer: ot
+      what_it_does: Couples gas turbines, heat recovery steam generators and steam turbines under integrated turbine control, plant DCS, emissions monitoring and protection systems.
+      why_it_matters: Natural gas combined-cycle plants are a major source of U.S. electricity and flexible capacity, which also ties electric reliability to natural gas supply, as winter events have shown.
+      role_in_energy_operations: Dispatched by balancing authorities and markets for baseload or load-following operation; depends on pipeline gas deliveries and, at some plants, backup fuel.
+      related_systems:
+        - Plant distributed control systems and turbine control systems
+        - Burner management and safety systems
+        - Continuous emissions monitoring systems
+        - Natural gas pipeline deliveries and fuel nominations
+      safety_considerations: Combustion turbines and high-pressure steam systems present fire, explosion and pressure hazards managed by protection systems, maintenance and operating procedures. Cold-weather preparedness is a recurring reliability lesson.
+      defensive_practices:
+        - Segment turbine and plant control networks from business IT
+        - Control vendor remote monitoring and diagnostics connections
+        - Maintain offline configuration backups and spare control components
+        - Coordinate fuel supply contingency plans with gas suppliers
+      standards_and_resources:
+        - NERC CIP and reliability standards, including cold weather standards
+        - FERC-NERC report on Winter Storm Uri
+        - EIA Energy Explained, natural gas power plants
+    sources: [eia-energy-explained, ferc-nerc-uri-report, nerc-standards]
+    related:
+      - technology:plant-distributed-control-system
+      - technology:safety-instrumented-systems
+      - "USED_IN facility:combined-cycle-plant"
+      - "USED_IN facility:thermal-power-plant"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:it-ot-segmentation"
+      - "PROTECTED_BY control:remote-access-control"
+      - "PROTECTED_BY control:business-continuity"
+      - threat:third-party-compromise
+      - threat:ransomware
+      - incident:winter-storm-uri-2021
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: light-water-reactor
+    name: Light-water nuclear reactors
+    category: Generation
+    summary: Light-water reactors, which use ordinary water to cool the core and slow neutrons, are the design used by the U.S. commercial nuclear fleet. They produce large amounts of steady, carbon-free electricity.
+    details:
+      layer: safety
+      what_it_does: Uses heat from nuclear fission to make steam (directly in boiling water reactors, or through steam generators in pressurised water reactors) that drives a turbine generator, with multiple redundant safety systems.
+      why_it_matters: Nuclear plants supply a substantial share of U.S. electricity and an even larger share of its carbon-free electricity. Their safety and security are regulated in detail by the Nuclear Regulatory Commission.
+      role_in_energy_operations: Operates as baseload generation; digital instrumentation and control, security systems and emergency preparedness are subject to NRC rules, including a dedicated cyber security rule.
+      related_systems:
+        - Reactor protection and engineered safety feature systems
+        - Plant instrumentation and control and turbine controls
+        - Physical protection and access control systems
+        - Emergency preparedness and offsite communication systems
+      safety_considerations: Defence in depth, redundancy, a strong safety culture and NRC oversight are central. Safety-related digital systems are protected by isolation and strict configuration control.
+      defensive_practices:
+        - Identify critical digital assets and protect them under the NRC cyber security rule
+        - Isolate safety-related and security systems from external networks
+        - Control portable media and mobile devices entering protected areas
+        - Integrate cyber, physical security and insider mitigation programs
+      standards_and_resources:
+        - NRC 10 CFR 73.54 cyber security rule and related guidance
+        - NRC 10 CFR Part 50 licensing requirements
+        - DOE Office of Nuclear Energy
+    sources: [nrc, nrc-cyber, doe-ne]
+    related:
+      - technology:small-modular-reactors
+      - "USED_IN facility:nuclear-power-plant"
+      - "BELONGS_TO segment:nuclear-power"
+      - "PROTECTED_BY control:safety-system-independence"
+      - "PROTECTED_BY control:asset-inventory"
+      - "PROTECTED_BY control:approved-software-management"
+      - threat:insider-threats
+      - threat:cyber-physical
+      - incident:three-mile-island-1979
+      - "GUIDED_BY regulation:nrc-10-cfr-73-54"
+      - "GUIDED_BY regulation:nrc-10-cfr-50"
+    last_verified: 2026-12-19
+
+  - slug: wind-turbine
+    name: Wind turbines and wind plant controls
+    category: Generation
+    summary: Wind turbines convert the energy in moving air into electricity. A wind plant links many turbines through a collection network and a plant controller that manages output to meet grid requirements.
+    details:
+      layer: ot
+      what_it_does: Each turbine controller adjusts blade pitch and yaw to capture energy and protect the machine; a plant SCADA and controller aggregate turbines, coordinate output and communicate with grid operators.
+      why_it_matters: Wind is a major source of new U.S. generation. Plants are often remote, unstaffed and remotely monitored by owners and manufacturers, so remote access and supply-chain governance matter.
+      role_in_energy_operations: Onshore and offshore plants deliver variable output forecast and dispatched by grid operators; turbines connect through inverter-based or power electronic interfaces.
+      related_systems:
+        - Inverter-based resource interfaces and plant controllers
+        - Wind plant SCADA and manufacturer remote monitoring
+        - Collector substations
+      safety_considerations: Turbine protection functions guard against overspeed and structural loads; work at height and electrical hazards require strict procedures for maintenance crews.
+      defensive_practices:
+        - Govern manufacturer and owner remote access to plant SCADA
+        - Segment turbine networks from corporate IT
+        - Verify plant ride-through and control settings after updates
+      standards_and_resources:
+        - NERC reliability standards for inverter-based resources
+        - IEC 61400 wind turbine series (summarised; see IEC)
+        - EIA Energy Explained, wind
+    sources: [eia-energy-explained, nerc-standards, ieee-1547]
+    related:
+      - technology:inverter-based-resources
+      - technology:scada
+      - "USED_IN facility:wind-farm"
+      - "BELONGS_TO segment:renewable-energy"
+      - "PROTECTED_BY control:remote-access-control"
+      - "PROTECTED_BY control:supplier-governance"
+      - threat:unauthorized-remote-access
+      - threat:third-party-compromise
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: solar-photovoltaics
+    name: Solar photovoltaics (PV)
+    category: Generation
+    summary: Solar photovoltaic systems convert sunlight directly into electricity using semiconductor panels, connected to the grid through inverters, at scales from a single rooftop to very large utility plants.
+    details:
+      layer: ot
+      what_it_does: Panels produce direct current that inverters convert to grid alternating current; plant controllers and monitoring platforms manage output, curtailment and grid support functions.
+      why_it_matters: Solar is among the fastest-growing generation sources. Distributed rooftop systems are numerous and often monitored through manufacturers' cloud services, creating a large, dispersed population of connected devices.
+      role_in_energy_operations: Utility-scale plants are dispatched like other generators; distributed systems interact with distribution networks and DERMS.
+      related_systems:
+        - Inverter-based resources and smart inverters
+        - DERMS and aggregator platforms
+        - Battery storage, often co-located
+      safety_considerations: Panels produce voltage whenever lit, which matters for firefighters and maintenance crews; rapid shutdown and labelling requirements address this.
+      defensive_practices:
+        - Change default credentials and govern remote monitoring accounts
+        - Restrict inverter communications to required services
+        - Apply supplier security requirements to monitoring platforms
+      standards_and_resources:
+        - IEEE 1547
+        - EIA Energy Explained, solar
+        - DOE resources on distributed energy resource cybersecurity (see DOE CESER)
+    sources: [eia-energy-explained, ieee-1547, doe-ceser]
+    related:
+      - technology:inverter-based-resources
+      - technology:derms
+      - technology:battery-energy-storage
+      - "USED_IN facility:solar-farm"
+      - "BELONGS_TO segment:renewable-energy"
+      - "PROTECTED_BY control:secure-configuration-management"
+      - "PROTECTED_BY control:supplier-governance"
+      - threat:misconfiguration
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:ieee-1547"
+    last_verified: 2026-12-19
+
+  - slug: hvdc-transmission
+    name: High-voltage direct current (HVDC) transmission
+    category: Grid operations
+    summary: HVDC transmission carries large amounts of power over long distances, under water or between unsynchronised grids using direct current, with converter stations at each end.
+    details:
+      layer: ot
+      what_it_does: Converter stations change alternating current to direct current and back under sophisticated control and protection systems that precisely regulate power flow.
+      why_it_matters: HVDC links can move power efficiently over long distances, connect offshore wind, and link the separate U.S. interconnections, which gives operators controllable transfers between regions.
+      role_in_energy_operations: Operated as controllable transmission assets by transmission owners and system operators; converter controls are critical cyber systems.
+      related_systems:
+        - Converter station control and protection systems
+        - Energy management systems at both ends
+        - Utility communications networks
+      safety_considerations: Converter stations operate at very high voltage and power; protection and control changes require rigorous testing.
+      defensive_practices:
+        - Classify converter control systems under NERC CIP and protect them within security perimeters
+        - Govern manufacturer remote access tightly
+        - Protect converter stations physically as critical substations
+      standards_and_resources:
+        - NERC CIP and reliability standards
+        - FERC Order No. 1920 on long-term transmission planning
+        - DOE Office of Electricity
+    sources: [nerc-cip, ferc-order-1920, doe-oe]
+    related:
+      - technology:energy-management-system
+      - technology:protective-relays
+      - "USED_IN facility:transmission-substation"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:electronic-security-perimeters"
+      - "PROTECTED_BY control:substation-physical-protection"
+      - "PROTECTED_BY control:remote-access-control"
+      - threat:physical-attacks-on-grid-assets
+      - threat:third-party-compromise
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:ferc-order-1920"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Communications, IT and monitoring
+  - slug: utility-communications-networks
+    name: Utility communications networks
+    category: Communications
+    summary: Utilities and pipeline operators run their own communications networks, using fibre, microwave radio, private wireless and leased services, to connect control centers with substations, plants and field devices.
+    details:
+      layer: ot
+      what_it_does: Carries SCADA, protection signalling, synchrophasor data, voice and video between operational sites, often with very strict latency and availability requirements.
+      why_it_matters: If communications fail, operators lose visibility and remote control, and some protection schemes lose speed. Networks often depend on commercial telecom carriers and timing sources, creating cross-sector dependencies.
+      role_in_energy_operations: Forms the backbone between control centers and the field; some networks also carry corporate traffic, which must be separated from operational traffic.
+      related_systems:
+        - SCADA, EMS and DMS
+        - Substation automation and protection schemes
+        - Time distribution systems
+        - Commercial telecommunications services
+      safety_considerations: Protection schemes that rely on communications must have defined behaviour if the link fails, and operators need backup voice communications for emergencies.
+      defensive_practices:
+        - Separate operational traffic from corporate traffic and control the boundary
+        - Encrypt and authenticate traffic over shared or leased links where feasible
+        - Design for path diversity and monitor link health
+        - Maintain backup voice and satellite communications for emergencies
+      standards_and_resources:
+        - NERC CIP standards (including protection of communications between control centers)
+        - NISTIR 7628
+        - IEC 62351
+    sources: [nerc-cip, nist-ir-7628, iec-62351]
+    related:
+      - technology:scada
+      - technology:substation-automation
+      - technology:phasor-measurement-units
+      - "USED_IN facility:grid-control-center"
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:oil-pipeline-system"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:controlled-communication"
+      - "PROTECTED_BY control:network-segmentation"
+      - "PROTECTED_BY control:time-source-resilience"
+      - threat:service-disruption
+      - threat:gps-and-timing-disruption
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:iec-61850-62351"
+    last_verified: 2026-12-19
+
+  - slug: ot-network-monitoring
+    name: OT network security monitoring
+    category: Security monitoring
+    summary: OT network monitoring tools passively observe traffic on control networks to build an inventory of devices, learn normal behaviour and alert defenders to unexpected connections, commands or changes.
+    details:
+      layer: cross
+      what_it_does: Copies network traffic from switches or taps, decodes industrial protocols, identifies assets and communication patterns, and raises alerts that feed a security operations team.
+      why_it_matters: Many energy control environments historically had little visibility. Government advisories on threats to energy OT consistently recommend monitoring for unusual activity, and passive methods avoid disturbing sensitive equipment.
+      role_in_energy_operations: Deployed in control centers, substations, plants and pipeline facilities, with alerts handled jointly by security and operations staff.
+      related_systems:
+        - Centralised security logging and security operations
+        - SCADA, DCS and field devices being monitored
+        - Asset inventory and configuration management records
+      safety_considerations: Active scanning can disrupt older devices. Monitoring should be passive by default, and any active query should be tested and approved with operations.
+      defensive_practices:
+        - Prioritise monitoring at IT/OT boundaries and at critical sites
+        - Tune alerts with operations staff who understand normal process behaviour
+        - Integrate alerts into incident escalation procedures that include engineering
+        - Use findings to keep the asset inventory current
+      standards_and_resources:
+        - NERC CIP internal network security monitoring requirements
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST SP 800-82 Rev. 3
+        - MITRE ATT&CK for ICS (as a defensive reference)
+    sources: [cisa-cpg, nist-sp-800-82r3, nerc-cip, mitre-attack-ics]
+    related:
+      - technology:scada
+      - technology:substation-automation
+      - technology:enterprise-it-systems
+      - "USED_IN facility:grid-control-center"
+      - "USED_IN facility:transmission-substation"
+      - "USED_IN facility:compressor-station"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:industrial-network-monitoring"
+      - "PROTECTED_BY control:industrial-anomaly-detection"
+      - "PROTECTED_BY control:security-operations"
+      - "PROTECTED_BY control:incident-escalation"
+      - threat:state-sponsored-prepositioning
+      - threat:industrial-malware
+      - incident:volt-typhoon-advisory-2024
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: enterprise-it-systems
+    name: Enterprise IT systems
+    category: Enterprise IT
+    summary: Enterprise IT covers the business systems energy companies depend on, such as email, identity directories, billing and customer systems, trading and scheduling, finance and asset management.
+    details:
+      layer: enterprise_it
+      what_it_does: Supports customer service, billing, energy trading and scheduling, work and asset management, human resources and corporate communications.
+      why_it_matters: Ransomware and other intrusions most often start in enterprise IT. Some operational processes, such as pipeline scheduling and billing for deliveries, depend on business systems, so an IT outage can disrupt energy delivery even if control systems are untouched.
+      role_in_energy_operations: Interfaces with OT through historians, outage management, meter data and market systems; identity systems often control access to both.
+      related_systems:
+        - Identity and access management
+        - Customer information, billing and meter data management systems
+        - Trading, scheduling and market interfaces
+        - Process historians and other IT/OT integration points
+      safety_considerations: Identify which operational functions depend on IT so that plans exist to operate safely if IT is lost.
+      defensive_practices:
+        - Require multifactor authentication and protect privileged accounts
+        - Patch internet-facing systems promptly, prioritising known exploited vulnerabilities
+        - Keep offline, tested backups and practise restoration
+        - Map IT dependencies of operational processes
+        - Train staff to recognise and report phishing
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - DOE C2M2
+    sources: [nist-csf-2, cisa-cpg, doe-c2m2, cisa-stopransomware]
+    related:
+      - technology:cloud-and-remote-services
+      - technology:process-historian
+      - technology:advanced-metering-infrastructure
+      - "USED_IN facility:grid-control-center"
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:petroleum"
+      - "BELONGS_TO segment:natural-gas"
+      - "PROTECTED_BY control:multifactor-authentication"
+      - "PROTECTED_BY control:risk-based-patch-management"
+      - "PROTECTED_BY control:offline-backups"
+      - "PROTECTED_BY control:endpoint-protection"
+      - threat:ransomware
+      - threat:phishing
+      - threat:credential-compromise
+      - incident:colonial-pipeline-ransomware-2021
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: cloud-and-remote-services
+    name: Cloud and remote services
+    category: Enterprise IT
+    summary: Energy companies increasingly use cloud platforms and vendor remote services for analytics, forecasting, fleet monitoring and even some operational functions, which brings flexibility but also new dependencies.
+    details:
+      layer: cross
+      what_it_does: Hosts business applications, analytics and data platforms; provides manufacturers' remote monitoring of turbines, inverters and batteries; and supports remote work and vendor support sessions.
+      why_it_matters: Cloud and remote services can improve efficiency and resilience, but they extend the attack surface to third parties and internet connectivity. Regulators and standards bodies are actively considering how cloud use interacts with requirements such as NERC CIP.
+      role_in_energy_operations: Widely used for enterprise functions and renewable fleet monitoring; use for real-time control is more limited and subject to careful risk assessment.
+      related_systems:
+        - Enterprise IT and identity systems
+        - DERMS, inverter and battery fleet platforms
+        - Process historians and digital twins
+      safety_considerations: Remote platforms should not be able to override local safety and protection functions, and operations must continue safely if connectivity is lost.
+      defensive_practices:
+        - Define shared responsibilities with each provider and set contractual security requirements
+        - Federate identity and enforce multifactor authentication for cloud consoles
+        - Log and review vendor remote sessions
+        - Design operations to tolerate loss of cloud connectivity
+      standards_and_resources:
+        - NIST Cybersecurity Framework 2.0
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NERC CIP (applicability to cloud services is evolving; re-verify current status)
+    sources: [nist-csf-2, cisa-cpg, nerc-cip]
+    related:
+      - technology:enterprise-it-systems
+      - technology:derms
+      - technology:digital-twins
+      - "USED_IN facility:wind-farm"
+      - "USED_IN facility:solar-farm"
+      - "USED_IN facility:battery-storage-facility"
+      - "BELONGS_TO segment:renewable-energy"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:supplier-governance"
+      - "PROTECTED_BY control:secure-remote-access-architecture"
+      - "PROTECTED_BY control:centralized-security-logging"
+      - threat:third-party-compromise
+      - threat:misconfiguration
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Emerging technologies
+  - slug: small-modular-reactors
+    name: Small modular reactors (SMRs) and advanced reactors
+    category: Emerging technologies
+    summary: Small modular reactors are nuclear reactors designed to be smaller than conventional plants and built largely from factory-made modules, with the aim of lowering construction risk and enabling more flexible siting.
+    details:
+      layer: safety
+      what_it_does: Generates electricity or process heat using reactor designs that range from smaller light-water reactors to advanced designs using other coolants, often relying on passive safety features.
+      why_it_matters: SMRs and advanced reactors are being pursued to provide firm, carbon-free power, including for industrial users and data centers. Their digital-first instrumentation and control designs make cybersecurity part of design from the start.
+      role_in_energy_operations: Mostly at the design, licensing and early deployment stage in the United States; NRC licensing frameworks for advanced reactors are being developed and applied.
+      related_systems:
+        - Maturity - early deployment; designs and licensing are progressing and timelines should be re-verified
+        - Digital instrumentation and control platforms
+        - Grid integration and, for some designs, industrial heat applications
+      safety_considerations: Passive safety designs aim to reduce reliance on active systems and operator action; security and cyber requirements are being adapted to new designs by the NRC.
+    sources: [doe-ne, nrc]
+    related:
+      - technology:light-water-reactor
+      - "USED_IN facility:nuclear-power-plant"
+      - "BELONGS_TO segment:nuclear-power"
+      - "PROTECTED_BY control:safety-system-independence"
+      - "GUIDED_BY regulation:nrc-10-cfr-73-54"
+      - "GUIDED_BY regulation:nrc-10-cfr-50"
+    last_verified: 2026-12-19
+
+  - slug: long-duration-energy-storage
+    name: Long-duration energy storage
+    category: Emerging technologies
+    summary: Long-duration energy storage refers to technologies that can store energy for many hours to days, such as flow batteries, thermal storage, compressed air and novel chemistries, to cover longer gaps between supply and demand.
+    details:
+      layer: ot
+      what_it_does: Stores surplus electricity or heat and returns it over extended periods, complementing shorter-duration batteries.
+      why_it_matters: As variable renewable generation grows, storage that covers multi-day weather events and seasonal shifts could improve reliability and reduce reliance on peaking plants. DOE has set long-duration storage cost-reduction goals under its Energy Storage Grand Challenge and related initiatives.
+      role_in_energy_operations: Mostly in demonstration and early commercial deployment; pumped storage hydropower is the established long-duration technology.
+      related_systems:
+        - Maturity - demonstration to early commercial; performance and cost should be re-verified
+        - Battery energy storage and pumped storage hydropower
+        - Grid-forming inverters and plant controllers
+    sources: [doe-storage]
+    related:
+      - technology:battery-energy-storage
+      - technology:pumped-storage-hydro
+      - "USED_IN facility:battery-storage-facility"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:supplier-governance"
+    last_verified: 2026-12-19
+
+  - slug: clean-hydrogen-electrolysis
+    name: Clean hydrogen production by electrolysis
+    category: Emerging technologies
+    summary: Electrolysers use electricity to split water into hydrogen and oxygen. When powered by low-carbon electricity, they can produce hydrogen for industry, transport or energy storage with low emissions.
+    details:
+      layer: ot
+      what_it_does: Runs electrolysis stacks with power electronics, water treatment, gas handling and compression, under plant control and safety systems.
+      why_it_matters: Hydrogen could decarbonise hard-to-electrify uses and provide flexible demand for the grid. Federal programs, including regional clean hydrogen hubs and tax incentives, have supported development; their current status should be re-verified.
+      role_in_energy_operations: Early commercial scale; links the electricity and gas systems and introduces flammable-gas safety considerations at new kinds of sites.
+      related_systems:
+        - Maturity - early commercial; programs and incentives subject to policy change
+        - Plant control and safety instrumented systems
+        - Hydrogen storage, pipelines and blending with natural gas
+      safety_considerations: Hydrogen is highly flammable and leaks readily; detection, ventilation, safety systems and codes for hydrogen handling are essential.
+    sources: [doe-hydrogen]
+    related:
+      - technology:safety-instrumented-systems
+      - "BELONGS_TO segment:hydrogen-and-emerging-fuels"
+      - "PROTECTED_BY control:safety-system-independence"
+      - "GUIDED_BY regulation:iija-energy"
+    last_verified: 2026-12-19
+
+  - slug: carbon-capture-and-storage
+    name: Carbon capture and storage (CCS)
+    category: Emerging technologies
+    summary: Carbon capture and storage separates carbon dioxide from power plant or industrial exhaust, or from the air, and transports it for permanent storage deep underground or for use.
+    details:
+      layer: ot
+      what_it_does: Uses solvents, sorbents or other processes to capture CO2, compresses it, and moves it by pipeline to geological storage sites that are monitored over the long term.
+      why_it_matters: CCS is one pathway for reducing emissions from fossil-fuelled generation and heavy industry. It adds process plant, pipelines and injection wells with their own control, safety and monitoring needs.
+      role_in_energy_operations: Operating at a limited number of facilities, with further projects in development supported by federal programs; CO2 pipelines fall under PHMSA safety oversight.
+      related_systems:
+        - Maturity - limited commercial operation; project pipeline and incentives should be re-verified
+        - Plant DCS and safety systems
+        - CO2 pipelines and injection site monitoring
+      safety_considerations: CO2 is an asphyxiant at high concentrations; pipeline integrity and release planning are important safety elements.
+    sources: [doe-fecm, epa-ghgrp]
+    related:
+      - technology:plant-distributed-control-system
+      - "USED_IN facility:thermal-power-plant"
+      - "BELONGS_TO segment:coal"
+      - "BELONGS_TO segment:natural-gas"
+      - "GUIDED_BY regulation:epa-ghgrp"
+      - "GUIDED_BY regulation:phmsa-pipeline-safety-regulations"
+    last_verified: 2026-12-19
+
+  - slug: dynamic-line-rating
+    name: Dynamic line rating (DLR)
+    category: Emerging technologies
+    summary: Dynamic line rating estimates how much power a transmission line can safely carry based on actual weather and line conditions, instead of fixed conservative assumptions, often unlocking extra capacity.
+    details:
+      layer: ot
+      what_it_does: Uses sensors and weather data to calculate real-time line ratings and supplies them to the operator's energy management system.
+      why_it_matters: Better ratings can relieve congestion and integrate more generation using existing lines. FERC Order No. 881 requires ambient-adjusted ratings, a step toward dynamic ratings, and FERC has examined DLR further.
+      role_in_energy_operations: Piloted and in early deployment by transmission owners; rating data becomes an input that must be trustworthy.
+      related_systems:
+        - Maturity - early deployment; regulatory requirements evolving
+        - Energy management systems
+        - Weather data feeds and line sensors
+      safety_considerations: Ratings protect conductors against overheating and excessive sag; data integrity and fallback to conservative ratings are important.
+    sources: [ferc, doe-oe]
+    related:
+      - technology:energy-management-system
+      - "USED_IN facility:grid-control-center"
+      - "BELONGS_TO segment:electricity"
+      - "GUIDED_BY regulation:ferc-order-881"
+    last_verified: 2026-12-19
+
+  - slug: ai-for-grid-operations
+    name: Artificial intelligence for grid operations
+    category: Emerging technologies
+    summary: Utilities and grid operators are exploring artificial intelligence and machine learning to forecast load and renewable output, detect equipment problems early, speed interconnection studies and support operators' decisions.
+    details:
+      layer: cross
+      what_it_does: Learns patterns from operational, weather and asset data to produce forecasts, anomaly alerts and recommendations that people review and act on.
+      why_it_matters: AI could help manage a more complex, variable grid, but errors, poor-quality data or manipulation could mislead operators. DOE and NIST have published guidance on assessing and managing AI risks, including in critical infrastructure.
+      role_in_energy_operations: Mostly in forecasting, maintenance and planning; use in real-time control is limited and keeps a human in the loop.
+      related_systems:
+        - Maturity - growing use in forecasting and maintenance; real-time control use is early
+        - Energy management systems and historians
+        - Digital twins
+      safety_considerations: Keep human oversight of operational decisions, validate models against physical understanding, and design fallbacks for when AI outputs are unavailable or untrustworthy.
+    sources: [nist-ai-rmf, doe-ceser]
+    related:
+      - technology:energy-management-system
+      - technology:digital-twins
+      - technology:phasor-measurement-units
+      - "USED_IN facility:grid-control-center"
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:human-oversight"
+      - threat:ai-social-engineering
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: digital-twins
+    name: Digital twins
+    category: Emerging technologies
+    summary: A digital twin is a continuously updated virtual model of a physical asset or system, such as a turbine, substation or grid region, used to monitor condition, test changes and plan operations safely.
+    details:
+      layer: cross
+      what_it_does: Combines engineering models with live and historical data to simulate behaviour, predict failures and try out operating strategies without touching the real system.
+      why_it_matters: Twins can improve maintenance, training and planning. Because they aggregate detailed engineering and operational data, they are sensitive information assets that must be protected.
+      role_in_energy_operations: Used in generation fleet performance, asset management and grid planning, with growing interest for operator training and cyber-physical exercises on fictional or sanitised models.
+      related_systems:
+        - Maturity - established for some assets; system-wide twins are emerging
+        - Process historians and cloud analytics
+        - AI for grid operations
+    sources: [doe-oe, nist-sp-800-82r3]
+    related:
+      - technology:process-historian
+      - technology:ai-for-grid-operations
+      - technology:cloud-and-remote-services
+      - "BELONGS_TO segment:electricity"
+      - "PROTECTED_BY control:least-privilege"
+      - threat:information-theft
+    last_verified: 2026-12-19
+
+  - slug: vehicle-grid-integration
+    name: Vehicle-grid integration
+    category: Emerging technologies
+    summary: Vehicle-grid integration manages electric vehicle charging, and in some cases lets vehicles send power back, so that growing EV demand supports rather than strains the grid.
+    details:
+      layer: cross
+      what_it_does: Uses chargers, charging networks and communication protocols to schedule charging, respond to grid signals and, with bidirectional equipment, discharge to buildings or the grid.
+      why_it_matters: EV charging is a growing load. Managed charging can shift demand away from peaks, but large networked charger fleets also form a distributed attack surface that could affect local networks if poorly secured.
+      role_in_energy_operations: Managed charging programs are in use; bidirectional services are in pilots and early deployment.
+      related_systems:
+        - Maturity - managed charging in use; bidirectional services early
+        - DERMS and aggregator platforms
+        - Charging network cloud platforms
+    sources: [doe-vehicle-technologies, nist-ir-7628]
+    related:
+      - technology:derms
+      - technology:cloud-and-remote-services
+      - "BELONGS_TO segment:electricity"
+      - "BELONGS_TO segment:energy-storage"
+      - "PROTECTED_BY control:supplier-governance"
+      - threat:third-party-compromise
+      - "GUIDED_BY regulation:nist-ir-7628"
+    last_verified: 2026-12-19
+
+  - slug: advanced-geothermal
+    name: Advanced and enhanced geothermal systems
+    category: Emerging technologies
+    summary: Enhanced geothermal systems create or improve underground pathways in hot rock so that water can circulate and bring heat to the surface, extending geothermal power beyond the few places with natural hydrothermal reservoirs.
+    details:
+      layer: ot
+      what_it_does: Drills deep wells, engineers fracture networks in hot rock, circulates fluid to extract heat, and generates electricity in surface power plants.
+      why_it_matters: Geothermal can provide firm, low-carbon power around the clock. Advances in drilling and reservoir engineering, some borrowed from oil and gas, are expanding its potential; DOE supports this through its Geothermal Technologies Office.
+      role_in_energy_operations: Demonstration and early commercial projects; conventional hydrothermal plants already operate in western states.
+      related_systems:
+        - Maturity - demonstration to early commercial
+        - Plant control systems and well-field monitoring
+        - Induced seismicity monitoring
+      safety_considerations: Subsurface operations require monitoring and management of induced seismicity and well integrity.
+    sources: [doe-geothermal, eia-energy-explained]
+    related:
+      - technology:plant-distributed-control-system
+      - "BELONGS_TO segment:renewable-energy"
+      - "USED_IN facility:thermal-power-plant"
+    last_verified: 2026-12-19

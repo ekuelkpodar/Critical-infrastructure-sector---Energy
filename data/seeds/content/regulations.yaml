@@ -1,0 +1,880 @@
+table: regulatory_documents
+# Energy sector laws, regulations, standards and programs. Status information was reviewed on 2026-12-19.
+# Plain-language summaries only; standards text is never reproduced. Nothing here is legal advice:
+# applicability depends on the facts of each operation and must be confirmed against the official text.
+# Where a status is marked "re-verify", rulemaking, litigation or reissuance was ongoing or uncertain
+# at the verification date and the official source should be checked before relying on it.
+sources:
+  - {slug: ecfr, name: Electronic Code of Federal Regulations, publisher: U.S. Government Publishing Office / Office of the Federal Register, url: "https://www.ecfr.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: federal-register, name: Federal Register, publisher: Office of the Federal Register, url: "https://www.federalregister.gov/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: osha-1910-269-std, name: "29 CFR 1910.269 Electric Power Generation, Transmission, and Distribution", publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: osha-1910-119-std, name: "29 CFR 1910.119 Process Safety Management of Highly Hazardous Chemicals", publisher: Occupational Safety and Health Administration, url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ------------------------------------------------------------------ electricity reliability
+  - slug: nerc-cip
+    name: NERC Critical Infrastructure Protection (CIP) Reliability Standards
+    category: Electric reliability and security
+    summary: A family of mandatory standards that require owners and operators of the North American bulk power system to identify their critical cyber systems and protect them with security management, access control, monitoring, incident response, recovery and supply-chain measures.
+    issuing_authority: North American Electric Reliability Corporation (approved and enforced under FERC oversight in the United States)
+    jurisdiction: United States (federal, under FPA section 215); also adopted in Canadian provinces
+    doc_type: regulation
+    publication_date: "2008-01-18"
+    revision_date: null
+    effective_date: "2016-07-01"
+    legal_status: "In force (mandatory and enforceable for registered entities). Individual CIP standards are revised regularly, so the version in effect for a given requirement changes over time; re-verify current versions and effective dates on NERC's US standards page. Status reviewed 2026-12-19."
+    official_url: "https://www.nerc.com/pa/Stand/Pages/USRelStand.aspx"
+    versions:
+      - {label: "CIP Version 1 (FERC Order No. 706)", date: "2008-01-18", change_summary: "FERC approved the first set of mandatory CIP standards and directed many improvements."}
+      - {label: "CIP Version 5 (FERC Order No. 791)", date: "2013-11-22", change_summary: "Introduced the impact-rating approach (high, medium, low) for BES Cyber Systems; mandatory compliance for most requirements began on 1 July 2016."}
+      - {label: "Supply chain risk management (FERC Order No. 850)", date: "2018-10-18", change_summary: "Approved CIP-013 and related changes requiring supply-chain cyber risk management plans."}
+      - {label: "Internal network security monitoring directive (FERC Order No. 887)", date: "2023-01-19", change_summary: "Directed NERC to develop requirements for internal network security monitoring inside trusted zones of high- and medium-impact systems. NERC developed a new standard in response; re-verify its approval and effective dates."}
+    details:
+      scope: Cyber and physical security of BES Cyber Systems and their associated assets, including categorization, security management controls, personnel and training, electronic security perimeters, physical security of cyber systems, system security management, incident reporting and response, recovery plans, configuration change management, information protection, supply chain and the physical security of critical transmission stations (CIP-014).
+      applicability: Registered entities such as balancing authorities, transmission owners and operators, generator owners and operators, and reliability coordinators. Obligations scale with the impact rating of each cyber system. This summary is educational and not a compliance determination.
+      relevant_controls:
+        - bes-cyber-system-categorization
+        - electronic-security-perimeters
+        - asset-inventory
+        - remote-access-control
+        - privileged-access-management
+        - configuration-management
+        - risk-based-patch-management
+        - security-training
+        - incident-response-plans
+        - restoration-testing
+        - supplier-governance
+        - centralized-security-logging
+    sources: [nerc-cip, nerc-standards, ferc]
+    related: ["BELONGS_TO regulation:nerc-reliability-standards", "regulation:federal-power-act-215", "regulation:nerc-cip-014", "org:nerc", "org:ferc", "org:e-isac", "segment:electricity", "facility:grid-control-center", "facility:transmission-substation", "technology:energy-management-system", "technology:scada", "MITIGATED_BY control:electronic-security-perimeters", "threat:unauthorized-remote-access", "threat:third-party-compromise"]
+    last_verified: 2026-12-19
+
+  - slug: nerc-reliability-standards
+    name: NERC Reliability Standards (bulk power system)
+    category: Electric reliability and security
+    summary: Mandatory, enforceable rules for planning and operating the bulk power system in North America, covering areas such as balancing, transmission operations, emergency operations, protection systems, vegetation management, modeling and cold-weather preparedness.
+    issuing_authority: North American Electric Reliability Corporation (approved by FERC in the United States)
+    jurisdiction: United States (federal); also applied by Canadian provincial authorities and in part of Mexico
+    doc_type: regulation
+    publication_date: "2007-03-16"
+    revision_date: null
+    effective_date: "2007-06-18"
+    legal_status: "In force. Standards are added, retired and revised continuously through NERC's standards process with FERC approval. Cold-weather and inverter-based-resource requirements in particular were being expanded after recent events; re-verify current versions. Status reviewed 2026-12-19."
+    official_url: "https://www.nerc.com/pa/Stand/Pages/ReliabilityStandards.aspx"
+    versions:
+      - {label: "First mandatory standards (FERC Order No. 693)", date: "2007-03-16", change_summary: "FERC approved the first set of mandatory reliability standards; enforcement in the United States began on 18 June 2007."}
+      - {label: Post-Winter Storm Uri cold-weather standards, date: null, change_summary: "Following the 2021 FERC-NERC inquiry, NERC developed and FERC approved cold-weather preparedness standards for generators and operators, revised in several phases. Re-verify the version in effect."}
+    details:
+      scope: Resource and demand balancing, communications, emergency preparedness and operations, facility design and ratings, interconnection reliability operations, modeling, nuclear plant interface coordination, personnel training, protection and control, transmission operations and planning, vegetation management, and critical infrastructure protection (CIP).
+      applicability: Entities registered with NERC by function (for example generator owner, transmission operator, balancing authority, reliability coordinator). Regional entities monitor compliance and enforce penalties under FERC oversight.
+      relevant_controls:
+        - protection-system-integrity
+        - manual-operations-readiness
+        - incident-response-plans
+        - recovery-exercises
+        - communications-planning
+        - time-source-resilience
+        - regulatory-awareness
+    sources: [nerc-standards, nerc, ferc]
+    related: ["regulation:federal-power-act-215", "regulation:nerc-cip", "org:nerc", "org:ferc", "org:npcc", "org:rf", "org:serc", "org:texas-re", "org:wecc", "org:mro", "segment:electricity", "incident:northeast-blackout-2003", "incident:winter-storm-uri-2021", "incident:southwest-blackout-2011", "safety:cold-weather-preparedness", "safety:vegetation-management", "safety:protection-and-control", "safety:system-restoration-and-black-start"]
+    last_verified: 2026-12-19
+
+  - slug: nerc-cip-014
+    name: "NERC CIP-014 Physical Security"
+    category: Electric reliability and security
+    summary: A NERC standard requiring transmission owners to identify transmission stations and substations whose loss could cause widespread instability or cascading, have the assessment independently verified, evaluate threats and vulnerabilities, and put physical security plans in place.
+    issuing_authority: North American Electric Reliability Corporation (approved by FERC)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2014-11-20"
+    revision_date: null
+    effective_date: "2015-10-01"
+    legal_status: "In force. After the December 2022 attacks on substations in North Carolina, FERC directed NERC to evaluate whether the standard's applicability and requirements are adequate, and NERC reported back in 2023; further revisions were under consideration. Re-verify the current version and any pending changes. Status reviewed 2026-12-19."
+    official_url: "https://www.nerc.com/pa/Stand/Pages/USRelStand.aspx"
+    versions:
+      - {label: FERC directive to develop a physical security standard, date: "2014-03-07", change_summary: "Following the 2013 Metcalf substation attack, FERC directed NERC to develop physical security requirements for critical facilities."}
+      - {label: "CIP-014-1 approved (FERC Order No. 802)", date: "2014-11-20", change_summary: "FERC approved the first physical security standard; it became effective on 1 October 2015."}
+      - {label: FERC order on adequacy review, date: "2022-12-15", change_summary: "FERC directed NERC to study the adequacy of CIP-014, including its applicability criteria, and report back."}
+    details:
+      scope: Risk assessment to identify critical transmission stations and substations (and their primary control centers), third-party verification, threat and vulnerability evaluation, and development and review of physical security plans. The identities of the assessed facilities are protected as sensitive information.
+      applicability: Transmission owners whose facilities meet the standard's criteria, and the transmission operators of the associated primary control centers. This summary is educational; check the current standard text for criteria.
+      relevant_controls:
+        - substation-physical-protection
+        - cyber-risk-management
+        - asset-inventory
+        - coordination-with-safety-and-authorities
+        - incident-response-plans
+    sources: [nerc-cip, ferc-metcalf, doe-moore-county]
+    related: ["BELONGS_TO regulation:nerc-cip", "incident:metcalf-substation-attack-2013", "incident:moore-county-substation-attacks-2022", "threat:physical-attacks-on-grid-assets", "facility:transmission-substation", "facility:grid-control-center", "guidance:perimeter-and-substation-protection", "org:nerc", "org:ferc", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ FERC orders
+  - slug: ferc-order-2023
+    name: "FERC Order No. 2023 (generator interconnection reform)"
+    category: Electricity markets and transmission
+    summary: A 2023 FERC rule that reformed how new generators and storage connect to the transmission grid, moving from a first-come, first-served queue to cluster studies with stronger readiness requirements and firm study deadlines.
+    issuing_authority: Federal Energy Regulatory Commission
+    jurisdiction: United States (federal; FERC-jurisdictional transmission providers)
+    doc_type: regulation
+    publication_date: "2023-07-27"
+    revision_date: "2024-03-21"
+    effective_date: null
+    legal_status: "In force; transmission providers have made compliance filings that FERC reviews region by region. Order No. 2023-A (March 2024) largely affirmed the rule. Petitions for court review were filed; re-verify litigation and compliance status. Status reviewed 2026-12-19."
+    official_url: "https://www.ferc.gov/explainer-interconnection-final-rule"
+    versions:
+      - {label: Order No. 2023 final rule, date: "2023-07-27", change_summary: "Adopted cluster studies, a first-ready, first-served approach, higher financial and site-control commitments, study deadlines with penalties for late transmission providers, affected-system coordination and consideration of alternative transmission technologies."}
+      - {label: Order No. 2023-A rehearing order, date: "2024-03-21", change_summary: "Addressed rehearing requests, largely sustaining the rule with some clarifications."}
+    details:
+      scope: Generator interconnection procedures and agreements in transmission providers' open access tariffs, including queue processing, study timelines, readiness deposits, withdrawal penalties, affected-system studies and modeling of storage and co-located resources.
+      applicability: Public utility transmission providers subject to FERC jurisdiction. ERCOT, outside FERC's rate jurisdiction for most purposes, is not covered. Implementation details differ by region through compliance filings.
+      relevant_controls:
+        - regulatory-awareness
+        - cyber-risk-management
+    sources: [ferc-order-2023, lbnl-queued-up, ferc]
+    related: ["regulation:ferc-order-1920", "regulation:ieee-1547", "org:ferc", "org:pjm", "org:miso", "org:caiso", "org:spp", "org:nyiso", "org:iso-ne", "segment:electricity", "segment:renewable-energy", "segment:energy-storage", "technology:inverter-based-resources"]
+    last_verified: 2026-12-19
+
+  - slug: ferc-order-1920
+    name: "FERC Order No. 1920 (long-term regional transmission planning)"
+    category: Electricity markets and transmission
+    summary: A 2024 FERC rule requiring transmission providers to plan the regional grid over a long horizon using multiple scenarios, weigh a defined set of benefits, and involve states in deciding how costs are shared.
+    issuing_authority: Federal Energy Regulatory Commission
+    jurisdiction: United States (federal; FERC-jurisdictional transmission providers)
+    doc_type: regulation
+    publication_date: "2024-05-13"
+    revision_date: "2024-11-21"
+    effective_date: null
+    legal_status: "In force subject to compliance filings and pending court challenges. Order No. 1920-A (November 2024) addressed rehearing and expanded the role of states; a further rehearing order followed in 2025. Re-verify litigation, compliance deadlines and any later Commission action. Status reviewed 2026-12-19."
+    official_url: "https://www.ferc.gov/explainer-transmission-planning-and-cost-allocation-final-rule"
+    versions:
+      - {label: Order No. 1920 final rule, date: "2024-05-13", change_summary: "Required long-term regional transmission planning over a twenty-year horizon with multiple scenarios, specified benefits to evaluate, consideration of right-sizing replacement facilities and engagement with states on cost allocation."}
+      - {label: Order No. 1920-A rehearing order, date: "2024-11-21", change_summary: "Sustained the rule with changes, including more opportunities for state input on scenarios and cost allocation."}
+    details:
+      scope: Regional transmission planning and cost allocation processes in transmission providers' tariffs, including scenario development, benefit metrics, selection criteria, interregional coordination and the treatment of local transmission facilities.
+      applicability: Public utility transmission providers in FERC-jurisdictional planning regions. Outcomes depend on regional compliance filings.
+      relevant_controls:
+        - regulatory-awareness
+    sources: [ferc-order-1920, ferc]
+    related: ["regulation:ferc-order-2023", "regulation:ferc-order-881", "regulation:federal-power-act-215", "org:ferc", "org:naruc", "segment:electricity", "technology:hvdc-transmission", "technology:dynamic-line-rating"]
+    last_verified: 2026-12-19
+
+  - slug: ferc-order-881
+    name: "FERC Order No. 881 (transmission line ratings)"
+    category: Electricity markets and transmission
+    summary: A 2021 FERC rule requiring transmission providers to use ambient-adjusted ratings, which change with air temperature, for near-term transmission service, and seasonal ratings for longer-term service, so that line limits better reflect real conditions.
+    issuing_authority: Federal Energy Regulatory Commission
+    jurisdiction: United States (federal; FERC-jurisdictional transmission providers)
+    doc_type: regulation
+    publication_date: "2021-12-16"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force with multi-year implementation; compliance timelines and regional requests for extension should be re-verified. FERC separately sought comment in 2024 on requiring dynamic line ratings; that proceeding was not a final rule as of the last check. Status reviewed 2026-12-19."
+    official_url: "https://www.ferc.gov/"
+    versions:
+      - {label: Order No. 881 final rule, date: "2021-12-16", change_summary: "Required ambient-adjusted ratings for near-term transmission service, seasonal ratings, a system of unique ratings identifiers, and transparency of ratings and methodologies to market monitors and the public."}
+    details:
+      scope: How transmission line ratings are calculated and used in transmission service, including temperature-based adjustments, seasonal ratings, emergency ratings and data sharing with RTOs and market monitors.
+      applicability: Public utility transmission providers, with specific obligations for RTOs and ISOs. Dynamic line ratings that use real-time weather data are encouraged but were not required by this order.
+      relevant_controls:
+        - configuration-management
+        - asset-inventory
+    sources: [ferc, federal-register]
+    related: ["regulation:ferc-order-1920", "technology:dynamic-line-rating", "technology:energy-management-system", "org:ferc", "segment:electricity", "safety:extreme-heat-and-wildfire-mitigation"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ laws
+  - slug: federal-power-act-215
+    name: "Federal Power Act section 215 (electric reliability)"
+    category: Energy law
+    summary: The section of the Federal Power Act that makes bulk power system reliability standards mandatory, lets FERC certify an Electric Reliability Organization to write and enforce them, and gives FERC oversight and penalty authority.
+    issuing_authority: U.S. Congress (administered by FERC)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2005-08-08"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force (16 U.S.C. 824o). Added by the Energy Policy Act of 2005; NERC was certified as the Electric Reliability Organization in 2006. Status reviewed 2026-12-19."
+    official_url: "https://www.congress.gov/bill/109th-congress/house-bill/6"
+    versions:
+      - {label: Enacted through the Energy Policy Act of 2005, date: "2005-08-08", change_summary: "Created mandatory reliability standards, the Electric Reliability Organization model and FERC enforcement authority."}
+      - {label: "FERC Order No. 672 (ERO certification rules)", date: "2006-02-03", change_summary: "Set rules for certifying the ERO and approving and enforcing reliability standards."}
+      - {label: NERC certified as ERO, date: "2006-07-20", change_summary: "FERC certified NERC as the Electric Reliability Organization for the United States."}
+    details:
+      scope: Users, owners and operators of the bulk power system. Covers standards development, approval, compliance monitoring and enforcement, delegation to regional entities and reliability assessments. Excludes local distribution and Alaska and Hawaii.
+      applicability: Applies through registered entities under NERC's compliance registry. Section 215A, added later by the FAST Act, covers grid security emergencies.
+      relevant_controls:
+        - regulatory-awareness
+        - executive-accountability
+        - incident-response-ownership
+    sources: [congress-epact2005, ferc, nerc]
+    related: ["BELONGS_TO regulation:epact-2005", "regulation:nerc-reliability-standards", "regulation:nerc-cip", "regulation:fast-act-grid-security", "org:ferc", "org:nerc", "segment:electricity", "incident:northeast-blackout-2003"]
+    last_verified: 2026-12-19
+
+  - slug: epact-2005
+    name: Energy Policy Act of 2005
+    category: Energy law
+    summary: A broad federal energy law that, among many provisions, made electric reliability standards mandatory, expanded FERC's authorities, repealed the Public Utility Holding Company Act of 1935, created loan guarantee programs and set early renewable fuel requirements.
+    issuing_authority: U.S. Congress
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2005-08-08"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force as amended (Public Law 109-58). Many provisions have since been amended by later laws; re-verify the specific provision of interest. Status reviewed 2026-12-19."
+    official_url: "https://www.congress.gov/bill/109th-congress/house-bill/6"
+    versions:
+      - {label: Enacted, date: "2005-08-08", change_summary: "Signed into law; added FPA section 215 (reliability) and section 216 (backstop transmission siting), strengthened FERC market-manipulation authority and created the Title XVII loan guarantee program."}
+    details:
+      scope: Energy efficiency, renewable energy, oil and gas, coal, nuclear, hydrogen, electricity (reliability, transmission and markets), tax incentives and research programs.
+      applicability: Varies by title and section; many provisions are implemented through FERC, DOE and other agency rules.
+      relevant_controls:
+        - regulatory-awareness
+    sources: [congress-epact2005]
+    related: ["regulation:federal-power-act-215", "org:ferc", "org:doe", "segment:electricity", "segment:nuclear-power", "segment:natural-gas", "segment:hydrogen-and-emerging-fuels"]
+    last_verified: 2026-12-19
+
+  - slug: fast-act-grid-security
+    name: "FAST Act grid security provisions (FPA section 215A)"
+    category: Energy law
+    summary: Provisions of the 2015 Fixing America's Surface Transportation Act that let the Secretary of Energy issue emergency orders to protect the grid after a Presidential declaration of a grid security emergency, and that protect sensitive critical electric infrastructure information from public disclosure.
+    issuing_authority: U.S. Congress (administered by DOE and FERC)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2015-12-04"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force (Public Law 114-94, section 61003, adding FPA section 215A). Implemented through DOE procedures for grid security emergency orders and FERC and DOE rules on critical electric infrastructure information (CEII). Re-verify implementing rules. Status reviewed 2026-12-19."
+    official_url: "https://www.congress.gov/bill/114th-congress/house-bill/22"
+    versions:
+      - {label: Enacted, date: "2015-12-04", change_summary: "Added FPA section 215A on grid security emergencies and CEII and required a plan for a strategic transformer reserve."}
+    details:
+      scope: Grid security emergencies (including cyber and physical attacks, electromagnetic pulse and geomagnetic disturbances), emergency orders to protect or restore critical electric or defense critical electric infrastructure, CEII designation and sharing, and transformer reserve planning.
+      applicability: Owners and operators of the bulk power system and critical defense facilities when emergency orders are issued; CEII rules govern handling of designated information.
+      relevant_controls:
+        - incident-response-ownership
+        - coordination-with-safety-and-authorities
+        - information-sharing-e-isac
+        - incident-escalation
+    sources: [congress-fast-act, doe-ceser, ferc]
+    related: ["regulation:federal-power-act-215", "org:doe", "org:doe-ceser", "org:ferc", "segment:electricity", "guidance:spare-transformer-strategies", "threat:physical-attacks-on-grid-assets", "threat:cyber-physical"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ nuclear
+  - slug: nrc-10-cfr-73-54
+    name: "NRC cyber security rule (10 CFR 73.54)"
+    category: Nuclear safety and security
+    summary: An NRC regulation requiring operating nuclear power reactor licensees to protect digital systems that perform safety, security and emergency preparedness functions from cyber attacks through an approved cyber security plan.
+    issuing_authority: U.S. Nuclear Regulatory Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2009-03-27"
+    revision_date: null
+    effective_date: "2009-05-26"
+    legal_status: "In force. Licensees implemented their cyber security plans in milestones; NRC inspects compliance. Guidance (Regulatory Guide 5.71) was revised in 2023. Re-verify any rulemaking affecting new and advanced reactors. Status reviewed 2026-12-19."
+    official_url: "https://www.ecfr.gov/current/title-10/section-73.54"
+    versions:
+      - {label: Final rule published, date: "2009-03-27", change_summary: "Added 10 CFR 73.54 as part of a broader update of power reactor security requirements."}
+      - {label: Regulatory Guide 5.71 Revision 1, date: "2023-02", change_summary: "Updated NRC's guidance on an acceptable approach to meeting the cyber security rule."}
+    details:
+      scope: Digital computer, communication systems and networks associated with safety-related and important-to-safety functions, security functions, emergency preparedness functions and support systems whose compromise could affect those functions.
+      applicability: Holders of operating licenses for nuclear power reactors and certain combined licenses. Fuel cycle facilities and research reactors are addressed separately.
+      relevant_controls:
+        - asset-inventory
+        - network-segmentation
+        - it-ot-segmentation
+        - configuration-management
+        - safety-system-independence
+        - defensive-monitoring
+        - incident-response-plans
+        - security-training
+    sources: [nrc-cyber, ecfr, nrc]
+    related: ["regulation:nrc-10-cfr-50", "org:nrc", "segment:nuclear-power", "facility:nuclear-power-plant", "technology:light-water-reactor", "technology:safety-instrumented-systems", "control:safety-system-independence"]
+    last_verified: 2026-12-19
+
+  - slug: nrc-10-cfr-50
+    name: "NRC domestic licensing of production and utilization facilities (10 CFR Part 50)"
+    category: Nuclear safety and security
+    summary: The core NRC regulation for licensing and operating nuclear power reactors, covering construction permits and operating licenses, safety design criteria, quality assurance, emergency planning and reporting.
+    issuing_authority: U.S. Nuclear Regulatory Commission
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "1956"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force and frequently amended. Following the ADVANCE Act of 2024 and 2025 executive orders directing NRC to modernize and speed up licensing, NRC was revising its reactor rules, including a new framework for advanced reactors; re-verify current requirements. Status reviewed 2026-12-19."
+    official_url: "https://www.ecfr.gov/current/title-10/chapter-I/part-50"
+    versions:
+      - {label: Original regulation, date: "1956", change_summary: "Established the two-step licensing process (construction permit, then operating license) under the Atomic Energy Act."}
+      - {label: Post-Three Mile Island requirements, date: "1980", change_summary: "After the 1979 accident NRC added requirements on emergency planning, operator training, instrumentation and other areas; adopted through several rules in the following years."}
+    details:
+      scope: Licensing of commercial power and non-power reactors, general design criteria, quality assurance, emergency planning, fire protection, reporting of events, license renewal interfaces and decommissioning planning. Part 52 provides an alternative combined-license process.
+      applicability: Applicants for and holders of reactor licenses. New reactor designs may use Part 50, Part 52 or any newer framework NRC adopts.
+      relevant_controls:
+        - engineering-change-management
+        - approved-maintenance-procedures
+        - human-oversight
+        - safety-system-independence
+        - coordination-with-safety-and-authorities
+    sources: [nrc, ecfr, nrc-backgrounder-tmi]
+    related: ["regulation:nrc-10-cfr-73-54", "org:nrc", "org:doe", "segment:nuclear-power", "facility:nuclear-power-plant", "technology:light-water-reactor", "technology:small-modular-reactors", "incident:three-mile-island-1979", "safety:nuclear-safety-culture", "safety:emergency-planning"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ pipelines
+  - slug: phmsa-pipeline-safety-regulations
+    name: "PHMSA pipeline safety regulations (49 CFR Parts 190-199)"
+    category: Pipeline safety and security
+    summary: Federal safety rules for gas and hazardous liquid pipelines covering design, construction, operation, maintenance, integrity management, damage prevention, emergency response and reporting.
+    issuing_authority: Pipeline and Hazardous Materials Safety Administration (U.S. Department of Transportation)
+    jurisdiction: United States (federal; states may enforce for intrastate pipelines under certification)
+    doc_type: regulation
+    publication_date: "1970"
+    revision_date: "2022-08-24"
+    effective_date: null
+    legal_status: "In force and amended frequently. Several rulemakings (for example on gas pipeline leak detection and repair) were pending or under reconsideration; re-verify the current text on eCFR and PHMSA's rulemaking pages. Status reviewed 2026-12-19."
+    official_url: "https://www.phmsa.dot.gov/pipeline"
+    versions:
+      - {label: Initial federal gas pipeline standards, date: "1970", change_summary: "Federal minimum safety standards for gas pipelines adopted under the Natural Gas Pipeline Safety Act of 1968."}
+      - {label: Integrity management rules, date: "2003", change_summary: "Integrity management requirements for pipelines in high consequence areas (hazardous liquid rules in 2000-2002, gas transmission in 2003, gas distribution in 2009)."}
+      - {label: Gas transmission safety rule part 1, date: "2019-10-01", change_summary: "Added requirements on maximum allowable operating pressure reconfirmation, records and expanded assessments."}
+      - {label: Gas transmission safety rule part 2, date: "2022-08-24", change_summary: "Added requirements on repair criteria, inspections after extreme weather, management of change and corrosion control."}
+    details:
+      scope: Part 190 (enforcement), 191 and 195 subparts (reporting), 192 (natural gas and other gas), 193 (LNG facilities), 194 (oil spill response plans for onshore pipelines), 195 (hazardous liquids), 196 (damage prevention enforcement), 198 (state programs) and 199 (drug and alcohol testing).
+      applicability: Operators of jurisdictional gas transmission, gathering and distribution pipelines, hazardous liquid pipelines, LNG facilities and underground natural gas storage. State partners inspect many intrastate systems.
+      relevant_controls:
+        - engineering-change-management
+        - approved-maintenance-procedures
+        - asset-inventory
+        - incident-response-plans
+        - coordination-with-safety-and-authorities
+    sources: [phmsa, ecfr]
+    related: ["regulation:phmsa-control-room-management", "org:phmsa", "segment:natural-gas", "segment:petroleum", "facility:oil-pipeline-system", "facility:compressor-station", "facility:underground-gas-storage", "facility:lng-terminal", "safety:pipeline-integrity-management", "safety:damage-prevention", "incident:san-bruno-pipeline-2010", "incident:merrimack-valley-gas-2018", "incident:aliso-canyon-leak-2015"]
+    last_verified: 2026-12-19
+
+  - slug: phmsa-control-room-management
+    name: "PHMSA control room management rule (49 CFR 192.631 and 195.446)"
+    category: Pipeline safety and security
+    summary: Requires pipeline operators that use SCADA systems and control rooms to define controller roles, give controllers accurate information, manage fatigue and alarms, control changes, learn from operating experience and train controllers.
+    issuing_authority: Pipeline and Hazardous Materials Safety Administration (U.S. Department of Transportation)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2009-12-03"
+    revision_date: null
+    effective_date: "2010-02-01"
+    legal_status: "In force. Implementation deadlines were adjusted by a later rule; re-verify current text on eCFR. Status reviewed 2026-12-19."
+    official_url: "https://www.ecfr.gov/current/title-49/section-192.631"
+    versions:
+      - {label: Final rule, date: "2009-12-03", change_summary: "Established control room management requirements for gas and hazardous liquid pipeline operators."}
+    details:
+      scope: Controller roles and responsibilities, SCADA display and data accuracy, shift lengths and fatigue mitigation, alarm management, change management, use of operating experience, controller training, and compliance validation and documentation.
+      applicability: Operators of gas and hazardous liquid pipelines with at least one controller working in a control room who monitors and controls pipeline facilities through SCADA. Some smaller distribution operators have reduced requirements.
+      relevant_controls:
+        - human-oversight
+        - engineering-change-management
+        - industrial-anomaly-detection
+        - manual-operations-readiness
+        - security-training
+    sources: [phmsa, ecfr]
+    related: ["BELONGS_TO regulation:phmsa-pipeline-safety-regulations", "org:phmsa", "technology:pipeline-scada-and-leak-detection", "technology:scada", "safety:control-room-management", "segment:natural-gas", "segment:petroleum", "facility:oil-pipeline-system"]
+    last_verified: 2026-12-19
+
+  - slug: tsa-pipeline-security-directives
+    name: TSA pipeline cybersecurity security directives
+    category: Pipeline safety and security
+    summary: Mandatory security directives issued by TSA after the 2021 Colonial Pipeline ransomware attack, requiring designated pipeline owners and operators to report cyber incidents to CISA, name a cybersecurity coordinator and implement performance-based cybersecurity measures.
+    issuing_authority: Transportation Security Administration (U.S. Department of Homeland Security)
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2021-05-27"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force for designated owners and operators. The Pipeline-2021-02 series has been reissued roughly annually with revisions, and TSA proposed in November 2024 a rule to codify surface cyber risk management requirements. Re-verify the directive revision currently in effect and the status of the rulemaking. Status reviewed 2026-12-19."
+    official_url: "https://www.tsa.gov/for-industry/surface-transportation"
+    versions:
+      - {label: Security Directive Pipeline-2021-01, date: "2021-05-27", change_summary: "Required reporting of cybersecurity incidents to CISA, designation of a cybersecurity coordinator and a review of practices against TSA's guidelines."}
+      - {label: Security Directive Pipeline-2021-02, date: "2021-07", change_summary: "Required specific mitigation measures, a cybersecurity contingency and recovery plan and an architecture design review."}
+      - {label: Performance-based revision (2021-02C), date: "2022-07", change_summary: "Moved to outcome-based requirements, including an approved cybersecurity implementation plan, an incident response plan and an assessment program. Later revisions followed annually."}
+    details:
+      scope: Cybersecurity of IT and OT systems of TSA-designated hazardous liquid and natural gas pipelines and LNG facilities, including network segmentation, access control, continuous monitoring and detection, timely patching, incident reporting, response planning and testing.
+      applicability: Owners and operators that TSA has notified as critical. The directives contain security-sensitive details that are not fully public; this summary reflects TSA's public descriptions only.
+      relevant_controls:
+        - it-ot-segmentation
+        - network-segmentation
+        - remote-access-control
+        - multifactor-authentication
+        - defensive-monitoring
+        - risk-based-patch-management
+        - incident-response-plans
+        - incident-escalation
+        - restoration-testing
+    sources: [tsa-pipeline, cisa-colonial]
+    related: ["regulation:tsa-pipeline-security-guidelines", "regulation:api-1164", "regulation:circia", "incident:colonial-pipeline-ransomware-2021", "org:tsa", "org:cisa", "org:dhs", "segment:petroleum", "segment:natural-gas", "facility:oil-pipeline-system", "facility:lng-terminal", "threat:ransomware", "technology:pipeline-scada-and-leak-detection"]
+    last_verified: 2026-12-19
+
+  - slug: tsa-pipeline-security-guidelines
+    name: TSA Pipeline Security Guidelines
+    category: Pipeline safety and security
+    summary: Voluntary TSA guidance on corporate security programs, facility criticality, physical security and cybersecurity for pipeline operators; for designated operators parts are now backed by mandatory security directives.
+    issuing_authority: Transportation Security Administration (U.S. Department of Homeland Security)
+    jurisdiction: United States (federal)
+    doc_type: guidance
+    publication_date: "2011"
+    revision_date: "2018-03"
+    effective_date: null
+    legal_status: "Voluntary guidance. The 2018 edition (with a 2021 change) was the most recent known version; mandatory requirements for designated operators come from the security directives. Re-verify current edition. Status reviewed 2026-12-19."
+    official_url: "https://www.tsa.gov/for-industry/surface-transportation"
+    versions:
+      - {label: 2011 edition, date: "2011", change_summary: "Updated earlier pipeline security guidance."}
+      - {label: 2018 edition, date: "2018-03", change_summary: "Expanded cybersecurity content and aligned with the NIST Cybersecurity Framework."}
+    details:
+      scope: Corporate security plans, risk analysis, criticality criteria, physical security measures, personnel security, security incident reporting, drills and exercises and pipeline cybersecurity.
+      applicability: Voluntary for hazardous liquid and natural gas pipeline operators; TSA uses it in security reviews.
+      relevant_controls:
+        - security-policies
+        - cyber-risk-management
+        - substation-physical-protection
+        - security-training
+        - incident-response-plans
+        - recovery-exercises
+    sources: [tsa-pipeline]
+    related: ["regulation:tsa-pipeline-security-directives", "regulation:api-1164", "regulation:nist-csf-2", "org:tsa", "segment:natural-gas", "segment:petroleum", "facility:compressor-station", "guidance:security-governance"]
+    last_verified: 2026-12-19
+
+  - slug: api-1164
+    name: "API Standard 1164 Pipeline Control Systems Cybersecurity"
+    category: Industry standards
+    summary: An American Petroleum Institute standard that gives pipeline operators a framework for securing SCADA and other control systems, aligned with the NIST Cybersecurity Framework.
+    issuing_authority: American Petroleum Institute
+    jurisdiction: International (voluntary industry standard; used mainly in North America)
+    doc_type: voluntary_standard
+    publication_date: "2004"
+    revision_date: "2021-08"
+    effective_date: null
+    legal_status: "Voluntary standard; the third edition (2021) was the current edition at last check. May be referenced by regulators or contracts. Copyrighted; summarised only. Status reviewed 2026-12-19."
+    official_url: "https://www.api.org/products-and-services/standards"
+    versions:
+      - {label: First edition, date: "2004", change_summary: "SCADA security standard for pipeline operators."}
+      - {label: Third edition, date: "2021-08", change_summary: "Restructured around a cybersecurity management program aligned with the NIST Cybersecurity Framework and expanded to control systems more broadly."}
+    details:
+      scope: Cybersecurity of pipeline control systems including SCADA, field devices and supporting networks, covering governance, risk assessment, protective controls, detection, response and recovery.
+      applicability: Voluntary for hazardous liquid and gas pipeline operators and their service providers.
+      relevant_controls:
+        - cyber-risk-management
+        - asset-inventory
+        - it-ot-segmentation
+        - remote-access-control
+        - industrial-network-monitoring
+        - incident-response-plans
+    sources: [api-1164]
+    related: ["regulation:tsa-pipeline-security-directives", "regulation:nist-csf-2", "regulation:isa-iec-62443", "org:api", "technology:pipeline-scada-and-leak-detection", "segment:petroleum", "segment:natural-gas"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ frameworks and standards
+  - slug: nist-csf-2
+    name: NIST Cybersecurity Framework 2.0
+    category: Cybersecurity frameworks
+    summary: A voluntary framework that helps any organization understand and improve how it governs, identifies, protects, detects, responds to and recovers from cybersecurity risk.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary; used internationally)
+    doc_type: voluntary_standard
+    publication_date: "2024-02-26"
+    revision_date: null
+    effective_date: null
+    legal_status: "Voluntary framework; version 2.0 (February 2024) was current at last check. Status reviewed 2026-12-19."
+    official_url: "https://www.nist.gov/cyberframework"
+    versions:
+      - {label: Version 1.0, date: "2014-02-12", change_summary: "Original framework for critical infrastructure cybersecurity."}
+      - {label: Version 1.1, date: "2018-04-16", change_summary: "Added supply chain risk management and refined identity management content."}
+      - {label: Version 2.0, date: "2024-02-26", change_summary: "Added the Govern function, broadened scope to all organizations and added implementation examples and quick-start guides."}
+    details:
+      scope: Organizational cybersecurity outcomes grouped into six functions (Govern, Identify, Protect, Detect, Respond, Recover), with profiles and tiers to describe current and target states.
+      applicability: Voluntary. Energy-sector frameworks such as the C2M2 and some regulatory guidance map to it.
+      relevant_controls:
+        - executive-accountability
+        - cyber-risk-management
+        - supplier-governance
+        - asset-inventory
+        - defensive-monitoring
+        - incident-response-plans
+        - business-continuity
+    sources: [nist-csf-2]
+    related: ["regulation:doe-c2m2", "regulation:cisa-cpg", "regulation:nist-sp-800-82", "org:nist", "sector:energy"]
+    last_verified: 2026-12-19
+
+  - slug: nist-sp-800-82
+    name: "NIST SP 800-82 Guide to Operational Technology (OT) Security"
+    category: Cybersecurity frameworks
+    summary: NIST guidance on securing operational technology such as SCADA, distributed control systems and PLCs while respecting their performance, reliability and safety requirements.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary guidance)
+    doc_type: guidance
+    publication_date: "2011-06"
+    revision_date: "2023-09-28"
+    effective_date: null
+    legal_status: "Voluntary guidance; Revision 3 (September 2023) was current at last check. Status reviewed 2026-12-19."
+    official_url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    versions:
+      - {label: Original (Guide to ICS Security), date: "2011-06", change_summary: "First final version of NIST's industrial control system security guide."}
+      - {label: Revision 2, date: "2015-05", change_summary: "Updated threats, vulnerabilities and an ICS overlay of security controls."}
+      - {label: Revision 3, date: "2023-09-28", change_summary: "Renamed to cover operational technology broadly, aligned with CSF and updated the OT overlay."}
+    details:
+      scope: OT architectures, risks, security program development, security architecture (segmentation, defense in depth) and application of security controls to OT.
+      applicability: Voluntary for owners and operators of OT in all sectors, including utilities, pipelines and generation.
+      relevant_controls:
+        - it-ot-segmentation
+        - network-segmentation
+        - industrial-network-monitoring
+        - secure-remote-access-architecture
+        - risk-based-patch-management
+        - safety-system-independence
+        - cyber-process-safety-coordination
+    sources: [nist-sp-800-82r3]
+    related: ["regulation:nist-csf-2", "regulation:isa-iec-62443", "org:nist", "technology:scada", "technology:plant-distributed-control-system", "technology:rtu-plc", "technology:safety-instrumented-systems"]
+    last_verified: 2026-12-19
+
+  - slug: nist-ir-7628
+    name: "NIST IR 7628 Guidelines for Smart Grid Cybersecurity"
+    category: Cybersecurity frameworks
+    summary: A NIST report describing smart grid domains, logical interfaces and high-level security requirements, plus privacy considerations, to help utilities and vendors design secure smart grid systems.
+    issuing_authority: National Institute of Standards and Technology
+    jurisdiction: United States (voluntary guidance)
+    doc_type: guidance
+    publication_date: "2010-08"
+    revision_date: "2014-09"
+    effective_date: null
+    legal_status: "Voluntary guidance; Revision 1 (2014) is the latest final version known. Status reviewed 2026-12-19."
+    official_url: "https://csrc.nist.gov/pubs/ir/7628/r1/final"
+    versions:
+      - {label: Original, date: "2010-08", change_summary: "First smart grid cybersecurity guidelines from the NIST Smart Grid Interoperability Panel."}
+      - {label: Revision 1, date: "2014-09", change_summary: "Updated architecture, requirements and privacy content."}
+    details:
+      scope: Security architecture and requirements for smart grid systems including metering, distribution automation, customer interfaces and markets; privacy of consumer energy data.
+      applicability: Voluntary for utilities, vendors and regulators.
+      relevant_controls:
+        - cyber-risk-management
+        - controlled-communication
+        - least-privilege
+        - centralized-security-logging
+    sources: [nist-ir-7628]
+    related: ["org:nist", "technology:advanced-metering-infrastructure", "technology:distribution-management-system", "technology:derms", "technology:utility-communications-networks", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: isa-iec-62443
+    name: "ISA/IEC 62443 series (industrial automation and control systems security)"
+    category: Industry standards
+    summary: An international series of consensus standards for securing industrial automation and control systems across their lifecycle, covering asset owners, system integrators and product suppliers.
+    issuing_authority: International Society of Automation (ISA99) and International Electrotechnical Commission (IEC TC65)
+    jurisdiction: International (voluntary consensus standards)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: "Voluntary standards; individual parts are published and revised on separate schedules. Copyrighted; summarised only. Re-verify the edition of each part. Status reviewed 2026-12-19."
+    official_url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"
+    versions: []
+    details:
+      scope: Concepts and models, security program requirements for asset owners and service providers, system security requirements and security levels, zones and conduits, and secure product development and component requirements.
+      applicability: Voluntary; widely used in oil and gas, power generation and pipelines, and referenced by product certification schemes.
+      relevant_controls:
+        - network-segmentation
+        - it-ot-segmentation
+        - secure-configuration-management
+        - supplier-governance
+        - least-privilege
+        - technology-lifecycle-management
+    sources: [isa-62443]
+    related: ["regulation:nist-sp-800-82", "regulation:api-1164", "org:isa", "org:iec", "technology:plant-distributed-control-system", "technology:rtu-plc", "technology:safety-instrumented-systems"]
+    last_verified: 2026-12-19
+
+  - slug: iec-61850-62351
+    name: "IEC 61850 and IEC 62351 (substation communications and their security)"
+    category: Industry standards
+    summary: IEC 61850 defines how devices in substations and other power utility automation systems communicate; IEC 62351 defines security measures for power system communication protocols, including those of IEC 61850.
+    issuing_authority: International Electrotechnical Commission (TC57)
+    jurisdiction: International (voluntary consensus standards)
+    doc_type: voluntary_standard
+    publication_date: null
+    revision_date: null
+    effective_date: null
+    legal_status: "Voluntary standards with many parts, each revised separately. Copyrighted; summarised only. Status reviewed 2026-12-19."
+    official_url: "https://webstore.iec.ch/en/publication/6028"
+    versions: []
+    details:
+      scope: Data models, configuration language and communication services for protection, control and monitoring (IEC 61850); authentication, encryption, key management, role-based access control and security monitoring for power system protocols (IEC 62351).
+      applicability: Voluntary; used by utilities and vendors for substation automation, distributed energy resources and control center communications.
+      relevant_controls:
+        - protection-system-integrity
+        - controlled-communication
+        - time-source-resilience
+        - secure-configuration-management
+    sources: [iec-61850, iec-62351]
+    related: ["org:iec", "technology:substation-automation", "technology:protective-relays", "technology:utility-communications-networks", "technology:phasor-measurement-units", "facility:transmission-substation", "facility:distribution-substation"]
+    last_verified: 2026-12-19
+
+  - slug: ieee-1547
+    name: "IEEE 1547 (interconnection of distributed energy resources)"
+    category: Industry standards
+    summary: The IEEE standard for how distributed energy resources such as rooftop solar, batteries and small generators connect to and interoperate with the electric distribution system, including ride-through and voltage support capabilities.
+    issuing_authority: Institute of Electrical and Electronics Engineers
+    jurisdiction: United States (voluntary standard, frequently adopted by state rules and utility tariffs)
+    doc_type: voluntary_standard
+    publication_date: "2003"
+    revision_date: "2018-04"
+    effective_date: null
+    legal_status: "Voluntary standard; IEEE 1547-2018 (amended in 2020) was the current edition at last check. Becomes binding where adopted by state commissions or utilities. Copyrighted; summarised only. Status reviewed 2026-12-19."
+    official_url: "https://standards.ieee.org/ieee/1547/5915/"
+    versions:
+      - {label: IEEE 1547-2003, date: "2003", change_summary: "Original interconnection standard; generally required DER to disconnect during disturbances."}
+      - {label: IEEE 1547-2018, date: "2018-04", change_summary: "Required capabilities for voltage and frequency ride-through, voltage regulation and interoperability through communication interfaces."}
+    details:
+      scope: Performance, operation, testing, safety and interoperability requirements for DER interconnection with electric power systems. IEEE 1547.1 covers conformance testing; IEEE 2800 addresses transmission-connected inverter-based resources.
+      applicability: DER developers, equipment manufacturers and utilities in jurisdictions that adopt it.
+      relevant_controls:
+        - secure-configuration-management
+        - controlled-communication
+        - protection-system-integrity
+    sources: [ieee-1547]
+    related: ["org:ieee", "technology:inverter-based-resources", "technology:solar-photovoltaics", "technology:battery-energy-storage", "technology:derms", "segment:renewable-energy", "segment:energy-storage", "regulation:ferc-order-2023"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ programs
+  - slug: doe-c2m2
+    name: Cybersecurity Capability Maturity Model (C2M2)
+    category: Cybersecurity frameworks
+    summary: A free DOE self-evaluation tool that helps energy organizations measure the maturity of their cybersecurity practices across IT and OT and prioritize improvements.
+    issuing_authority: U.S. Department of Energy (Office of Cybersecurity, Energy Security, and Emergency Response)
+    jurisdiction: United States (voluntary program)
+    doc_type: program
+    publication_date: "2012-05"
+    revision_date: "2022-06"
+    effective_date: null
+    legal_status: "Voluntary; version 2.1 (2022) was current at last check. Re-verify for newer releases. Status reviewed 2026-12-19."
+    official_url: "https://www.energy.gov/ceser/cybersecurity-capability-maturity-model-c2m2"
+    versions:
+      - {label: Version 1.0 (ES-C2M2), date: "2012-05", change_summary: "Electricity subsector model developed with industry under a White House initiative; later generalized."}
+      - {label: Version 2.0, date: "2021-07", change_summary: "Updated practices for current threats and technologies and added an architecture domain."}
+      - {label: Version 2.1, date: "2022-06", change_summary: "Incremental update to practices and guidance."}
+    details:
+      scope: Maturity indicator levels across domains such as asset, change and configuration management; threat and vulnerability management; risk management; identity and access; situational awareness; event and incident response; third-party risk; workforce; cybersecurity architecture; and program management.
+      applicability: Voluntary for any energy organization, from small cooperatives to large utilities and pipeline operators.
+      relevant_controls:
+        - cyber-risk-management
+        - asset-inventory
+        - configuration-management
+        - account-lifecycle-management
+        - defensive-monitoring
+        - incident-response-plans
+        - supplier-governance
+        - security-training
+    sources: [doe-c2m2, doe-ceser]
+    related: ["regulation:nist-csf-2", "regulation:cisa-cpg", "org:doe", "org:doe-ceser", "sector:energy"]
+    last_verified: 2026-12-19
+
+  - slug: cisa-cpg
+    name: CISA Cross-Sector Cybersecurity Performance Goals (CPGs)
+    category: Cybersecurity frameworks
+    summary: A voluntary, prioritized set of baseline cybersecurity practices from CISA that reduce the most common risks to critical infrastructure, intended to be achievable even for smaller organizations.
+    issuing_authority: Cybersecurity and Infrastructure Security Agency
+    jurisdiction: United States (voluntary program)
+    doc_type: program
+    publication_date: "2022-10"
+    revision_date: "2023-03"
+    effective_date: null
+    legal_status: "Voluntary. CISA has indicated the goals will be updated over time and has worked on sector-specific goals; re-verify the current version. Status reviewed 2026-12-19."
+    official_url: "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals"
+    versions:
+      - {label: Initial release, date: "2022-10", change_summary: "Published baseline goals organized by risk, cost and impact."}
+      - {label: Update aligned to CSF functions, date: "2023-03", change_summary: "Reorganized goals to align with NIST CSF functions and incorporated feedback."}
+    details:
+      scope: Baseline practices such as asset inventory, multifactor authentication, logging, backups, patching known exploited vulnerabilities, segmentation of OT, incident reporting and response planning.
+      applicability: Voluntary for critical infrastructure owners and operators of all sizes.
+      relevant_controls:
+        - asset-inventory
+        - multifactor-authentication
+        - centralized-security-logging
+        - offline-backups
+        - risk-based-patch-management
+        - it-ot-segmentation
+        - incident-response-plans
+    sources: [cisa-cpg]
+    related: ["regulation:nist-csf-2", "regulation:doe-c2m2", "org:cisa", "sector:energy"]
+    last_verified: 2026-12-19
+
+  - slug: circia
+    name: Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)
+    category: Cybersecurity law
+    summary: A federal law directing CISA to issue rules requiring covered critical infrastructure entities to report substantial cyber incidents and ransom payments to CISA within set time frames.
+    issuing_authority: U.S. Congress (implemented by CISA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-03-15"
+    revision_date: null
+    effective_date: null
+    legal_status: "Law in force, but the reporting obligations take effect only when CISA's final rule takes effect. CISA published a proposed rule in April 2024; the final rule had been delayed and rulemaking was treated as ongoing as of the last check. Re-verify. Status reviewed 2026-12-19."
+    official_url: "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia"
+    versions:
+      - {label: Enacted, date: "2022-03-15", change_summary: "Signed as part of the Consolidated Appropriations Act, 2022; requires reports of covered cyber incidents within 72 hours and ransom payments within 24 hours once rules are final."}
+      - {label: Proposed rule, date: "2024-04-04", change_summary: "CISA proposed definitions of covered entities and incidents, report contents and procedures. Proposal only."}
+    details:
+      scope: Covered cyber incidents and ransom payments by entities in critical infrastructure sectors as defined in CISA's rule, plus information protection and use limitations for submitted reports.
+      applicability: To be defined by the final rule; the proposal included many energy-sector entities. Existing sector reporting (for example to DOE, NERC or TSA) continues.
+      relevant_controls:
+        - incident-classification
+        - incident-escalation
+        - incident-response-ownership
+        - information-sharing-e-isac
+    sources: [cisa-circia]
+    related: ["regulation:tsa-pipeline-security-directives", "regulation:nerc-cip", "org:cisa", "org:dhs", "threat:ransomware", "sector:energy"]
+    last_verified: 2026-12-19
+
+  - slug: iija-energy
+    name: Infrastructure Investment and Jobs Act energy provisions
+    category: Energy law
+    summary: Energy-related parts of the 2021 infrastructure law, which funded grid resilience and modernization, transmission, cybersecurity programs for utilities, clean hydrogen hubs and other demonstrations through DOE.
+    issuing_authority: U.S. Congress (administered mainly by DOE)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2021-11-15"
+    revision_date: null
+    effective_date: null
+    legal_status: "In force (Public Law 117-58). Program funding, awards and some grants were reviewed, paused or cancelled by DOE in 2025; re-verify the status of any specific program or award. Status reviewed 2026-12-19."
+    official_url: "https://www.congress.gov/bill/117th-congress/house-bill/3684"
+    versions:
+      - {label: Enacted, date: "2021-11-15", change_summary: "Signed into law; Division D contains most energy provisions."}
+    details:
+      scope: Grid resilience grants to states, tribes and utilities, grid innovation and transmission facilitation programs, cybersecurity programs for rural and municipal utilities, energy sector cyber resilience initiatives, hydrogen hubs, carbon capture demonstrations, critical minerals and battery supply chains, and nuclear credit programs.
+      applicability: Eligibility depends on each program's statute and funding notices.
+      relevant_controls:
+        - cyber-risk-management
+        - business-continuity
+        - security-training
+    sources: [congress-iija, doe-ceser]
+    related: ["regulation:ira-energy-provisions", "org:doe", "org:doe-ceser", "segment:electricity", "segment:hydrogen-and-emerging-fuels", "technology:carbon-capture-and-storage", "technology:clean-hydrogen-electrolysis", "material:critical-minerals"]
+    last_verified: 2026-12-19
+
+  - slug: ira-energy-provisions
+    name: Inflation Reduction Act energy provisions (as amended in 2025)
+    category: Energy law
+    summary: Energy provisions of the 2022 Inflation Reduction Act, chiefly tax credits for clean electricity, storage, nuclear, hydrogen, carbon capture and clean-energy manufacturing. The 2025 budget reconciliation law shortened or ended several of these credits.
+    issuing_authority: U.S. Congress (administered by the Treasury/IRS, DOE and EPA)
+    jurisdiction: United States (federal)
+    doc_type: law
+    publication_date: "2022-08-16"
+    revision_date: "2025-07-04"
+    effective_date: null
+    legal_status: "In force as amended. The 2025 reconciliation law (Public Law 119-21) accelerated phase-outs, especially for wind and solar, ended some consumer credits early, and added restrictions tied to prohibited foreign entities. Treasury guidance on these changes continued to evolve. Re-verify eligibility dates and rules for any credit. Status reviewed 2026-12-19."
+    official_url: "https://www.congress.gov/bill/117th-congress/house-bill/5376"
+    versions:
+      - {label: Inflation Reduction Act enacted, date: "2022-08-16", change_summary: "Extended and created clean energy tax credits (including technology-neutral electricity and investment credits from 2025, nuclear production, clean hydrogen, carbon capture and advanced manufacturing credits) and funded DOE loan and grant programs."}
+      - {label: 2025 reconciliation law amendments, date: "2025-07-04", change_summary: "Shortened eligibility windows for several credits, particularly wind and solar, ended some vehicle and residential credits early and added foreign-entity restrictions. Details summarised cautiously; re-verify."}
+    details:
+      scope: Federal tax incentives and funding for clean electricity generation and storage, nuclear power, clean fuels and hydrogen, carbon capture, domestic manufacturing of clean energy components, and methane emissions from oil and gas.
+      applicability: Taxpayers and project developers meeting each credit's requirements, which may include wage, apprenticeship, domestic content and placed-in-service or construction-start dates.
+      relevant_controls:
+        - regulatory-awareness
+    sources: [congress-ira, congress-obbba]
+    related: ["regulation:iija-energy", "regulation:epa-ghgrp", "org:doe", "segment:renewable-energy", "segment:energy-storage", "segment:nuclear-power", "segment:hydrogen-and-emerging-fuels", "technology:carbon-capture-and-storage", "technology:clean-hydrogen-electrolysis"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ worker safety and environment
+  - slug: osha-1910-269
+    name: "OSHA electric power generation, transmission and distribution standard (29 CFR 1910.269)"
+    category: Worker safety
+    summary: OSHA's standard protecting workers who operate and maintain electric power generation, transmission and distribution installations, covering training, job briefings, minimum approach distances, protective equipment, grounding and fall protection.
+    issuing_authority: Occupational Safety and Health Administration
+    jurisdiction: United States (federal; state-plan states adopt equivalent rules)
+    doc_type: regulation
+    publication_date: "1994-01-31"
+    revision_date: "2014-04-11"
+    effective_date: "2014-07-10"
+    legal_status: "In force as revised in 2014 together with the construction standard at 29 CFR 1926 Subpart V. Status reviewed 2026-12-19."
+    official_url: "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269"
+    versions:
+      - {label: Original standard, date: "1994-01-31", change_summary: "Established general industry requirements for electric power work."}
+      - {label: 2014 revision, date: "2014-04-11", change_summary: "Aligned general industry and construction rules and updated minimum approach distances, arc-flash protection, fall protection and host-contractor information sharing."}
+    details:
+      scope: Operation and maintenance of electric power generation, transmission and distribution lines and equipment, including qualified worker training, hazard assessment, de-energizing and grounding, work near energized parts, arc-flash protection and tree trimming near lines.
+      applicability: Employers whose employees do this work, including utilities and contractors.
+      relevant_controls:
+        - approved-maintenance-procedures
+        - security-training
+        - coordination-with-safety-and-authorities
+    sources: [osha-1910-269-std, osha-electric-power]
+    related: ["org:osha", "segment:electricity", "safety:electrical-safety-work-practices", "safety:vegetation-management", "facility:transmission-substation", "facility:distribution-substation", "facility:thermal-power-plant"]
+    last_verified: 2026-12-19
+
+  - slug: osha-psm
+    name: "OSHA Process Safety Management standard (29 CFR 1910.119)"
+    category: Worker safety
+    summary: OSHA's standard requiring employers that handle highly hazardous chemicals above threshold quantities, including refineries and gas processing plants, to manage process hazards to prevent fires, explosions and toxic releases.
+    issuing_authority: Occupational Safety and Health Administration
+    jurisdiction: United States (federal; state-plan states adopt equivalent rules)
+    doc_type: regulation
+    publication_date: "1992-02-24"
+    revision_date: null
+    effective_date: "1992-05-26"
+    legal_status: "In force. OSHA has considered modernizing the standard for many years without a final rule; re-verify any regulatory activity. Status reviewed 2026-12-19."
+    official_url: "https://www.osha.gov/process-safety-management"
+    versions:
+      - {label: Final rule, date: "1992-02-24", change_summary: "Established the 14-element process safety management standard."}
+    details:
+      scope: Employee participation, process safety information, process hazard analysis, operating procedures, training, contractors, pre-startup safety review, mechanical integrity, hot work, management of change, incident investigation, emergency planning, compliance audits and trade secrets.
+      applicability: Processes with listed highly hazardous chemicals or flammable liquids and gases above threshold quantities. Exemptions include oil and gas well drilling and servicing, retail facilities and normally unoccupied remote facilities. Check the current text for details.
+      relevant_controls:
+        - engineering-change-management
+        - approved-maintenance-procedures
+        - cyber-process-safety-coordination
+        - safety-system-independence
+        - security-training
+    sources: [osha-psm, osha-1910-119-std]
+    related: ["org:osha", "org:csb", "segment:petroleum", "segment:natural-gas", "facility:petroleum-refinery", "facility:natural-gas-processing-plant", "safety:process-safety-management", "safety:management-of-change", "incident:bp-texas-city-2005", "incident:philadelphia-refinery-fire-2019"]
+    last_verified: 2026-12-19
+
+  - slug: epa-ghgrp
+    name: "EPA Greenhouse Gas Reporting Program (40 CFR Part 98)"
+    category: Environmental law
+    summary: An EPA program requiring large emitters, fuel and industrial gas suppliers, and petroleum and natural gas systems to report greenhouse gas data annually; the energy sector is a major share of reporters.
+    issuing_authority: U.S. Environmental Protection Agency
+    jurisdiction: United States (federal)
+    doc_type: regulation
+    publication_date: "2009-10-30"
+    revision_date: "2024-05-14"
+    effective_date: null
+    legal_status: "In force, but in 2025 EPA proposed to reconsider the program, including ending reporting for most source categories, and Congress delayed the methane waste emissions charge that relied on these data. Status is uncertain; re-verify before relying on any reporting requirement. Status reviewed 2026-12-19."
+    official_url: "https://www.epa.gov/ghgreporting"
+    versions:
+      - {label: Final mandatory reporting rule, date: "2009-10-30", change_summary: "Established 40 CFR Part 98."}
+      - {label: "Subpart W (petroleum and natural gas systems)", date: "2010-11", change_summary: "Added reporting for oil and gas production, processing, transmission, storage, LNG and distribution."}
+      - {label: Subpart W revisions, date: "2024-05-14", change_summary: "Revised methods to better capture methane emissions, including large release events; implementation affected by later reconsideration."}
+      - {label: Proposed reconsideration (not final), date: "2025-09", change_summary: "EPA proposed removing reporting obligations for most source categories. Proposal only; re-verify outcome."}
+    details:
+      scope: Annual reporting of greenhouse gas emissions and supply data from facilities and suppliers above reporting thresholds, including power plants, refineries, oil and gas systems and fuel suppliers.
+      applicability: Depends on source category and emission thresholds; check current rule text and EPA announcements.
+      relevant_controls:
+        - regulatory-awareness
+    sources: [epa-ghgrp, ecfr]
+    related: ["org:epa", "regulation:ira-energy-provisions", "segment:natural-gas", "segment:petroleum", "segment:coal", "segment:electricity", "facility:natural-gas-processing-plant", "facility:petroleum-refinery"]
+    last_verified: 2026-12-19
+
+  - slug: strategic-petroleum-reserve
+    name: Strategic Petroleum Reserve
+    category: Energy emergency programs
+    summary: The federal emergency stockpile of crude oil, stored in underground salt caverns on the Gulf Coast, that the President can draw down to respond to severe supply disruptions and to meet international obligations.
+    issuing_authority: U.S. Department of Energy (authorized by Congress)
+    jurisdiction: United States (federal)
+    doc_type: program
+    publication_date: "1975-12-22"
+    revision_date: null
+    effective_date: null
+    legal_status: "Active program under the Energy Policy and Conservation Act of 1975, as amended. Inventory levels, congressionally mandated sales and refill purchases change over time; see DOE for current figures. Status reviewed 2026-12-19."
+    official_url: "https://www.energy.gov/ceser/strategic-petroleum-reserve-9"
+    versions:
+      - {label: Energy Policy and Conservation Act, date: "1975-12-22", change_summary: "Authorized the reserve after the 1973-74 oil embargo; the United States is also a member of the International Energy Agency's emergency response system."}
+      - {label: Emergency drawdowns, date: null, change_summary: "Emergency sales have been made in response to events including the 1991 Gulf War, Hurricane Katrina in 2005, the 2011 Libya supply disruption and the 2022 supply disruption following Russia's invasion of Ukraine."}
+    details:
+      scope: Storage, maintenance, drawdown, exchange and sale of federally owned crude oil. DOE also manages the Northeast Home Heating Oil Reserve.
+      applicability: Drawdowns and exchanges are directed by the President and DOE; refiners and traders participate through sales and exchange contracts.
+      relevant_controls:
+        - business-continuity
+        - coordination-with-safety-and-authorities
+    sources: [doe-spr, iea]
+    related: ["org:doe", "org:doe-ceser", "segment:petroleum", "material:crude-oil", "guidance:fuel-supply-emergencies", "guidance:esf-12-coordination"]
+    last_verified: 2026-12-19

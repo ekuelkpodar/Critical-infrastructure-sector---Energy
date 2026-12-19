@@ -1,0 +1,83 @@
+# Presentation profile for the Energy Intelligence Atlas (Sector 08 of 16).
+# This file holds pointers (metric x entity x dataset), never numbers: every value shown comes from an ingested,
+# published dataset version. A KPI whose data is not loaded is simply not shown.
+sector_sources: [cisa-energy-sector, cisa-sectors, doe-ceser]
+primary_entity: "naics:2211"
+establishments_dataset: census-cbp-energy
+atlas_default_entity: "seds:TETCB"
+industries_note: "The Energy Sector has no single NAICS code. Electric power (2211), natural gas distribution (2212), oil and gas extraction (211), coal mining (2121), petroleum refining (324), pipelines (486) and petroleum terminals (42471) together form its main statistical footprint. NAICS 221 (Utilities) also includes water and sewage systems, which belong to the Water Sector."
+atlas_planned_layers:
+  - "Electricity generation by source and state (EIA Electric Power Annual state tables)"
+  - "Transmission and distribution reliability indices (EIA-861 SAIDI/SAIFI, state level)"
+  - "Electricity outage event counts (DOE OE-417, aggregated)"
+  - "Retail electricity customers by sector (EIA-861)"
+kpi_groups: [Supply, Electricity, Nuclear and storage, Economy, Environment]
+kpis:
+  - {id: prod-total, label: Primary energy production, metric: primary-energy-production, entity: "msn:TEPRBUS", dataset: eia-mer-national, period_type: year, group: Supply}
+  - {id: cons-total, label: Primary energy consumption, metric: primary-energy-consumption, entity: "msn:TETCBUS", dataset: eia-mer-national, period_type: year, group: Supply}
+  - {id: exports-total, label: Total energy exports, metric: energy-exports, entity: "msn:TEEXBUS", dataset: eia-mer-national, period_type: year, group: Supply, note: "Exports exceeded imports in Btu terms in recent years; compare with total energy imports."}
+  - {id: imports-total, label: Total primary energy imports, metric: energy-imports, entity: "msn:TEIMBUS", dataset: eia-mer-national, period_type: year, group: Supply}
+  - {id: crude-prod, label: Crude oil production, metric: petroleum-supply, entity: "msn:PAPRPUS", dataset: eia-mer-national, period_type: year, group: Supply}
+  - {id: gas-prod, label: Natural gas dry production, metric: natural-gas-supply, entity: "msn:NGPRPUS", dataset: eia-mer-national, period_type: year, group: Supply}
+  - {id: gen-total, label: Electricity net generation, metric: electricity-net-generation, entity: "msn:ELETPUS", dataset: eia-mer-national, period_type: year, group: Electricity}
+  - {id: cap-total, label: Operating generating capacity, metric: operating-generating-capacity, entity: "tech:all", dataset: eia-860m-capacity, group: Electricity, note: "Net summer capacity of all operating utility-scale generators (1 MW and larger)."}
+  - {id: cap-planned, label: Planned generating capacity, metric: planned-generating-capacity, entity: "tech:all", dataset: eia-860m-capacity, group: Electricity, note: "Developer-reported plans; many planned projects are delayed or cancelled."}
+  - {id: sales-total, label: Electricity retail sales, metric: electricity-retail-sales, entity: "msn:ESTCPUS", dataset: eia-mer-national, period_type: year, group: Electricity}
+  - {id: nuc-share, label: Nuclear share of generation, metric: nuclear-share-of-generation, entity: "msn:NUETSUS", dataset: eia-mer-national, period_type: year, group: Nuclear and storage}
+  - {id: nuc-cf, label: Nuclear capacity factor, metric: nuclear-capacity-factor, entity: "msn:NUCASUS", dataset: eia-mer-national, period_type: year, group: Nuclear and storage}
+  - {id: nuc-units, label: Operable nuclear units, metric: nuclear-operable-units, entity: "msn:NUOUPUS", dataset: eia-mer-national, period_type: year, group: Nuclear and storage}
+  - {id: batt-mw, label: Battery storage power capacity, metric: operating-generating-capacity, entity: "tech:battery-storage", dataset: eia-860m-capacity, group: Nuclear and storage}
+  - {id: batt-mwh, label: Battery storage energy capacity, metric: battery-energy-capacity, entity: "tech:battery-storage", dataset: eia-860m-capacity, group: Nuclear and storage, note: "Not every battery reports its energy capacity, so this total may be understated."}
+  - {id: price-elec, label: Average retail electricity price, metric: electricity-retail-price, entity: "msn:ESTCUUS", dataset: eia-mer-national, period_type: year, group: Economy}
+  - {id: price-gas, label: Retail gasoline price (all grades), metric: retail-fuel-price, entity: "msn:MGUCUUS", dataset: eia-mer-national, period_type: year, group: Economy}
+  - {id: expend-share, label: Energy expenditures as share of GDP, metric: energy-expenditures-share-gdp, entity: "msn:TEGDSUS", dataset: eia-mer-national, period_type: year, group: Economy}
+  - {id: emp-power, label: Employment in power generation and supply, metric: employment, entity: "naics:2211", dataset: bls-energy-series, group: Economy}
+  - {id: estab-power, label: Electric power establishments, metric: establishments, entity: "naics:2211", dataset: census-cbp-energy, group: Economy, note: "County Business Patterns covers establishments with paid employees and excludes most government-owned utilities."}
+  - {id: co2-total, label: Energy-related CO2 emissions, metric: energy-co2-emissions, entity: "msn:TETCEUS", dataset: eia-mer-national, period_type: year, group: Environment}
+  - {id: intensity, label: Energy use per real dollar of GDP, metric: energy-intensity-gdp, entity: "msn:TETGRUS", dataset: eia-mer-national, period_type: year, group: Environment}
+not_available:
+  - {label: Electricity reliability indices (SAIDI and SAIFI), reason: "Not ingested. Published annually by EIA from Form EIA-861 at utility and state level.", source: eia-electricity}
+  - {label: Electric emergency and disturbance events, reason: "Not ingested. DOE Form OE-417 summaries would be aggregated to national annual counts before use.", source: doe-oe-417}
+  - {label: Hourly demand and grid operations, reason: "Not ingested by design: the EIA-930 API needs a key and balancing-authority operational detail is finer than the Atlas publishes.", source: eia-930}
+  - {label: Interconnection queue volumes, reason: "Not ingested. Lawrence Berkeley National Laboratory publishes annual queue analyses; they are summarised in content but not loaded as statistics.", source: lbnl-queued-up}
+  - {label: Value of energy trade (dollars), reason: "Only quantities (Btu) from the MER are loaded. Dollar values require Census trade data (API key required).", source: eia-mer}
+region_headline:
+  - {metric: state-energy-consumption, entity: "seds:TETCB"}
+  - {metric: state-energy-production, entity: "seds:TEPRB"}
+  - {metric: state-energy-consumption-per-capita, entity: "seds:TETPB"}
+  - {metric: state-energy-expenditures, entity: "seds:TETCV"}
+  - {metric: state-average-energy-price, entity: "seds:ESTCD"}
+  - {metric: operating-generating-capacity, entity: "tech:all"}
+  - {metric: employment, entity: "naics:2211"}
+  - {metric: establishments, entity: "naics:2211"}
+region_composition: {metric: operating-generating-capacity, label: "Operating generating capacity by technology (MW)", exclude: ["tech:all"]}
+assistant_examples:
+  - "What is the Energy Sector and why is it critical infrastructure?"
+  - "How does electricity get from a power plant to a home?"
+  - "What is the difference between IT and OT in a utility?"
+  - "What are NERC CIP standards?"
+  - "How does battery storage support the grid?"
+  - "What happened during Winter Storm Uri in February 2021?"
+  - "How do pipelines and the power grid depend on each other?"
+  - "What does a nuclear capacity factor measure?"
+guided_paths:
+  - slug: from-wellhead-to-wall-socket
+    title: From the wellhead to the wall socket
+    description: "How natural gas becomes electricity, and which infrastructure carries it at each step."
+    keys: ["material:natural-gas", "segment:natural-gas", "facility:compressor-station", "facility:combined-cycle-plant", "facility:transmission-substation", "segment:electricity", "sector:energy"]
+  - slug: defending-the-control-center
+    title: Defending the control center
+    description: "Follow one threat category to the controls that address it and the standards behind them."
+    keys: ["threat:ransomware", "control:offline-backups", "control:it-ot-segmentation", "control:remote-access-control", "regulation:nerc-cip", "regulation:nist-sp-800-82", "technology:energy-management-system"]
+  - slug: learning-from-blackouts
+    title: Learning from blackouts
+    description: "From the 2003 Northeast blackout and Winter Storm Uri to the reliability practices they reinforced."
+    keys: ["incident:northeast-blackout-2003", "incident:winter-storm-uri-2021", "safety:vegetation-management", "safety:cold-weather-preparedness", "regulation:nerc-reliability-standards", "org:nerc"]
+  - slug: storage-and-the-modern-grid
+    title: Storage and the modern grid
+    description: "How batteries, pumped hydro and flexible resources help balance variable wind and solar output."
+    keys: ["segment:energy-storage", "technology:battery-energy-storage", "technology:pumped-storage-hydro", "technology:grid-forming-inverter", "segment:renewable-energy", "regulation:ferc-order-2023"]
+  - slug: nuclear-safety-in-depth
+    title: Nuclear safety in depth
+    description: "Defence in depth, the NRC's oversight and the lessons of Three Mile Island."
+    keys: ["segment:nuclear-power", "safety:defense-in-depth", "incident:three-mile-island-1979", "regulation:nrc-10-cfr-73-54", "org:nrc", "sector:nuclear"]

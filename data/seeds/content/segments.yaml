@@ -1,0 +1,312 @@
+# Energy subsector profiles. Educational, industry-level descriptions. No statistics are stated here:
+# quantitative figures are served from statistical_observations with provenance.
+# Nothing in this file names, locates or describes a specific real facility.
+table: segments
+items:
+  - slug: electricity
+    name: Electricity
+    category: Energy subsector
+    naics: ["2211", "22111", "22112", "221121", "221122"]
+    summary: The electricity subsector generates, transmits and distributes the power that almost every other critical infrastructure sector depends on. Supply and demand must be balanced every moment across interconnected grids.
+    details:
+      what_it_is: The system of power plants, high-voltage transmission lines, substations, distribution networks and control centers that produces electricity and delivers it to homes, businesses and public services. In the contiguous United States it is organised into three large interconnections - the Eastern, Western and Texas interconnections - operated by utilities, independent system operators and regional transmission organisations under reliability standards set by NERC and approved by FERC.
+      why_it_matters: Electricity is a "lifeline" service. Water treatment, communications, healthcare, finance, transportation signals and fuel pumping all need power, so a large or long outage cascades into other sectors. Because electricity is hard to store in bulk, generation must follow demand in real time, which makes reliability a continuous operational task rather than a stockpile.
+      major_product_families:
+        - "Generation: thermal, nuclear, hydroelectric, wind, solar and other plants"
+        - "Transmission: high-voltage lines, transformers and transmission substations"
+        - "Distribution: medium- and low-voltage feeders, distribution substations and service connections"
+        - "System operation: balancing authorities, reliability coordinators and grid control centers"
+        - "Markets: wholesale energy, capacity and ancillary-service markets run by ISOs and RTOs"
+        - "Customer-side resources: rooftop solar, storage, demand response and electric vehicles"
+      value_chain:
+        - "Primary energy: fuels, water, wind, sunlight and nuclear fuel"
+        - "Generation: conversion to electricity at power plants"
+        - "Transmission: bulk movement over high-voltage lines between regions"
+        - "System operation: dispatch, balancing and reliability coordination"
+        - "Distribution: delivery to end users through local networks"
+        - "End use: residential, commercial, industrial and transportation customers"
+      key_uses: [Lighting heating and cooling of buildings, Industrial motors and processes, Data centers and communications, Water and wastewater pumping, Healthcare and emergency services, Electrified transportation]
+      trends:
+        - Rapid growth of wind, solar and battery storage connected through inverters
+        - Rising demand from data centers, electrification and new manufacturing
+        - Interconnection queue reform and new transmission planning rules
+        - Distributed energy resources and aggregators participating in markets
+        - Greater attention to extreme weather, wildfire and winter reliability
+        - Growing cyber and physical security expectations for grid assets
+      sustainability: Electricity generation has historically been one of the largest sources of greenhouse gas emissions and air pollution, and the generation mix is shifting toward lower-emitting sources. The challenge is to decarbonise while keeping the system reliable and affordable, which depends on transmission, storage, flexible resources and careful planning.
+      sections:
+        - "How the grid works :: Generators produce alternating current that step-up transformers raise to high voltage for efficient long-distance transmission. At substations near load centers the voltage is stepped down for distribution feeders, and again at transformers near customers. Grid frequency (60 Hz in North America) is a system-wide signal of balance: if load exceeds generation frequency falls, and operators and automatic controls respond within seconds to restore it."
+        - "Who runs it :: The grid is owned and operated by a mix of investor-owned utilities, public power systems, electric cooperatives, federal power marketing administrations and independent power producers. Balancing authorities match supply and demand in their areas; reliability coordinators have the wide-area view. In much of the country ISOs and RTOs run wholesale markets and dispatch generation."
+        - "Reliability :: NERC develops mandatory reliability standards that FERC approves under section 215 of the Federal Power Act, and regional entities monitor compliance. Planning covers resource adequacy (enough supply to meet demand) and operating reliability (withstanding sudden events such as the loss of a large line or generator). Major blackouts have shaped these rules."
+        - "Security considerations :: Grid control relies on operational technology - SCADA, energy management systems, protective relays and substation automation - that must be protected from cyber intrusion and physical attack. The NERC CIP standards set mandatory baseline protections for the bulk electric system, and operators share threat information through the E-ISAC. Distribution systems are mainly overseen by state regulators."
+        - "Workforce :: The subsector employs line workers, system operators, protection and control engineers, plant operators, planners and cybersecurity specialists. Many roles require long training and certification, and utilities face retirements and competition for skilled staff."
+    sources: [eia-electricity, eia-energy-explained, nerc, ferc, cisa-energy-sector]
+    related: ["BELONGS_TO sector:energy", "industry:2211", "industry:221121", "industry:221122", "category:power-generation", "category:transmission-and-system-operation", "category:electric-distribution", "facility:transmission-substation", "facility:distribution-substation", "facility:grid-control-center", "facility:thermal-power-plant", "technology:scada", "technology:energy-management-system", "technology:protective-relays", "REGULATED_BY regulation:nerc-cip", "REGULATED_BY regulation:nerc-reliability-standards", "REGULATED_BY regulation:federal-power-act-215", "org:nerc", "org:ferc", "incident:northeast-blackout-2003", "course:how-the-grid-works", "DEPENDS_ON_CATEGORY segment:natural-gas"]
+    last_verified: 2026-12-19
+
+  - slug: petroleum
+    name: Petroleum
+    category: Energy subsector
+    naics: ["211", "2111", "211120", "213111", "213112", "324", "3241", "324110", "4861", "486110", "4869", "486910", "42471", "424710"]
+    summary: The petroleum subsector finds and produces crude oil, refines it into fuels such as gasoline, diesel and jet fuel, and moves those products by pipeline, ship, rail and truck to terminals and consumers.
+    details:
+      what_it_is: The chain of oil exploration and production, crude oil transport, refining, product pipelines, marine and bulk terminals, and wholesale and retail distribution that supplies liquid fuels. It is a global market, so domestic prices respond to international supply and demand.
+      why_it_matters: Petroleum products fuel most of the transportation system - cars, trucks, aircraft, ships and much of rail - as well as farm equipment, backup generators and emergency vehicles. They also supply feedstocks for petrochemicals and asphalt. Disruptions at refineries, pipelines or terminals can cause regional shortages quickly, which is why fuel supply is a focus of emergency planning.
+      major_product_families:
+        - "Upstream: exploration, drilling and production of crude oil"
+        - "Midstream: crude gathering, trunk pipelines, marine transport and storage"
+        - "Downstream: refining into finished fuels and other products"
+        - "Distribution: product pipelines, bulk terminals, rail and truck delivery, retail stations"
+        - "Strategic stocks: the Strategic Petroleum Reserve and commercial inventories"
+      value_chain:
+        - "Exploration and production: wells onshore and offshore"
+        - "Gathering and crude transport: pipelines, tankers, barges and rail"
+        - "Refining: distillation, conversion and treating"
+        - "Product transport: pipelines, marine vessels, rail and truck"
+        - "Terminals and storage: bulk stations, blending and loading"
+        - "End use: transportation, heating, industry and petrochemicals"
+      key_uses: [Gasoline for light vehicles, Diesel for freight and farm equipment, Jet fuel for aviation, Heating oil and propane for buildings, Emergency and backup generator fuel, Petrochemical feedstocks and asphalt]
+      trends:
+        - Domestic production from tight oil formations reshaped trade flows
+        - Refinery closures and conversions to renewable diesel
+        - Efficiency gains and vehicle electrification affecting long-term demand
+        - Pipeline cybersecurity requirements following the 2021 ransomware incident
+        - Emissions reduction efforts such as methane and flaring controls
+      sustainability: Combustion of petroleum products is a major source of greenhouse gas emissions and air pollution, and production, transport and refining carry risks of spills and releases. Operators address these through emissions controls, leak detection, spill prevention and response planning, while lower-carbon fuels and electrification are changing long-term demand.
+      sections:
+        - "How refining works :: A refinery first separates crude oil by boiling point in distillation towers. Conversion units such as catalytic crackers, hydrocrackers and cokers break heavier fractions into lighter, more valuable products, and reformers and treaters improve quality and remove sulfur. Finished products are blended to meet specifications that vary by season and region."
+        - "System structure :: Crude oil and products move through an interconnected network of pipelines, waterways, rail and highways. Regions differ: some depend heavily on long-distance product pipelines or marine deliveries, so a disruption on one route can have outsized regional effects. Inventories at terminals and the Strategic Petroleum Reserve provide buffers."
+        - "Safety :: Refineries handle flammable and toxic materials at high temperature and pressure and are covered by OSHA process safety management. Major incidents investigated by the CSB have driven improvements in mechanical integrity, management of change, facility siting and safety culture."
+        - "Security considerations :: Pipelines and terminals rely on SCADA, leak detection and terminal automation. TSA security directives require covered pipeline owners and operators to implement cybersecurity measures, and the 2021 ransomware incident showed that a business-network compromise can lead an operator to shut down operations as a precaution. Segmentation, tested manual operations and incident planning are key defenses."
+        - "Workforce :: The subsector includes drilling crews, production operators, pipeline controllers, refinery operators, process engineers, maintenance technicians, terminal staff and truck drivers. Many roles are safety-critical and require specialised training."
+    sources: [eia-energy-explained, eia, doe-spr, tsa-pipeline, cisa-energy-sector]
+    related: ["BELONGS_TO sector:energy", "industry:324110", "industry:211120", "industry:486110", "industry:486910", "industry:424710", "category:oil-and-gas-production", "category:refining-and-petroleum-products", "category:pipelines-and-midstream", "category:fuel-terminals-and-storage", "material:crude-oil", "material:refined-products", "facility:petroleum-refinery", "facility:oil-pipeline-system", "facility:petroleum-terminal", "facility:oil-and-gas-production-site", "REGULATED_BY regulation:tsa-pipeline-security-directives", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "REGULATED_BY regulation:osha-psm", "regulation:strategic-petroleum-reserve", "incident:colonial-pipeline-ransomware-2021", "incident:bp-texas-city-2005", "course:oil-and-petroleum-systems", "sector:transportation-systems"]
+    last_verified: 2026-12-19
+
+  - slug: natural-gas
+    name: Natural Gas
+    category: Energy subsector
+    naics: ["211130", "213111", "213112", "4862", "486210", "2212", "221210"]
+    summary: The natural gas subsector produces, processes, transports, stores and distributes gas used for power generation, heating, industry and exports. Its pipeline network links production basins to cities and power plants.
+    details:
+      what_it_is: The system of gas wells, gathering lines, processing plants, high-pressure transmission pipelines with compressor stations, underground storage, liquefied natural gas (LNG) terminals and local distribution networks that deliver gas to end users.
+      why_it_matters: Natural gas is a major fuel for electricity generation, space and water heating, and industrial processes, and a feedstock for fertilizers and chemicals. Because many power plants rely on just-in-time gas delivery, the gas and electric systems are tightly interdependent - a lesson reinforced by severe winter storms in which gas supply and power outages worsened each other.
+      major_product_families:
+        - "Production: gas wells and associated gas from oil production"
+        - "Processing: removal of water, impurities and natural gas liquids"
+        - "Transmission: interstate and intrastate pipelines with compressor stations"
+        - "Storage: depleted reservoirs, aquifers and salt caverns, plus LNG peak-shaving"
+        - "LNG: liquefaction for export and regasification for import"
+        - "Distribution: local mains, service lines, meters and regulators"
+      value_chain:
+        - "Production and gathering"
+        - "Processing and NGL extraction"
+        - "Transmission by high-pressure pipeline"
+        - "Storage to balance seasonal and daily demand"
+        - "Local distribution at lower pressure"
+        - "End use: power generation, buildings, industry, exports"
+      key_uses: [Electricity generation, Space and water heating, Industrial process heat, Fertilizer and chemical feedstock, LNG exports, Vehicle fuel in some fleets]
+      trends:
+        - Growth in LNG export capacity
+        - Gas-electric coordination and winter reliability requirements
+        - Methane emissions monitoring and reduction
+        - Pipeline safety rulemaking and replacement of older distribution pipe
+        - Renewable natural gas and hydrogen blending pilots
+      sustainability: Natural gas emits less carbon dioxide than coal or oil when burned, but methane released along the supply chain is a potent greenhouse gas. Leak detection and repair, reduced venting and flaring, and replacement of leak-prone pipe are central environmental priorities.
+      sections:
+        - "How gas moves :: Compressor stations spaced along transmission pipelines keep gas moving under high pressure. At city gates, pressure is reduced and odorant is added before gas enters local distribution mains. Storage injected in warmer months is withdrawn during winter peaks, and line pack - gas held in the pipes themselves - provides short-term flexibility."
+        - "Gas-electric interdependence :: Gas-fired plants are a large and flexible part of the generation fleet, while gas processing and compression can themselves depend on electricity. Cold weather raises heating demand and can freeze wellheads and equipment at the same time, so planners now treat the two systems together through weatherization, firm fuel arrangements and coordinated operations."
+        - "Safety :: PHMSA regulations require integrity management, control room management, damage prevention and emergency response planning. Investigations of pipeline ruptures and distribution overpressure events by the NTSB have led to new requirements on records, pressure testing and management of change."
+        - "Security considerations :: Pipeline operators use SCADA and remote monitoring across long distances. TSA pipeline security directives and guidelines set cybersecurity expectations for covered operators, and planning for manual operation and rapid restoration is part of resilience."
+        - "Workforce :: The subsector employs field operators, gas controllers, pipeline integrity engineers, compressor technicians, distribution crews, leak surveyors and emergency responders."
+    sources: [eia-energy-explained, eia, phmsa, tsa-pipeline, ferc-nerc-uri-report]
+    related: ["BELONGS_TO sector:energy", "industry:211130", "industry:486210", "industry:221210", "category:pipelines-and-midstream", "category:natural-gas-distribution", "category:oil-and-gas-production", "material:natural-gas", "material:natural-gas-liquids", "facility:natural-gas-processing-plant", "facility:compressor-station", "facility:underground-gas-storage", "facility:lng-terminal", "technology:pipeline-scada-and-leak-detection", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "REGULATED_BY regulation:phmsa-control-room-management", "REGULATED_BY regulation:tsa-pipeline-security-directives", "safety:pipeline-integrity-management", "safety:cold-weather-preparedness", "incident:winter-storm-uri-2021", "incident:san-bruno-pipeline-2010", "incident:merrimack-valley-gas-2018", "incident:aliso-canyon-leak-2015", "course:natural-gas-systems", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: renewable-energy
+    name: Renewable Energy
+    category: Energy subsector
+    naics: ["221111", "221114", "221115", "221116", "221117", "221118"]
+    summary: Renewable energy captures naturally replenished flows - sunlight, wind, moving water, the earth's heat and biomass - mostly to generate electricity. Wind and solar are among the fastest-growing sources of new generation.
+    details:
+      what_it_is: Generation and fuel technologies that draw on renewable resources, including solar photovoltaic and solar thermal plants, onshore and offshore wind, conventional and pumped storage hydropower, geothermal plants and biomass and biofuel production.
+      why_it_matters: Renewables diversify the fuel mix, have no fuel cost once built for wind, solar and hydro, and produce little or no direct emissions. Because wind and solar output varies with weather, integrating them reliably requires forecasting, flexible resources, storage and transmission, which changes how grids are planned and operated.
+      major_product_families:
+        - "Solar: utility-scale photovoltaics, rooftop systems and concentrating solar power"
+        - "Wind: onshore wind farms and offshore wind"
+        - "Hydropower: conventional dams, run-of-river and pumped storage"
+        - "Geothermal: conventional hydrothermal plants and enhanced geothermal systems"
+        - "Bioenergy: biomass power, biofuels and renewable natural gas"
+      value_chain:
+        - "Resource assessment and siting"
+        - "Equipment manufacturing: modules, turbines, inverters, transformers"
+        - "Permitting and interconnection"
+        - "Construction and commissioning"
+        - "Operations, maintenance and remote monitoring"
+        - "Repowering, recycling and decommissioning"
+      key_uses: [Utility-scale electricity supply, Distributed and rooftop generation, Corporate and community power purchases, Transportation biofuels, Renewable heat]
+      trends:
+        - Large interconnection queues dominated by solar, wind and storage
+        - Hybrid plants pairing solar or wind with batteries
+        - Grid-forming inverter capabilities and updated interconnection standards
+        - Supply chain localisation for modules, turbines and components
+        - Offshore wind development and its transmission needs
+        - Changes to federal tax incentives under recent legislation
+      sustainability: Renewables reduce emissions and air pollution from electricity, but they have their own footprint - land use, wildlife interactions, mineral demand and end-of-life equipment. Careful siting, recycling of panels and blades, and responsible mineral sourcing are growing priorities.
+      sections:
+        - "How it works :: Solar photovoltaic cells convert sunlight directly into direct current, which inverters convert to grid alternating current. Wind turbines turn a rotor connected to a generator; modern units connect through power electronics. Hydropower and geothermal plants use conventional turbines driven by water or steam. Inverter-based resources behave differently from spinning machines, which affects grid stability studies."
+        - "Integration :: Variable output is managed through forecasting, geographic diversity, transmission, flexible generation, demand response and storage. IEEE 1547 governs how distributed resources interconnect with distribution systems, and NERC has issued guidance and standards on how inverter-based resources must ride through grid disturbances."
+        - "Security considerations :: Renewable plants are often monitored and controlled remotely, sometimes through vendor cloud platforms, and inverters are software-defined. This makes remote access governance, supplier security and firmware management important. Large plants connected to the bulk electric system fall under NERC standards."
+        - "Workforce :: The renewable workforce includes wind turbine technicians, solar installers, electrical engineers, construction trades, remote operations staff and environmental specialists."
+    sources: [eia-energy-explained, lbnl-queued-up, ieee-1547, eia-electricity]
+    related: ["BELONGS_TO sector:energy", "industry:221114", "industry:221115", "industry:221111", "industry:221116", "industry:221117", "category:power-generation", "material:wind-resource", "material:solar-resource", "material:hydropower-water", "material:geothermal-heat", "material:biomass-feedstocks", "material:critical-minerals", "facility:wind-farm", "facility:solar-farm", "facility:hydroelectric-plant", "technology:solar-photovoltaics", "technology:wind-turbine", "technology:inverter-based-resources", "technology:grid-forming-inverter", "REGULATED_BY regulation:ieee-1547", "regulation:ferc-order-2023", "regulation:ira-energy-provisions", "course:renewable-energy-fundamentals", "sector:dams", "segment:energy-storage"]
+    last_verified: 2026-12-19
+
+  - slug: nuclear-power
+    name: Nuclear Power
+    category: Energy subsector
+    naics: ["221113"]
+    summary: Nuclear power plants use heat from uranium fission to make steam and generate large amounts of electricity around the clock with no direct carbon emissions. They are regulated in detail by the Nuclear Regulatory Commission.
+    details:
+      what_it_is: Commercial nuclear generating plants and the fuel cycle that supports them - uranium mining and milling, conversion, enrichment, fuel fabrication, reactor operation, spent fuel storage and decommissioning. Operating US commercial reactors are light-water reactors of the pressurized-water or boiling-water design.
+      why_it_matters: Nuclear plants provide firm, high-capacity-factor generation and are a large source of carbon-free electricity. Their safety and security are governed by a distinct regulatory regime, and CISA treats nuclear reactors, materials and waste as their own critical infrastructure sector, closely linked to the Energy Sector.
+      major_product_families:
+        - "Reactor operation: pressurized water and boiling water reactors"
+        - "Fuel cycle: mining, conversion, enrichment and fabrication"
+        - "Spent fuel management: pool storage and dry cask storage"
+        - "Plant life extension, uprates and restarts"
+        - "Advanced reactors: small modular and non-light-water designs"
+      value_chain:
+        - "Uranium mining and milling"
+        - "Conversion and enrichment"
+        - "Fuel fabrication"
+        - "Reactor operation and refuelling outages"
+        - "Spent fuel storage"
+        - "Decommissioning"
+      key_uses: [Baseload electricity supply, Carbon-free power purchase agreements, Potential industrial heat and hydrogen production, Support for grid stability through large synchronous generators]
+      trends:
+        - Licence renewals extending operation of existing plants
+        - Interest in restarting or uprating plants
+        - Small modular and advanced reactor development and licensing
+        - Domestic fuel supply including high-assay low-enriched uranium
+        - Large electricity buyers seeking firm clean power
+      sustainability: Nuclear generation emits no carbon dioxide during operation and has a small land footprint per unit of energy. Its environmental challenges are long-term management of spent fuel, mining impacts and cooling water use, all handled within a strict regulatory framework.
+      sections:
+        - "How it works :: In the reactor core, uranium-235 atoms split and release heat. In a pressurized water reactor, hot pressurized water transfers heat to a separate steam generator; in a boiling water reactor, water boils in the core directly. The steam drives a turbine-generator, is condensed and returned. Control rods and the coolant chemistry regulate the reaction."
+        - "Safety :: Defense in depth - multiple independent barriers and redundant safety systems - underpins reactor design and operation. The 1979 Three Mile Island accident led to major changes in operator training, emergency planning, human factors and oversight. A strong nuclear safety culture is an explicit regulatory expectation."
+        - "Security considerations :: NRC regulations require physical protection programs and a cyber security program for digital assets associated with safety, security and emergency preparedness functions (10 CFR 73.54). Plants maintain armed security forces and coordinate with law enforcement."
+        - "Workforce :: Licensed reactor operators and senior reactor operators, health physicists, nuclear engineers, maintenance technicians and security officers all require extensive training and qualification."
+    sources: [nrc, nrc-cyber, doe-ne, nrc-backgrounder-tmi, eia-energy-explained]
+    related: ["BELONGS_TO sector:energy", "sector:nuclear", "industry:221113", "category:power-generation", "material:uranium", "facility:nuclear-power-plant", "technology:light-water-reactor", "technology:small-modular-reactors", "REGULATED_BY regulation:nrc-10-cfr-50", "REGULATED_BY regulation:nrc-10-cfr-73-54", "safety:nuclear-safety-culture", "safety:defense-in-depth", "org:nrc", "org:doe", "incident:three-mile-island-1979", "course:nuclear-power-fundamentals"]
+    last_verified: 2026-12-19
+
+  - slug: energy-storage
+    name: Energy Storage
+    category: Energy subsector
+    naics: []
+    summary: Energy storage holds energy for use later - from batteries that respond in milliseconds to pumped hydro and fuel stocks that cover hours to months. It helps balance supply and demand and supports reliability.
+    details:
+      what_it_is: Technologies and facilities that store energy, including grid-scale lithium-ion and other battery systems, pumped storage hydropower, thermal storage, compressed air, and fuel storage such as natural gas storage and petroleum inventories. In NAICS, storage operated as generation is counted with the relevant power generation industry, so there is no single storage code.
+      why_it_matters: Storage lets grids shift energy from times of surplus to times of need, smooth variable wind and solar output, provide fast frequency response and backup power, and defer some network upgrades. Fuel storage provides the buffer that keeps gas and liquid fuels flowing during demand spikes and disruptions.
+      major_product_families:
+        - "Battery energy storage systems: lithium-ion and emerging chemistries"
+        - "Pumped storage hydropower"
+        - "Long-duration storage: flow batteries, thermal, compressed air and others"
+        - "Behind-the-meter storage at homes and businesses"
+        - "Fuel storage: underground gas storage and petroleum stocks"
+      value_chain:
+        - "Critical minerals and cell manufacturing"
+        - "System integration: inverters, controls and enclosures"
+        - "Siting, permitting and interconnection"
+        - "Operation and market participation"
+        - "Augmentation, recycling and second life"
+      key_uses: [Peak shaving and energy shifting, Frequency regulation and reserves, Renewable integration, Backup power and resilience, Transmission and distribution support]
+      trends:
+        - Rapid deployment of grid-scale batteries
+        - Market rules allowing storage to participate in wholesale markets
+        - Research into long-duration and non-lithium technologies
+        - Fire safety codes and standards for battery installations
+        - Domestic manufacturing and supply chain development
+      sustainability: Storage enables more renewable energy use, but battery manufacturing depends on minerals with environmental and social impacts, and end-of-life recycling is still developing. Fire safety and responsible siting are important community concerns.
+      sections:
+        - "How it works :: Batteries store energy chemically and connect through bidirectional inverters that can charge and discharge quickly. Pumped storage moves water uphill when power is cheap or abundant and releases it through turbines when it is needed. Duration - how many hours a system can discharge at full power - is a key design parameter."
+        - "Grid services :: Storage can provide several services from one asset: energy arbitrage, capacity, frequency response and voltage support. Software controls decide when to charge and discharge, often in response to market signals."
+        - "Safety :: Lithium-ion systems carry a risk of thermal runaway. Codes and standards for spacing, detection, ventilation and suppression, along with emergency responder coordination, address this hazard."
+        - "Security considerations :: Battery systems are software-controlled and often remotely managed by integrators or vendors, so remote access governance, firmware integrity and supplier security matter. Large systems connected to the bulk power system are subject to NERC standards."
+    sources: [doe-storage, eia-energy-explained, applied-insight-editorial]
+    related: ["BELONGS_TO sector:energy", "category:power-generation", "facility:battery-storage-facility", "facility:hydroelectric-plant", "facility:underground-gas-storage", "technology:battery-energy-storage", "technology:pumped-storage-hydro", "technology:long-duration-energy-storage", "material:critical-minerals", "course:energy-storage-fundamentals", "segment:renewable-energy", "segment:electricity", "org:doe"]
+    last_verified: 2026-12-19
+
+  - slug: coal
+    name: Coal
+    category: Energy subsector
+    naics: ["2121", "21211", "212114", "212115"]
+    summary: The coal subsector mines and transports coal, mostly for electricity generation, with smaller volumes for steelmaking and export. Coal's role in power generation has declined as plants retire.
+    details:
+      what_it_is: Surface and underground coal mines, coal preparation plants, and the rail, barge and terminal networks that move coal to power plants, industrial users and export terminals. Coal ranks include lignite, subbituminous, bituminous and anthracite.
+      why_it_matters: Coal-fired plants have long provided dispatchable generation and on-site fuel stockpiles that can buffer against fuel delivery disruptions. Metallurgical coal is used in steelmaking. Plant retirements affect resource adequacy, local economies and the rail system that carries coal.
+      major_product_families:
+        - "Thermal (steam) coal for power generation"
+        - "Metallurgical coal for steelmaking"
+        - "Coal preparation and blending"
+        - "Coal transport by rail, barge and conveyor"
+      value_chain:
+        - "Exploration and mine development"
+        - "Surface or underground mining"
+        - "Preparation and washing"
+        - "Transport by rail, barge or truck"
+        - "Use at power plants and industrial sites, or export"
+        - "Mine reclamation"
+      key_uses: [Electricity generation, Steelmaking, Industrial process heat, Export]
+      trends:
+        - Retirement of coal-fired generating units
+        - Environmental rules on emissions and coal combustion residuals
+        - Reclamation and economic transition in coal communities
+        - Reliability reviews of planned retirements
+      sustainability: Coal combustion is a large source of carbon dioxide, sulfur dioxide, nitrogen oxides, mercury and particulates, and mining affects land and water. Emission controls, ash management, mine reclamation and community transition are key issues.
+      sections:
+        - "How it is mined :: Surface mining removes overlying rock and soil to reach shallow seams; underground mining uses longwall or room-and-pillar methods for deeper seams. Coal is then crushed and washed to remove rock and impurities before shipment."
+        - "Role in reliability :: Coal plants store fuel on site, which can be valuable during gas supply constraints, but they are also vulnerable to frozen coal piles and equipment in extreme cold. Planners study the reliability impact of retirements."
+        - "Safety :: Mining is regulated for worker safety by the Mine Safety and Health Administration; ground control, ventilation, dust and methane management are core concerns. Coal-fired plants follow electrical, combustion and dust-handling safety practices."
+        - "Workforce :: Miners, equipment operators, preparation plant staff, rail crews and power plant operators make up the coal workforce, which has declined alongside coal use."
+    sources: [eia-energy-explained, eia]
+    related: ["BELONGS_TO sector:energy", "industry:212114", "industry:212115", "industry:2121", "category:power-generation", "material:coal", "facility:coal-mine", "facility:thermal-power-plant", "regulation:epa-ghgrp", "guidance:fuel-diversity-and-security", "sector:transportation-systems", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: hydrogen-and-emerging-fuels
+    name: Hydrogen and Emerging Fuels
+    category: Energy subsector
+    naics: []
+    summary: Hydrogen and other emerging fuels - such as renewable diesel, sustainable aviation fuel and renewable natural gas - are being developed to cut emissions in sectors that are hard to electrify.
+    details:
+      what_it_is: Production, transport, storage and use of hydrogen and low-carbon fuels. Most hydrogen today is made from natural gas for refining and fertilizer production; clean hydrogen routes include electrolysis using low-carbon electricity and natural gas reforming with carbon capture. Emerging fuels also include biofuels, renewable natural gas and synthetic fuels. These activities are spread across several NAICS industries rather than one code.
+      why_it_matters: Some uses - heavy industry, long-haul transport, aviation, shipping and seasonal energy storage - are difficult to electrify directly. Hydrogen and other low-carbon fuels could serve them, but costs, infrastructure and safety codes are still developing.
+      major_product_families:
+        - "Hydrogen production: reforming, electrolysis, other routes"
+        - "Hydrogen delivery: pipelines, compressed and liquefied transport, blending"
+        - "Hydrogen storage: tanks and geologic storage"
+        - "Renewable diesel and sustainable aviation fuel"
+        - "Renewable natural gas from landfills, farms and wastewater"
+        - "Ammonia and other hydrogen carriers"
+      value_chain:
+        - "Feedstock: natural gas, water and electricity, or biomass"
+        - "Production"
+        - "Conditioning: compression, liquefaction or conversion to carriers"
+        - "Transport and storage"
+        - "End use: refining, fertilizer, industry, transport, power"
+      key_uses: [Petroleum refining, Ammonia and fertilizer production, Industrial heat and steelmaking, Heavy-duty transport, Power generation and long-duration storage]
+      trends:
+        - Federal hydrogen hub program and clean hydrogen incentives
+        - Electrolyser manufacturing and cost reduction
+        - Refinery conversions to renewable diesel
+        - Safety codes and pipeline material compatibility research
+        - Policy changes affecting tax credit eligibility
+      sustainability: Emissions benefits depend on how the fuel is made. Hydrogen from unabated natural gas reforming carries a significant carbon footprint, while electrolytic hydrogen depends on the emissions of the power used. Lifecycle accounting is central to policy and investment decisions.
+      sections:
+        - "How hydrogen is made :: Steam methane reforming reacts natural gas with steam to produce hydrogen and carbon dioxide; adding carbon capture reduces emissions. Electrolysis splits water using electricity. Hydrogen's low density means it must be compressed, liquefied or converted to carriers such as ammonia for transport."
+        - "Safety :: Hydrogen is highly flammable over a wide range of concentrations, burns with a nearly invisible flame and can embrittle some metals. Codes and standards for storage, ventilation, detection and materials are essential."
+        - "Security considerations :: New production and fuelling facilities rely on industrial control systems and should adopt secure-by-design practices from the start, including segmentation, secure remote access and supplier security."
+        - "Outlook :: The pace of deployment depends on costs, incentives, infrastructure and demand. Content in this atlas describes the technologies; any figures on production or capacity come from the dataset layer with sources."
+    sources: [doe-hydrogen, eia-energy-explained, congress-iija]
+    related: ["BELONGS_TO sector:energy", "material:hydrogen", "material:biomass-feedstocks", "material:natural-gas", "technology:clean-hydrogen-electrolysis", "technology:carbon-capture-and-storage", "regulation:iija-energy", "regulation:ira-energy-provisions", "category:energy-research-and-standards", "segment:natural-gas", "segment:petroleum", "sector:chemical", "course:energy-transition-and-emerging-technology"]
+    last_verified: 2026-12-19

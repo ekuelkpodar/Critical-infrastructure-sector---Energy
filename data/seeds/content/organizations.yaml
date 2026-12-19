@@ -1,0 +1,1142 @@
+# Publicly documented organizations relevant to the Energy Sector: public agencies, system operators, reliability
+# organizations, national laboratories, trade associations and standards bodies. No private companies.
+# Profiles contain only name, website, headquarters country, type and broad publicly described functions.
+# No financial figures, no rankings and no commentary on any organization's security or safety posture.
+# `parent` is set only where the organizational relationship is certain.
+# details.product_families lists the organization's main services or functions (not commercial products).
+table: organizations
+sources:
+- {slug: site-doe, name: U.S. Department of Energy, publisher: U.S. Department of Energy, url: 'https://www.energy.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-dhs, name: U.S. Department of Homeland Security, publisher: U.S. Department of Homeland Security, url: 'https://www.dhs.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-cisa, name: Cybersecurity and Infrastructure Security Agency, publisher: CISA, url: 'https://www.cisa.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-tsa, name: Transportation Security Administration, publisher: TSA, url: 'https://www.tsa.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-fema, name: Federal Emergency Management Agency, publisher: FEMA, url: 'https://www.fema.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-eia, name: U.S. Energy Information Administration, publisher: EIA, url: 'https://www.eia.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-epa, name: U.S. Environmental Protection Agency, publisher: EPA, url: 'https://www.epa.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-osha, name: Occupational Safety and Health Administration, publisher: OSHA, url: 'https://www.osha.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-nist, name: National Institute of Standards and Technology, publisher: NIST, url: 'https://www.nist.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-csb, name: U.S. Chemical Safety and Hazard Investigation Board, publisher: CSB, url: 'https://www.csb.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-phmsa, name: Pipeline and Hazardous Materials Safety Administration, publisher: PHMSA, url: 'https://www.phmsa.dot.gov/', license: Public domain (U.S. Government work), access_method: manual}
+- {slug: site-pjm, name: PJM Interconnection, publisher: PJM Interconnection, url: 'https://www.pjm.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-ercot, name: Electric Reliability Council of Texas, publisher: ERCOT, url: 'https://www.ercot.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-caiso, name: California Independent System Operator, publisher: California ISO, url: 'https://www.caiso.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-miso, name: Midcontinent Independent System Operator, publisher: MISO, url: 'https://www.misoenergy.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-spp, name: Southwest Power Pool, publisher: SPP, url: 'https://www.spp.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-nyiso, name: New York Independent System Operator, publisher: NYISO, url: 'https://www.nyiso.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-iso-ne, name: ISO New England, publisher: ISO New England, url: 'https://www.iso-ne.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-npcc, name: Northeast Power Coordinating Council, publisher: NPCC, url: 'https://www.npcc.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-rf, name: ReliabilityFirst, publisher: ReliabilityFirst, url: 'https://www.rfirst.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-serc, name: SERC Reliability Corporation, publisher: SERC, url: 'https://www.serc1.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-texas-re, name: Texas Reliability Entity, publisher: Texas RE, url: 'https://www.texasre.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-wecc, name: Western Electricity Coordinating Council, publisher: WECC, url: 'https://www.wecc.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-mro, name: Midwest Reliability Organization, publisher: MRO, url: 'https://www.mro.net/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-inl, name: Idaho National Laboratory, publisher: Idaho National Laboratory, url: 'https://inl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-pnnl, name: Pacific Northwest National Laboratory, publisher: PNNL, url: 'https://www.pnnl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-ornl, name: Oak Ridge National Laboratory, publisher: ORNL, url: 'https://www.ornl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-sandia, name: Sandia National Laboratories, publisher: Sandia National Laboratories, url: 'https://www.sandia.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-argonne, name: Argonne National Laboratory, publisher: Argonne National Laboratory, url: 'https://www.anl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-lbnl, name: Lawrence Berkeley National Laboratory, publisher: Berkeley Lab, url: 'https://www.lbl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-llnl, name: Lawrence Livermore National Laboratory, publisher: LLNL, url: 'https://www.llnl.gov/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-epri, name: Electric Power Research Institute, publisher: EPRI, url: 'https://www.epri.com/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-eei, name: Edison Electric Institute, publisher: EEI, url: 'https://www.eei.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-nreca, name: National Rural Electric Cooperative Association, publisher: NRECA, url: 'https://www.electric.coop/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-appa, name: American Public Power Association, publisher: APPA, url: 'https://www.publicpower.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-aga, name: American Gas Association, publisher: AGA, url: 'https://www.aga.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-api, name: American Petroleum Institute, publisher: API, url: 'https://www.api.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-ingaa, name: Interstate Natural Gas Association of America, publisher: INGAA, url: 'https://www.ingaa.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-nei, name: Nuclear Energy Institute, publisher: NEI, url: 'https://www.nei.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-acp, name: American Clean Power Association, publisher: ACP, url: 'https://cleanpower.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-naruc, name: National Association of Regulatory Utility Commissioners, publisher: NARUC, url: 'https://www.naruc.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-ieee, name: IEEE, publisher: IEEE, url: 'https://www.ieee.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-iec, name: International Electrotechnical Commission, publisher: IEC, url: 'https://www.iec.ch/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-isa, name: International Society of Automation, publisher: ISA, url: 'https://www.isa.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-iso, name: International Organization for Standardization, publisher: ISO, url: 'https://www.iso.org/', license: Facts summarised; no content reproduced, access_method: manual}
+- {slug: site-ansi, name: American National Standards Institute, publisher: ANSI, url: 'https://www.ansi.org/', license: Facts summarised; no content reproduced, access_method: manual}
+items:
+# ----------------------------------------------------------------------------- federal government
+- slug: doe
+  name: U.S. Department of Energy (DOE)
+  category: Government agencies
+  summary: Federal department responsible for national energy policy, energy research and the national laboratories. DOE is the Sector Risk Management Agency for the Energy Sector.
+  website: https://www.energy.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards, transmission-and-system-operation]
+    product_families:
+    - Sector Risk Management Agency for the Energy Sector
+    - Energy research, development and demonstration funding
+    - Oversight of the national laboratory system
+    - Management of the Strategic Petroleum Reserve
+    research_areas:
+    - Grid modernization and resilience
+    - Energy storage, hydrogen and nuclear energy technologies
+    - Cybersecurity of energy delivery systems
+    educational_resources:
+    - https://www.energy.gov/
+    - https://www.energy.gov/ceser/cybersecurity-capability-maturity-model-c2m2
+  sources: [site-doe, doe-energy-sector-ssp, cisa-energy-sector]
+  related: [sector:energy, org:doe-ceser, org:eia, regulation:doe-c2m2, regulation:strategic-petroleum-reserve]
+  last_verified: 2026-12-19
+- slug: doe-ceser
+  name: DOE Office of Cybersecurity, Energy Security, and Emergency Response (CESER)
+  category: Government agencies
+  summary: The DOE office that leads the department's energy security work, including its Sector Risk Management Agency role, cybersecurity programmes for energy delivery systems and coordination of Emergency Support Function 12 (Energy) during disasters.
+  website: https://www.energy.gov/ceser/office-cybersecurity-energy-security-and-emergency-response
+  hq_country: United States
+  org_type: Government agencies
+  parent: doe
+  details:
+    industry_categories: [transmission-and-system-operation, energy-research-and-standards]
+    product_families:
+    - Emergency Support Function 12 (Energy) coordination
+    - Energy sector cybersecurity programmes and tools, including the Cybersecurity Capability Maturity Model (C2M2)
+    - Situational awareness reporting on energy emergencies
+    - Strategic Petroleum Reserve programme
+    research_areas:
+    - Cybersecurity for energy delivery systems
+    - Supply chain security for energy technologies
+    educational_resources:
+    - https://www.energy.gov/ceser/cybersecurity-capability-maturity-model-c2m2
+  sources: [doe-ceser, doe-c2m2, fema-esf12]
+  related: [org:doe, regulation:doe-c2m2, guidance:esf-12-coordination, regulation:strategic-petroleum-reserve, sector:energy]
+  last_verified: 2026-12-19
+- slug: eia
+  name: U.S. Energy Information Administration (EIA)
+  category: Government agencies
+  summary: The statistical and analytical agency within DOE. EIA collects and publishes independent data on energy production, consumption, prices and infrastructure, and is the source of most national energy statistics in this Atlas.
+  website: https://www.eia.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards, energy-markets-and-trading]
+    product_families:
+    - Energy statistics and surveys
+    - Short- and long-term energy outlooks
+    - Energy Explained educational content
+    research_areas:
+    - Energy production, consumption and prices
+    - Electricity generation and grid operations data
+    educational_resources:
+    - https://www.eia.gov/energyexplained/
+    - https://www.eia.gov/electricity/gridmonitor/
+  sources: [site-eia, eia, eia-energy-explained]
+  related: [org:doe, course:reading-energy-statistics, sector:energy]
+  last_verified: 2026-12-19
+- slug: ferc
+  name: Federal Energy Regulatory Commission (FERC)
+  category: Government agencies
+  summary: Independent federal agency that regulates interstate transmission and wholesale sale of electricity, interstate natural gas and oil pipelines, and approves mandatory reliability standards developed by NERC.
+  website: https://www.ferc.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, pipelines-and-midstream, energy-markets-and-trading]
+    product_families:
+    - Regulation of interstate electricity transmission and wholesale markets
+    - Natural gas pipeline and LNG terminal siting approvals
+    - Approval and enforcement of mandatory reliability standards
+    - Hydropower licensing
+    research_areas:
+    - Transmission planning and generator interconnection
+    - Physical and cyber security of the bulk power system
+    educational_resources:
+    - https://www.ferc.gov/electric-power-markets
+    - https://www.ferc.gov/industries-data/electric/industry-activities/physical-security
+  sources: [ferc, ferc-rto, ferc-order-2023]
+  related: [org:nerc, regulation:federal-power-act-215, regulation:ferc-order-2023, regulation:ferc-order-1920, regulation:ferc-order-881, regulation:nerc-cip]
+  last_verified: 2026-12-19
+- slug: nrc
+  name: U.S. Nuclear Regulatory Commission (NRC)
+  category: Government agencies
+  summary: Independent federal agency that licenses and regulates civilian nuclear power reactors and nuclear materials to protect public health, safety and security, including cybersecurity requirements for nuclear power plants.
+  website: https://www.nrc.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [power-generation]
+    product_families:
+    - Reactor licensing and oversight
+    - Nuclear security and cybersecurity rules
+    - Reactor status reports and public information
+    research_areas:
+    - Reactor safety and advanced reactor licensing
+    - Nuclear security
+    safety_commitments: The NRC's mission is protecting public health and safety and the environment and promoting the common defense and security in civilian uses of nuclear material.
+    educational_resources:
+    - https://www.nrc.gov/
+    - https://www.nrc.gov/security/domestic/phys-protect/cyber-security.html
+  sources: [nrc, nrc-cyber]
+  related: [segment:nuclear-power, regulation:nrc-10-cfr-73-54, regulation:nrc-10-cfr-50, sector:nuclear, safety:nuclear-safety-culture]
+  last_verified: 2026-12-19
+- slug: phmsa
+  name: Pipeline and Hazardous Materials Safety Administration (PHMSA)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Transportation that sets and enforces safety regulations for oil, natural gas and hazardous liquid pipelines and for hazardous materials transportation.
+  website: https://www.phmsa.dot.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [pipelines-and-midstream, natural-gas-distribution, fuel-terminals-and-storage]
+    product_families:
+    - Pipeline safety regulations and inspections
+    - Control room management requirements
+    - Hazardous materials transportation rules
+    research_areas:
+    - Pipeline integrity and damage prevention
+    educational_resources:
+    - https://www.phmsa.dot.gov/pipeline
+  sources: [site-phmsa, phmsa]
+  related: [regulation:phmsa-pipeline-safety-regulations, regulation:phmsa-control-room-management, safety:pipeline-integrity-management, safety:damage-prevention, segment:natural-gas, segment:petroleum]
+  last_verified: 2026-12-19
+- slug: dhs
+  name: U.S. Department of Homeland Security (DHS)
+  category: Government agencies
+  summary: Federal department responsible for homeland security. It is the parent department of CISA, TSA and FEMA, each of which has a role in protecting energy infrastructure.
+  website: https://www.dhs.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Critical infrastructure security and resilience
+    - Emergency management
+    - Transportation security
+    educational_resources:
+    - https://www.dhs.gov/
+  sources: [site-dhs, cisa-sectors]
+  related: [org:cisa, org:tsa, org:fema, sector:energy]
+  last_verified: 2026-12-19
+- slug: cisa
+  name: Cybersecurity and Infrastructure Security Agency (CISA)
+  category: Government agencies
+  summary: Federal agency that leads national efforts to understand and reduce risk to cyber and physical infrastructure across all sixteen critical infrastructure sectors, working with DOE as the Energy Sector's Sector Risk Management Agency.
+  website: https://www.cisa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: dhs
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Industrial control system security advisories and guidance
+    - Cross-Sector Cybersecurity Performance Goals
+    - Incident reporting and coordination, including CIRCIA implementation
+    research_areas:
+    - Threats to operational technology
+    - Cross-sector infrastructure dependencies
+    educational_resources:
+    - https://www.cisa.gov/topics/critical-infrastructure-security-and-resilience/critical-infrastructure-sectors/energy-sector
+    - https://www.cisa.gov/topics/industrial-control-systems
+    - https://www.cisa.gov/cross-sector-cybersecurity-performance-goals
+  sources: [site-cisa, cisa-energy-sector, cisa-sectors, cisa-cpg]
+  related: [org:dhs, regulation:cisa-cpg, regulation:circia, sector:energy, incident:volt-typhoon-advisory-2024]
+  last_verified: 2026-12-19
+- slug: tsa
+  name: Transportation Security Administration (TSA)
+  category: Government agencies
+  summary: DHS agency responsible for transportation security, including the security of oil and natural gas pipelines. TSA issues pipeline security guidelines and, since 2021, security directives for designated pipeline owners and operators.
+  website: https://www.tsa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: dhs
+  details:
+    industry_categories: [pipelines-and-midstream]
+    product_families:
+    - Pipeline security guidelines
+    - Pipeline security directives
+    - Surface transportation security programmes
+    educational_resources:
+    - https://www.tsa.gov/for-industry/surface-transportation
+  sources: [site-tsa, tsa-pipeline]
+  related: [org:dhs, regulation:tsa-pipeline-security-directives, regulation:tsa-pipeline-security-guidelines, incident:colonial-pipeline-ransomware-2021]
+  last_verified: 2026-12-19
+- slug: fema
+  name: Federal Emergency Management Agency (FEMA)
+  category: Government agencies
+  summary: Federal agency that coordinates disaster preparedness, response and recovery. Under the National Response Framework, energy restoration support is organised as Emergency Support Function 12, coordinated by DOE.
+  website: https://www.fema.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: dhs
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - National preparedness doctrine
+    - Federal disaster response coordination
+    - Preparedness grants and training
+    educational_resources:
+    - https://www.fema.gov/emergency-managers/national-preparedness
+  sources: [site-fema, fema-preparedness, fema-esf12]
+  related: [org:dhs, guidance:esf-12-coordination, sector:emergency-services, course:emergency-response-and-restoration]
+  last_verified: 2026-12-19
+- slug: epa
+  name: U.S. Environmental Protection Agency (EPA)
+  category: Government agencies
+  summary: Federal agency that implements environmental laws such as the Clean Air Act and operates the Greenhouse Gas Reporting Program, both of which apply to many power plants, refineries and oil and gas facilities.
+  website: https://www.epa.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [power-generation, refining-and-petroleum-products, oil-and-gas-production]
+    product_families:
+    - Air quality regulation
+    - Greenhouse Gas Reporting Program
+    - Environmental data and permitting guidance
+    educational_resources:
+    - https://www.epa.gov/ghgreporting
+  sources: [site-epa, epa-ghgrp, epa-caa]
+  related: [regulation:epa-ghgrp, sector:water-and-wastewater]
+  last_verified: 2026-12-19
+- slug: osha
+  name: Occupational Safety and Health Administration (OSHA)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Labor that sets and enforces workplace safety standards, including the standard for electric power generation, transmission and distribution work and the process safety management standard that covers refineries.
+  website: https://www.osha.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [power-generation, electric-distribution, refining-and-petroleum-products]
+    product_families:
+    - Workplace safety standards and enforcement
+    - Compliance assistance and training resources
+    educational_resources:
+    - https://www.osha.gov/electric-power
+    - https://www.osha.gov/process-safety-management
+  sources: [site-osha, osha-electric-power, osha-psm]
+  related: [regulation:osha-1910-269, regulation:osha-psm, safety:electrical-safety-work-practices, safety:process-safety-management]
+  last_verified: 2026-12-19
+- slug: nist
+  name: National Institute of Standards and Technology (NIST)
+  category: Government agencies
+  summary: Agency of the U.S. Department of Commerce that develops measurement science, standards and widely used cybersecurity guidance, including the Cybersecurity Framework, the guide to operational technology security and smart grid cybersecurity guidelines.
+  website: https://www.nist.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Cybersecurity Framework (CSF) 2.0
+    - SP 800-82 guide to operational technology security
+    - NISTIR 7628 smart grid cybersecurity guidelines
+    research_areas:
+    - Smart grid interoperability
+    - Time and frequency standards
+    educational_resources:
+    - https://www.nist.gov/cyberframework
+    - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  sources: [site-nist, nist-csf-2, nist-sp-800-82r3, nist-ir-7628]
+  related: [regulation:nist-csf-2, regulation:nist-sp-800-82, regulation:nist-ir-7628]
+  last_verified: 2026-12-19
+- slug: ntsb
+  name: National Transportation Safety Board (NTSB)
+  category: Government agencies
+  summary: Independent federal agency that investigates significant transportation accidents, including pipeline accidents, and issues safety recommendations.
+  website: https://www.ntsb.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [pipelines-and-midstream, natural-gas-distribution]
+    product_families:
+    - Accident investigations and reports
+    - Safety recommendations
+    educational_resources:
+    - https://www.ntsb.gov/
+  sources: [ntsb, ntsb-san-bruno, ntsb-merrimack]
+  related: [incident:san-bruno-pipeline-2010, incident:merrimack-valley-gas-2018, safety:incident-investigation]
+  last_verified: 2026-12-19
+- slug: csb
+  name: U.S. Chemical Safety and Hazard Investigation Board (CSB)
+  category: Government agencies
+  summary: Independent federal agency that investigates industrial chemical incidents, including refinery fires and explosions, and recommends ways to prevent them. It does not issue fines or regulations.
+  website: https://www.csb.gov/
+  hq_country: United States
+  org_type: Government agencies
+  parent: null
+  details:
+    industry_categories: [refining-and-petroleum-products]
+    product_families:
+    - Incident investigations and reports
+    - Safety recommendations and videos
+    educational_resources:
+    - https://www.csb.gov/
+  sources: [site-csb, csb-bp-texas-city, csb-philadelphia]
+  related: [incident:bp-texas-city-2005, incident:philadelphia-refinery-fire-2019, safety:process-safety-management, sector:chemical]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- international
+- slug: iaea
+  name: International Atomic Energy Agency (IAEA)
+  category: International organizations
+  summary: International organization within the United Nations family that promotes the safe, secure and peaceful use of nuclear technology and publishes nuclear safety standards and nuclear security guidance.
+  website: https://www.iaea.org/
+  hq_country: Austria
+  org_type: International organizations
+  parent: null
+  details:
+    industry_categories: [power-generation, energy-research-and-standards]
+    product_families:
+    - Nuclear safety standards
+    - Nuclear security guidance, including computer security at nuclear facilities
+    - Safeguards verification
+    research_areas:
+    - Nuclear power technology and advanced reactors
+    educational_resources:
+    - https://www.iaea.org/
+  sources: [iaea]
+  related: [segment:nuclear-power, technology:small-modular-reactors, safety:nuclear-safety-culture]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- reliability organizations
+- slug: nerc
+  name: North American Electric Reliability Corporation (NERC)
+  category: Reliability organizations
+  summary: Not-for-profit organization certified by FERC as the Electric Reliability Organization for the United States. NERC develops and enforces mandatory reliability standards, including the Critical Infrastructure Protection (CIP) standards, and assesses the reliability of the bulk power system across North America.
+  website: https://www.nerc.com/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, power-generation]
+    product_families:
+    - Reliability standards development and enforcement
+    - Seasonal and long-term reliability assessments
+    - Event analysis and lessons learned
+    - Operation of the E-ISAC
+    research_areas:
+    - Resource adequacy and grid transformation
+    - Cold-weather and extreme-weather preparedness
+    educational_resources:
+    - https://www.nerc.com/pa/Stand/Pages/ReliabilityStandards.aspx
+    - https://www.nerc.com/pa/RAPA/ra/Pages/default.aspx
+  sources: [nerc, nerc-standards, nerc-reliability-assessments]
+  related: [org:ferc, org:e-isac, regulation:nerc-cip, regulation:nerc-reliability-standards, regulation:federal-power-act-215]
+  last_verified: 2026-12-19
+- slug: e-isac
+  name: Electricity Information Sharing and Analysis Center (E-ISAC)
+  category: Reliability organizations
+  summary: Operated by NERC, the E-ISAC gathers and analyses security information and shares it with electricity asset owners and operators in North America to reduce cyber and physical security risk.
+  website: https://www.eisac.com/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: nerc
+  details:
+    industry_categories: [transmission-and-system-operation, power-generation, electric-distribution]
+    product_families:
+    - Security information sharing for the electricity industry
+    - Threat analysis and alerts
+    - GridEx exercise series
+    educational_resources:
+    - https://www.eisac.com/
+  sources: [e-isac]
+  related: [org:nerc, control:information-sharing-e-isac, guidance:drills-and-exercises]
+  last_verified: 2026-12-19
+- slug: npcc
+  name: Northeast Power Coordinating Council (NPCC)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. NPCC monitors and enforces compliance with reliability standards in the northeastern United States and parts of eastern Canada under authority delegated by NERC.
+  website: https://www.npcc.org/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Regional reliability assessments
+    educational_resources:
+    - https://www.npcc.org/
+  sources: [site-npcc, nerc]
+  related: [org:nerc, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+- slug: rf
+  name: ReliabilityFirst (RF)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. ReliabilityFirst monitors and enforces compliance with reliability standards in parts of the Mid-Atlantic, Ohio Valley and Great Lakes regions under authority delegated by NERC.
+  website: https://www.rfirst.org/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Regional reliability assessments and outreach
+    educational_resources:
+    - https://www.rfirst.org/
+  sources: [site-rf, nerc]
+  related: [org:nerc, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+- slug: serc
+  name: SERC Reliability Corporation (SERC)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. SERC monitors and enforces compliance with reliability standards across parts of the southeastern and central United States under authority delegated by NERC.
+  website: https://www.serc1.org/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Regional reliability assessments
+    educational_resources:
+    - https://www.serc1.org/
+  sources: [site-serc, nerc]
+  related: [org:nerc, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+- slug: texas-re
+  name: Texas Reliability Entity (Texas RE)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. Texas RE monitors and enforces compliance with reliability standards in the ERCOT region of Texas under authority delegated by NERC.
+  website: https://www.texasre.org/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Regional reliability assessments
+    educational_resources:
+    - https://www.texasre.org/
+  sources: [site-texas-re, nerc]
+  related: [org:nerc, org:ercot, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+- slug: wecc
+  name: Western Electricity Coordinating Council (WECC)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. WECC monitors and enforces compliance with reliability standards across the Western Interconnection under authority delegated by NERC, and publishes reliability assessments for the West.
+  website: https://www.wecc.org/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Western Interconnection reliability assessments
+    educational_resources:
+    - https://www.wecc.org/
+  sources: [site-wecc, nerc]
+  related: [org:nerc, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+- slug: mro
+  name: Midwest Reliability Organization (MRO)
+  category: Reliability organizations
+  summary: One of the NERC Regional Entities. MRO monitors and enforces compliance with reliability standards across parts of the central United States and central Canada under authority delegated by NERC.
+  website: https://www.mro.net/
+  hq_country: United States
+  org_type: Reliability organizations
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation]
+    product_families:
+    - Compliance monitoring and enforcement
+    - Regional reliability assessments and security outreach
+    educational_resources:
+    - https://www.mro.net/
+  sources: [site-mro, nerc]
+  related: [org:nerc, regulation:nerc-reliability-standards]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- system operators
+- slug: pjm
+  name: PJM Interconnection
+  category: System operators
+  summary: Regional transmission organization that coordinates the movement of wholesale electricity and plans the transmission system in all or parts of several Mid-Atlantic, Midwest and Southern states and the District of Columbia.
+  website: https://www.pjm.com/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation and reliability coordination
+    - Wholesale energy and capacity markets
+    - Regional transmission planning
+    - Public market and operations data
+    educational_resources:
+    - https://www.pjm.com/
+  sources: [site-pjm, ferc-rto]
+  related: [org:ferc, org:nerc, segment:electricity, course:electricity-markets-and-economics]
+  last_verified: 2026-12-19
+- slug: ercot
+  name: Electric Reliability Council of Texas (ERCOT)
+  category: System operators
+  summary: Independent system operator that manages the flow of electric power and the wholesale market for most of Texas. Its grid is largely separate from the Eastern and Western interconnections and is overseen by the Public Utility Commission of Texas.
+  website: https://www.ercot.com/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation
+    - Wholesale electricity market
+    - Transmission planning for the ERCOT region
+    educational_resources:
+    - https://www.ercot.com/
+  sources: [site-ercot, ferc-nerc-uri-report]
+  related: [org:texas-re, incident:winter-storm-uri-2021, segment:electricity, safety:cold-weather-preparedness]
+  last_verified: 2026-12-19
+- slug: caiso
+  name: California Independent System Operator (CAISO)
+  category: System operators
+  summary: Independent system operator that manages the high-voltage grid and wholesale electricity market for most of California and operates the Western Energy Imbalance Market used by participants across the West.
+  website: https://www.caiso.com/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation
+    - Wholesale electricity market
+    - Western Energy Imbalance Market
+    - Transmission planning
+    educational_resources:
+    - https://www.caiso.com/
+  sources: [site-caiso, ferc-rto]
+  related: [org:ferc, org:wecc, segment:electricity, segment:energy-storage]
+  last_verified: 2026-12-19
+- slug: miso
+  name: Midcontinent Independent System Operator (MISO)
+  category: System operators
+  summary: Regional transmission organization that operates the grid and wholesale electricity market across much of the central United States from the Upper Midwest to the Gulf Coast, and the Canadian province of Manitoba.
+  website: https://www.misoenergy.org/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation and reliability coordination
+    - Wholesale energy and capacity markets
+    - Regional transmission planning
+    educational_resources:
+    - https://www.misoenergy.org/
+  sources: [site-miso, ferc-rto]
+  related: [org:ferc, org:nerc, segment:electricity]
+  last_verified: 2026-12-19
+- slug: spp
+  name: Southwest Power Pool (SPP)
+  category: System operators
+  summary: Regional transmission organization that manages the grid and wholesale electricity market across a large part of the central United States and also provides market and reliability services in parts of the West.
+  website: https://www.spp.org/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation and reliability coordination
+    - Wholesale electricity market
+    - Regional transmission planning
+    educational_resources:
+    - https://www.spp.org/
+  sources: [site-spp, ferc-rto]
+  related: [org:ferc, org:nerc, segment:electricity]
+  last_verified: 2026-12-19
+- slug: nyiso
+  name: New York Independent System Operator (NYISO)
+  category: System operators
+  summary: Independent system operator that operates New York State's bulk electricity grid, administers its wholesale electricity markets and conducts reliability planning for the state.
+  website: https://www.nyiso.com/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation
+    - Wholesale energy and capacity markets
+    - Reliability and transmission planning
+    educational_resources:
+    - https://www.nyiso.com/
+  sources: [site-nyiso, ferc-rto]
+  related: [org:ferc, org:npcc, segment:electricity]
+  last_verified: 2026-12-19
+- slug: iso-ne
+  name: ISO New England (ISO-NE)
+  category: System operators
+  summary: Independent system operator that operates the bulk electric power system, administers wholesale electricity markets and plans the regional transmission system for the New England states.
+  website: https://www.iso-ne.com/
+  hq_country: United States
+  org_type: System operators
+  parent: null
+  details:
+    industry_categories: [transmission-and-system-operation, energy-markets-and-trading]
+    product_families:
+    - Real-time grid operation
+    - Wholesale energy and capacity markets
+    - Regional system planning
+    educational_resources:
+    - https://www.iso-ne.com/
+  sources: [site-iso-ne, ferc-rto]
+  related: [org:ferc, org:npcc, segment:electricity]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- national laboratories
+- slug: inl
+  name: Idaho National Laboratory (INL)
+  category: National laboratories
+  summary: DOE national laboratory focused on nuclear energy research and development, integrated energy systems and the security of control systems used in critical infrastructure.
+  website: https://inl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards, power-generation]
+    product_families:
+    - Nuclear energy research, development and demonstration
+    - Control system and grid security research and training
+    research_areas:
+    - Advanced and small modular reactors
+    - Cyber-informed engineering for energy systems
+    - Integrated energy systems
+    educational_resources:
+    - https://inl.gov/
+  sources: [site-inl, doe-ne]
+  related: [org:doe, technology:small-modular-reactors, segment:nuclear-power, course:ot-security-for-utilities]
+  last_verified: 2026-12-19
+- slug: pnnl
+  name: Pacific Northwest National Laboratory (PNNL)
+  category: National laboratories
+  summary: DOE national laboratory with major research programmes in electric grid modernization, grid-scale energy storage and cybersecurity for energy systems.
+  website: https://www.pnnl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards, transmission-and-system-operation]
+    product_families:
+    - Grid modernization research and testing
+    - Energy storage research
+    - Energy cybersecurity research
+    research_areas:
+    - Grid operations and planning tools
+    - Battery materials and grid storage
+    - Cybersecurity of operational technology
+    educational_resources:
+    - https://www.pnnl.gov/
+  sources: [site-pnnl, doe-storage]
+  related: [org:doe, technology:battery-energy-storage, technology:energy-management-system]
+  last_verified: 2026-12-19
+- slug: ornl
+  name: Oak Ridge National Laboratory (ORNL)
+  category: National laboratories
+  summary: DOE national laboratory conducting research across nuclear science, advanced materials, high-performance computing and electric grid technologies.
+  website: https://www.ornl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Nuclear science and fuel research
+    - Grid technology research
+    - High-performance computing for energy research
+    research_areas:
+    - Advanced reactors and nuclear materials
+    - Power electronics and grid sensors
+    - Critical materials
+    educational_resources:
+    - https://www.ornl.gov/
+  sources: [site-ornl, doe-ne]
+  related: [org:doe, segment:nuclear-power, material:critical-minerals]
+  last_verified: 2026-12-19
+- slug: nlr
+  name: National Laboratory of the Rockies (formerly the National Renewable Energy Laboratory, NREL)
+  category: National laboratories
+  summary: DOE national laboratory, known until its 2025 renaming as the National Renewable Energy Laboratory (NREL). It conducts research on renewable energy, energy efficiency, grid integration and energy systems analysis.
+  website: null
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards, power-generation]
+    product_families:
+    - Renewable energy and grid integration research
+    - Energy systems analysis and public data tools
+    research_areas:
+    - Wind and solar technologies
+    - Grid integration of inverter-based resources
+    - Hydrogen and energy storage
+    sustainability: Research focuses on clean energy technologies and their integration into the energy system.
+    educational_resources:
+    - https://www.energy.gov/
+  sources: [site-doe, doe-hydrogen]
+  related: [org:doe, segment:renewable-energy, technology:inverter-based-resources, technology:grid-forming-inverter]
+  last_verified: 2026-12-19
+- slug: sandia
+  name: Sandia National Laboratories
+  category: National laboratories
+  summary: DOE national security laboratory whose energy work includes grid security and resilience, energy storage, renewable energy and nuclear security research.
+  website: https://www.sandia.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Grid resilience and security research
+    - Energy storage research and testing
+    - Nuclear security research
+    research_areas:
+    - Resilience analysis of energy infrastructure
+    - Grid-scale storage safety and reliability
+    educational_resources:
+    - https://www.sandia.gov/
+  sources: [site-sandia, doe-storage]
+  related: [org:doe, technology:battery-energy-storage, guidance:redundancy]
+  last_verified: 2026-12-19
+- slug: argonne
+  name: Argonne National Laboratory
+  category: National laboratories
+  summary: DOE national laboratory with research in batteries and energy storage, nuclear energy, transportation energy and analysis of infrastructure interdependencies and resilience.
+  website: https://www.anl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Battery and energy storage research
+    - Infrastructure resilience and interdependency analysis
+    - Nuclear energy research
+    research_areas:
+    - Next-generation battery chemistries
+    - Energy infrastructure decision support
+    educational_resources:
+    - https://www.anl.gov/
+  sources: [site-argonne, doe-storage]
+  related: [org:doe, technology:long-duration-energy-storage, guidance:interdependency-planning]
+  last_verified: 2026-12-19
+- slug: lbnl
+  name: Lawrence Berkeley National Laboratory (Berkeley Lab)
+  category: National laboratories
+  summary: DOE national laboratory whose energy research includes electricity markets and policy analysis, grid integration and building energy efficiency. It publishes widely cited public analyses such as its study of generator interconnection queues.
+  website: https://www.lbl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards, energy-markets-and-trading]
+    product_families:
+    - Electricity markets and policy research
+    - Building and grid energy research
+    research_areas:
+    - Generator interconnection queues
+    - Distributed energy resources
+    educational_resources:
+    - https://emp.lbl.gov/queues
+  sources: [site-lbnl, lbnl-queued-up]
+  related: [org:doe, regulation:ferc-order-2023, technology:derms]
+  last_verified: 2026-12-19
+- slug: llnl
+  name: Lawrence Livermore National Laboratory (LLNL)
+  category: National laboratories
+  summary: DOE national security laboratory. In the energy field it is widely known for its energy flow charts, which show how energy sources flow to end uses in the United States.
+  website: https://www.llnl.gov/
+  hq_country: United States
+  org_type: National laboratories
+  parent: doe
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Energy and carbon flow charts
+    - Energy and climate research
+    research_areas:
+    - Carbon capture and storage
+    - Energy systems analysis
+    educational_resources:
+    - https://flowcharts.llnl.gov/
+  sources: [site-llnl, llnl-flowcharts]
+  related: [org:doe, course:energy-flows-and-balances, technology:carbon-capture-and-storage]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- research institutes and associations
+- slug: epri
+  name: Electric Power Research Institute (EPRI)
+  category: Research institutions
+  summary: Independent, non-profit energy research and development institute that conducts research for the electric power industry and the public on generation, delivery and use of electricity.
+  website: https://www.epri.com/
+  hq_country: United States
+  org_type: Research institutions
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards, power-generation, transmission-and-system-operation]
+    product_families:
+    - Collaborative electric power research
+    - Technical guidance for utilities
+    research_areas:
+    - Grid reliability and resilience
+    - Nuclear plant operations
+    - Cybersecurity of power systems
+    educational_resources:
+    - https://www.epri.com/
+  sources: [site-epri]
+  related: [segment:electricity, course:grid-reliability-and-resilience]
+  last_verified: 2026-12-19
+- slug: eei
+  name: Edison Electric Institute (EEI)
+  category: Industry associations
+  summary: Trade association representing investor-owned electric companies in the United States. It supports industry coordination on emergency response and mutual assistance.
+  website: https://www.eei.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [power-generation, transmission-and-system-operation, electric-distribution]
+    product_families:
+    - Industry advocacy and policy
+    - Mutual assistance and emergency response coordination
+    - Industry data and education
+    educational_resources:
+    - https://www.eei.org/
+  sources: [site-eei]
+  related: [guidance:mutual-assistance, segment:electricity]
+  last_verified: 2026-12-19
+- slug: nreca
+  name: National Rural Electric Cooperative Association (NRECA)
+  category: Industry associations
+  summary: National service organization representing America's consumer-owned electric cooperatives, many of which serve rural communities.
+  website: https://www.electric.coop/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [electric-distribution, power-generation]
+    product_families:
+    - Advocacy for electric cooperatives
+    - Training and technical resources, including cybersecurity programmes
+    educational_resources:
+    - https://www.electric.coop/
+  sources: [site-nreca]
+  related: [segment:electricity, guidance:mutual-assistance]
+  last_verified: 2026-12-19
+- slug: appa
+  name: American Public Power Association (APPA)
+  category: Industry associations
+  summary: Trade association representing community-owned, not-for-profit public power utilities in the United States.
+  website: https://www.publicpower.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [electric-distribution]
+    product_families:
+    - Advocacy for public power utilities
+    - Reliability, safety and security resources
+    - Mutual aid coordination
+    educational_resources:
+    - https://www.publicpower.org/
+  sources: [site-appa]
+  related: [segment:electricity, guidance:mutual-assistance]
+  last_verified: 2026-12-19
+- slug: aga
+  name: American Gas Association (AGA)
+  category: Industry associations
+  summary: Trade association representing natural gas utilities that deliver gas to homes and businesses in the United States.
+  website: https://www.aga.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [natural-gas-distribution]
+    product_families:
+    - Advocacy for natural gas utilities
+    - Safety and operations resources
+    - Mutual assistance programme for gas utilities
+    educational_resources:
+    - https://www.aga.org/
+  sources: [site-aga]
+  related: [segment:natural-gas, safety:damage-prevention]
+  last_verified: 2026-12-19
+- slug: api
+  name: American Petroleum Institute (API)
+  category: Industry associations
+  summary: Trade association for the U.S. oil and natural gas industry that also develops industry standards, including API 1164 on pipeline control system cybersecurity.
+  website: https://www.api.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [oil-and-gas-production, refining-and-petroleum-products, pipelines-and-midstream]
+    product_families:
+    - Industry standards for oil and natural gas operations
+    - Industry statistics and advocacy
+    - Certification programmes
+    educational_resources:
+    - https://www.api.org/products-and-services/standards
+  sources: [site-api, api-1164]
+  related: [regulation:api-1164, segment:petroleum, segment:natural-gas]
+  last_verified: 2026-12-19
+- slug: ingaa
+  name: Interstate Natural Gas Association of America (INGAA)
+  category: Industry associations
+  summary: Trade association representing interstate natural gas transmission pipeline operators in the United States.
+  website: https://www.ingaa.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [pipelines-and-midstream]
+    product_families:
+    - Advocacy for interstate natural gas pipelines
+    - Pipeline safety and integrity initiatives
+    educational_resources:
+    - https://www.ingaa.org/
+  sources: [site-ingaa]
+  related: [segment:natural-gas, safety:pipeline-integrity-management]
+  last_verified: 2026-12-19
+- slug: nei
+  name: Nuclear Energy Institute (NEI)
+  category: Industry associations
+  summary: Policy organization of the U.S. nuclear technologies industry, representing reactor operators, suppliers and other organizations involved in nuclear energy.
+  website: https://www.nei.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [power-generation]
+    product_families:
+    - Nuclear industry policy and advocacy
+    - Industry guidance documents
+    educational_resources:
+    - https://www.nei.org/
+  sources: [site-nei]
+  related: [segment:nuclear-power, org:nrc]
+  last_verified: 2026-12-19
+- slug: acp
+  name: American Clean Power Association (ACP)
+  category: Industry associations
+  summary: Trade association representing companies in wind, solar, energy storage and transmission. The former Energy Storage Association merged into ACP in 2022.
+  website: https://cleanpower.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [power-generation, energy-services-and-equipment]
+    product_families:
+    - Advocacy for wind, solar and storage
+    - Industry standards and safety initiatives for clean power
+    - Market reports
+    educational_resources:
+    - https://cleanpower.org/
+  sources: [site-acp]
+  related: [segment:renewable-energy, segment:energy-storage]
+  last_verified: 2026-12-19
+- slug: naruc
+  name: National Association of Regulatory Utility Commissioners (NARUC)
+  category: Industry associations
+  summary: Non-profit association representing the state public service commissions that regulate the rates and services of electric, natural gas, water and telecommunications utilities.
+  website: https://www.naruc.org/
+  hq_country: United States
+  org_type: Industry associations
+  parent: null
+  details:
+    industry_categories: [electric-distribution, natural-gas-distribution]
+    product_families:
+    - Education and resources for state utility regulators
+    - Policy resolutions and research, including on utility cybersecurity
+    educational_resources:
+    - https://www.naruc.org/
+  sources: [site-naruc]
+  related: [segment:electricity, segment:natural-gas]
+  last_verified: 2026-12-19
+# ----------------------------------------------------------------------------- standards organizations
+- slug: ieee
+  name: IEEE
+  category: Standards organizations
+  summary: Professional association and standards developer. Its power and energy standards include IEEE 1547 on interconnecting distributed energy resources with the grid.
+  website: https://www.ieee.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Power and energy standards
+    - Technical publications and conferences
+    educational_resources:
+    - https://standards.ieee.org/ieee/1547/5915/
+  sources: [site-ieee, ieee-1547]
+  related: [regulation:ieee-1547, technology:inverter-based-resources]
+  last_verified: 2026-12-19
+- slug: iec
+  name: International Electrotechnical Commission (IEC)
+  category: Standards organizations
+  summary: International standards organization for electrical and electronic technologies. Its standards include IEC 61850 for substation automation communication and IEC 62351 for securing power system communication, and it publishes the IEC 62443 series jointly developed with ISA.
+  website: https://www.iec.ch/
+  hq_country: Switzerland
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - International electrotechnical standards
+    - Conformity assessment systems
+    educational_resources:
+    - https://www.iec.ch/
+  sources: [site-iec, iec-61850, iec-62351]
+  related: [regulation:iec-61850-62351, regulation:isa-iec-62443, technology:substation-automation]
+  last_verified: 2026-12-19
+- slug: isa
+  name: International Society of Automation (ISA)
+  category: Standards organizations
+  summary: Professional association and standards developer for automation. Its ISA/IEC 62443 series sets out requirements and processes for securing industrial automation and control systems.
+  website: https://www.isa.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Automation and control system standards
+    - Training and certification
+    educational_resources:
+    - https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards
+  sources: [site-isa, isa-62443]
+  related: [regulation:isa-iec-62443, technology:scada]
+  last_verified: 2026-12-19
+- slug: iso
+  name: International Organization for Standardization (ISO)
+  category: Standards organizations
+  summary: Independent international standards body. Standards relevant to energy organizations include ISO 22301 on business continuity management and management-system standards for information security and energy management.
+  website: https://www.iso.org/
+  hq_country: Switzerland
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - International management-system and technical standards
+    educational_resources:
+    - https://www.iso.org/standard/75106.html
+  sources: [site-iso, iso-22301]
+  related: [control:business-continuity, org:ansi]
+  last_verified: 2026-12-19
+- slug: ansi
+  name: American National Standards Institute (ANSI)
+  category: Standards organizations
+  summary: Private non-profit organization that coordinates the U.S. voluntary standards system, accredits standards developers and is the U.S. member body of ISO.
+  website: https://www.ansi.org/
+  hq_country: United States
+  org_type: Standards organizations
+  parent: null
+  details:
+    industry_categories: [energy-research-and-standards]
+    product_families:
+    - Accreditation of standards developers
+    - U.S. representation in international standards bodies
+    educational_resources:
+    - https://www.ansi.org/
+  sources: [site-ansi]
+  related: [org:iso, org:iec]
+  last_verified: 2026-12-19

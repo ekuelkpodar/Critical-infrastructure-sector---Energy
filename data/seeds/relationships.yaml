@@ -1,0 +1,400 @@
+# Sector-level and industry-level relationships only. No companies, facilities, locations,
+# quantities or operational dependency chains. Link widths in diagrams are NOT quantitative.
+# Energy is one of the lifeline sectors that CISA identifies (with communications, transportation and water):
+# nearly every other sector depends on it, and it depends on them in return.
+# direction: inbound  = the other sector supplies or supports the Energy Sector;
+#            outbound = the Energy Sector supplies or supports the other sector.
+# evidence_status: documented = described in the cited public source;
+#                  widely_accepted = general industry knowledge, not tied to one citation;
+#                  illustrative = simplified teaching example.
+cross_sector:
+  - sector: chemical
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "natural gas, natural gas liquids, petroleum feedstocks and electricity", description: "Chemical manufacturing uses natural gas, natural gas liquids and refinery streams both as fuel and as raw material, and depends on reliable electricity for motors, compressors and electrochemical processes."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "catalysts, treatment chemicals, additives and materials", description: "Refineries, power plants, pipelines and oil and gas producers use catalysts, water treatment chemicals, corrosion inhibitors, fuel and lubricant additives, and chemical materials for batteries, solar panels and wind turbine blades."}
+    direct_dependencies: [Chemical plants depend on continuous electricity and natural gas supply, Refineries and power plants depend on catalysts and treatment chemicals, Battery and solar manufacturing depend on chemical materials]
+    indirect_dependencies: [Energy prices strongly influence chemical production costs, Refining and petrochemical production are often co-located and share utilities]
+    economic_significance: Chemical manufacturing is an energy-intensive industry and a major industrial user of natural gas, both as fuel and as feedstock, while the Energy Sector relies on chemical products throughout its operations.
+    shared_infrastructure: [Pipelines, Ports and marine terminals, Electric transmission and distribution, Co-located refining and petrochemical complexes]
+    resilience_considerations: [Gas or power curtailment can force chemical plants into shutdown, which must be done safely, Extreme weather can affect energy supply and chemical production in the same region at the same time, Shortages of treatment chemicals can constrain refinery and power plant operation]
+    cooperation_opportunities: [Coordinated curtailment and restoration planning, Joint development of low-carbon hydrogen and carbon capture, Shared lessons on process safety and OT security]
+    public_research: [eia-energy-explained, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-energy-sector, cisa-sectors, eia-energy-explained]
+
+  - sector: commercial-facilities
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas and heating fuels", description: "Offices, shopping centers, hotels, stadiums and other public venues depend on electricity for lighting, cooling, elevators and IT, and on natural gas or fuel oil for heating."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "office space, retail fuel outlets and flexible demand", description: "Energy companies occupy commercial office space, retail stations sell fuel to the public, and commercial buildings can provide demand response and host rooftop solar."}
+    direct_dependencies: [Commercial buildings cannot operate safely for long without power for ventilation and life-safety systems, Public venues depend on reliable energy during large events]
+    indirect_dependencies: [Backup generators depend on fuel deliveries, Building automation systems depend on both power and communications]
+    economic_significance: The commercial sector is one of the major end-use sectors for electricity and natural gas, alongside residential, industrial and transportation use.
+    shared_infrastructure: [Distribution networks, Local roads and communications]
+    resilience_considerations: [Backup power for life-safety systems, Public communication during prolonged outages, Cooling and warming centres often depend on commercial buildings]
+    cooperation_opportunities: [Demand response programmes, Building efficiency and on-site generation, Joint planning for large public events]
+    public_research: [eia-energy-explained]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, eia-energy-explained, applied-insight-editorial]
+
+  - sector: communications
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity for networks, data centres and cell sites", description: "Telecommunications switching centres, cell sites, cable headends and data facilities need continuous electricity, with backup batteries and generators for outages."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "voice and data connectivity for grid and pipeline operations", description: "Utilities and pipeline operators rely on carrier networks, alongside their own private networks, for control system communications, field crews, customer service and emergency coordination."}
+    direct_dependencies: [Communications networks depend on electric power, Grid and pipeline control depends on reliable communications, Restoration crews depend on mobile communications]
+    indirect_dependencies: [Backup generators at communications sites depend on fuel deliveries, Timing signals used by both sectors often come from satellite navigation systems]
+    economic_significance: Energy and communications are both lifeline sectors with a mutual dependency; a failure in either can quickly affect the other.
+    shared_infrastructure: [Utility poles and rights of way, Satellite timing and navigation signals, Fibre networks along transmission and pipeline corridors]
+    resilience_considerations: [Plan how to operate safely when communications are degraded, Coordinate restoration priorities between power and communications providers, Keep alternate means to reach field crews and control centres]
+    cooperation_opportunities: [Joint restoration planning and priority designations, Shared exercises that include loss of both power and communications, Pole attachment and joint-use coordination]
+    public_research: [cisa-sectors, nist-sp-800-82r3]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-energy-sector, cisa-sectors, doe-energy-sector-ssp]
+
+  - sector: critical-manufacturing
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas and process fuels", description: "Primary metals, machinery, electrical equipment and vehicle manufacturing use large amounts of electricity and natural gas for furnaces, motors and process heat."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "transformers, turbines, switchgear, pipe and electrical equipment", description: "The Energy Sector is built from equipment made by critical manufacturing industries, including large power transformers, generators, turbines, circuit breakers, steel pipe and electrical machinery."}
+    direct_dependencies: [Grid repair depends on replacement transformers, breakers and conductors, Manufacturing plants depend on reliable power quality and gas supply]
+    indirect_dependencies: [Long lead times for large power transformers and other specialised equipment affect how quickly damaged energy assets can be replaced, Equipment supply chains depend on metals and electronic components]
+    economic_significance: The two sectors are each other's significant customers. Energy infrastructure investment creates demand for heavy electrical equipment, and manufacturing is a major industrial energy user.
+    shared_infrastructure: [Freight rail and heavy-haul transport, Industrial automation suppliers and technologies]
+    resilience_considerations: [Plan for long replacement lead times on critical equipment, Spare equipment sharing programmes, Supply chain security for control system components]
+    cooperation_opportunities: [Standardised equipment designs that make spares interchangeable, Supply chain security programmes for energy technology, Sharing OT security lessons since both sectors use similar control systems]
+    public_research: [cisa-sectors, doe-ceser]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-energy-sector, cisa-sectors, doe-energy-sector-ssp]
+
+  - sector: dams
+    flows:
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "hydroelectric generation and pumped storage", description: "Hydropower dams and pumped-storage projects generate electricity and provide flexible capacity, fast response and in some areas black start capability for the grid."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "cooling water and navigable waterways", description: "Managed rivers and reservoirs supply cooling water to some thermal power plants and keep waterways navigable for barge shipments of coal, petroleum products and equipment."}
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity for dam operations", description: "Dam gates, locks, pumps, monitoring and control systems need reliable electric power, with backup power for safety-critical functions."}
+    direct_dependencies: [Hydropower output depends on water availability and dam operation, Dam control and safety systems depend on electric power]
+    indirect_dependencies: [Drought can reduce hydropower output and limit cooling water for thermal plants at the same time, Barge transport of fuels relies on locks and managed river levels]
+    economic_significance: Hydropower is a long-established renewable source of electricity and flexibility for the grid. Many hydropower dams are part of the Dams Sector as well as being energy assets.
+    shared_infrastructure: [Hydroelectric facilities, Inland waterways, Transmission lines connecting hydropower to the grid]
+    resilience_considerations: [Drought and flood planning, Coordination of water releases with grid needs and downstream safety, Backup power for dam safety systems]
+    cooperation_opportunities: [Joint drought and flood preparedness, Coordinated OT security practices for hydropower control systems, Shared water and energy planning]
+    public_research: [eia-energy-explained, cisa-sectors]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, eia-energy-explained, ferc]
+
+  - sector: defense-industrial-base
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity and fuels for defense production and installations", description: "Defense manufacturers and the installations they support depend on commercial electricity, natural gas and petroleum fuels."}
+      - {direction: inbound, type: DEPENDS_ON_CATEGORY, exchanged: "security research and advanced technology", description: "Defense-related research contributes to grid security, energy storage, advanced reactors and other technologies used in the Energy Sector."}
+    direct_dependencies: [Defense production depends on reliable commercial energy supply, Military installations largely depend on the commercial grid]
+    indirect_dependencies: [Some energy technologies and defense systems depend on the same critical minerals and components]
+    economic_significance: The Defense Industrial Base is a modest share of energy demand, but energy reliability is important to national defense readiness.
+    shared_infrastructure: [Commercial grid serving installations, Fuel supply and pipeline networks, Specialised research laboratories]
+    resilience_considerations: [Energy resilience planning for defense-critical loads, Awareness of shared critical mineral dependencies at the industry level]
+    cooperation_opportunities: [Installation energy resilience projects such as microgrids, Joint research on grid security, Critical minerals supply chain initiatives]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: emergency-services
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "power and fuel for emergency operations", description: "Dispatch centres, fire stations, police facilities and emergency medical services need electricity and vehicle fuel to operate, especially during disasters."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "fire, hazardous materials, law enforcement and medical response", description: "Responders handle incidents at energy facilities and along pipelines and power lines, help protect assets during civil unrest or attacks, and support restoration operations."}
+    direct_dependencies: [Emergency communications and dispatch depend on power and backup generation, Energy companies depend on public responders for incidents at their sites]
+    indirect_dependencies: [Fuel supply for emergency vehicles depends on petroleum distribution, Public safety power shutoffs and outages create additional emergency calls]
+    economic_significance: The relationship is about protecting lives and communities rather than commerce. Effective coordination limits the human and economic cost of energy emergencies.
+    shared_infrastructure: [Public alerting and 911 systems, Roads, Emergency operations centres]
+    resilience_considerations: [Priority restoration for emergency facilities, Fuel planning for emergency fleets and generators, Responder awareness of electrical and pipeline hazards]
+    cooperation_opportunities: [Joint exercises, Responder training on energy hazards, Coordination through emergency operations centres and ESF-12]
+    public_research: [fema-preparedness, fema-esf12]
+    confidence: high
+    evidence_status: documented
+    sources: [fema-esf12, fema-preparedness, cisa-sectors]
+
+  - sector: financial-services
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity for data centres, branches and payment networks", description: "Banks, exchanges and payment processors depend on reliable power for data centres, trading systems and branch networks."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "capital, payments, insurance and energy trading", description: "Energy infrastructure is capital intensive and depends on financing and insurance; wholesale energy markets depend on payment, clearing and trading services."}
+    direct_dependencies: [Financial data centres depend on continuous power and backup generation, Energy projects depend on access to capital and insurance, Energy markets depend on settlement and payment systems]
+    indirect_dependencies: [Commodity markets influence fuel prices and investment decisions, Insurance requirements influence resilience investments]
+    economic_significance: Building and maintaining energy infrastructure requires large long-term investment, so the Energy Sector is a major user of financial services, while the financial system depends on reliable power.
+    shared_infrastructure: [Communications and IT networks, Electronic payment systems]
+    resilience_considerations: [Backup power and fuel for critical financial facilities, Contingency plans for payment and market interruptions, Fraud and business email compromise defences]
+    cooperation_opportunities: [Cross-sector exercises on cascading outages, Sharing cyber threat awareness, Resilience-focused investment and insurance]
+    public_research: [cisa-sectors]
+    confidence: medium
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, applied-insight-editorial]
+
+  - sector: food-and-agriculture
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "diesel, propane, natural gas and electricity", description: "Farms use diesel and propane for equipment and crop drying; food processors, cold storage and grocery retail depend on electricity and natural gas; nitrogen fertilizer production uses natural gas."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "biofuel and biomass feedstocks", description: "Crops and agricultural residues supply feedstocks for ethanol, biodiesel, renewable diesel and biomass energy."}
+    direct_dependencies: [Refrigerated food storage and processing depend on electricity, Planting and harvest depend on timely diesel and propane supply, Biofuel production depends on agricultural output]
+    indirect_dependencies: [Natural gas prices affect nitrogen fertilizer cost, Fuel prices affect food transport costs]
+    economic_significance: Agriculture and food systems are significant users of liquid fuels and electricity, and agriculture is the main source of feedstock for U.S. biofuels.
+    shared_infrastructure: [Rural electric distribution, Rail, barge and truck freight, Water resources]
+    resilience_considerations: [Seasonal fuel demand peaks for planting, harvest and crop drying, Backup power for cold chains, Rural restoration can take longer because of distance]
+    cooperation_opportunities: [Seasonal fuel supply planning, Rural cooperative coordination, On-farm renewable energy and efficiency]
+    public_research: [eia-energy-explained]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, eia-energy-explained]
+
+  - sector: government-services-and-facilities
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "power and fuel for government facilities and services", description: "Government offices, courts, schools and other public facilities depend on electricity, natural gas and fuel to deliver public services."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "regulation, permitting, statistics, research and emergency coordination", description: "Federal, state and local governments regulate reliability, safety and markets, issue siting permits, publish the energy statistics used in this Atlas, fund research and coordinate emergency response."}
+    direct_dependencies: [Public services depend on reliable energy, Energy projects depend on permits and regulatory approvals, Energy emergency response depends on government coordination]
+    indirect_dependencies: [Public data underpins energy planning and markets, Government research supports new energy technologies]
+    economic_significance: Government shapes the Energy Sector through regulation, public data and research funding, and federal agencies also operate power marketing administrations and federal hydropower projects and manage the Strategic Petroleum Reserve.
+    shared_infrastructure: [Public lands and rights of way, Emergency operations centres, National laboratories]
+    resilience_considerations: [Continuity of government depends on backup power and fuel, Clear legal authorities and roles during energy emergencies]
+    cooperation_opportunities: [Public-private partnerships through sector coordinating councils, Joint exercises, Public data and research programmes]
+    public_research: [doe-energy-sector-ssp, eia]
+    confidence: high
+    evidence_status: documented
+    sources: [doe-energy-sector-ssp, cisa-energy-sector, doe-spr]
+
+  - sector: healthcare-and-public-health
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity, natural gas and generator fuel", description: "Hospitals need continuous power for life-support equipment, operating rooms, refrigeration of medicines and IT systems, and rely on backup generators and fuel during outages."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "public health guidance and medical support during energy emergencies", description: "Public health agencies help identify residents who depend on powered medical equipment and support communities through heat waves, cold snaps and prolonged outages."}
+    direct_dependencies: [Hospitals and people using powered medical devices at home depend on electricity, Backup generators depend on fuel deliveries]
+    indirect_dependencies: [Pharmaceutical and medical supply manufacturing depends on energy, Extreme heat and cold during outages raise health risks]
+    economic_significance: The relationship is primarily about protecting health and life. Prolonged outages can create significant public health consequences.
+    shared_infrastructure: [Distribution networks, Fuel supply chains for backup generation]
+    resilience_considerations: [Priority restoration planning for hospitals and critical care, Registries of residents who depend on medical equipment, Generator fuel planning for long outages]
+    cooperation_opportunities: [Joint planning between utilities, hospitals and public health agencies, Exercises including prolonged outages]
+    public_research: [cisa-sectors, fema-preparedness]
+    confidence: high
+    evidence_status: widely_accepted
+    sources: [cisa-sectors, fema-preparedness, applied-insight-editorial]
+
+  - sector: information-technology
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity for data centres and IT services", description: "Data centres, cloud services and network operations depend on large, reliable electricity supply, and growing data centre demand is an important factor in utility planning."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "software, hardware, cloud and security services", description: "Utilities, pipeline operators and generators depend on IT products and services, including control system software, enterprise systems, cloud services and cybersecurity tools."}
+    direct_dependencies: [Data centres depend on reliable power, Grid and pipeline operations depend on software and IT services, Security monitoring depends on IT platforms]
+    indirect_dependencies: [Software supply chain compromises can reach energy operations, Large new data centre loads affect regional resource adequacy planning]
+    economic_significance: IT is both a fast-growing source of electricity demand and an essential supplier of the digital systems that run the modern grid.
+    shared_infrastructure: [Communications networks, Cloud and hosting platforms, Shared software and hardware supply chains]
+    resilience_considerations: [Software supply chain security, Secure remote access for vendors, Coordination on large new loads and their flexibility]
+    cooperation_opportunities: [Secure-by-design products for OT, Information sharing on vulnerabilities, Demand flexibility from data centres]
+    public_research: [cisa-sectors, nist-sp-800-82r3]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, cisa-energy-sector, nist-sp-800-82r3]
+
+  - sector: nuclear
+    flows:
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "electricity from commercial nuclear power plants", description: "Commercial nuclear reactors, which CISA places in the Nuclear Reactors, Materials and Waste Sector, provide steady low-carbon electricity to the grid."}
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "offsite power and grid connection", description: "Nuclear plants rely on offsite power from the grid for safety systems when the reactor is not generating, and on a stable grid connection to deliver output."}
+    direct_dependencies: [The grid depends on nuclear generation for a significant share of baseload supply, Nuclear plant safety systems depend on offsite power with onsite emergency backup]
+    indirect_dependencies: [Nuclear fuel supply chains, Grid disturbances can cause reactors to trip offline]
+    economic_significance: Nuclear power has long been one of the largest sources of carbon-free electricity in the United States, making the two sectors closely linked.
+    shared_infrastructure: [Transmission connections and switchyards, Emergency planning zones and offsite response organisations]
+    resilience_considerations: [Reliable offsite power is a nuclear safety requirement, Coordination between plant operators and grid operators during disturbances and restoration]
+    cooperation_opportunities: [Joint grid-nuclear restoration planning, Advanced reactor deployment, Shared OT security practices]
+    public_research: [nrc, doe-ne, eia-energy-explained]
+    confidence: high
+    evidence_status: documented
+    sources: [nrc, doe-ne, cisa-sectors, eia-energy-explained]
+
+  - sector: transportation-systems
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "gasoline, diesel, jet fuel and electricity", description: "Highway, aviation, maritime and rail transportation depend on petroleum fuels, and electricity powers transit systems, rail signalling and a growing number of electric vehicles."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "pipeline, rail, marine and truck movement of fuels and equipment", description: "Pipelines are part of the Transportation Systems Sector. Crude oil, refined products, coal, LNG and large equipment move by pipeline, rail, barge, tanker and truck."}
+    direct_dependencies: [Most petroleum is used for transportation, Fuel delivery depends on pipelines, terminals and trucks, Coal and equipment delivery depend on rail and waterways]
+    indirect_dependencies: [Electric vehicles link transportation demand to the grid, Port disruptions affect LNG and petroleum trade]
+    economic_significance: Transportation is the largest end use of petroleum in the United States, and energy supply chains depend heavily on transportation networks; the two lifeline sectors are tightly interdependent.
+    shared_infrastructure: [Pipelines, Ports and marine terminals, Rail corridors, Highways used by fuel trucks]
+    resilience_considerations: [Fuel supply emergencies can disrupt transportation quickly, Pipeline security is overseen by TSA and safety by PHMSA, Planning for electric vehicle charging during outages]
+    cooperation_opportunities: [Fuel supply emergency coordination, Pipeline security programmes, Grid planning for transportation electrification]
+    public_research: [eia-energy-explained, tsa-pipeline, phmsa]
+    confidence: high
+    evidence_status: documented
+    sources: [eia-energy-explained, cisa-energy-sector, tsa-pipeline, phmsa, cisa-colonial]
+
+  - sector: water-and-wastewater
+    flows:
+      - {direction: outbound, type: SUPPLIES_CATEGORY, exchanged: "electricity for pumping and treatment", description: "Drinking water and wastewater systems use electricity to pump, treat and distribute water, and need backup power to keep operating during outages."}
+      - {direction: inbound, type: SUPPLIES_CATEGORY, exchanged: "water for cooling, steam and fuel production", description: "Thermal power plants need water for cooling and steam, and refining, hydrogen production and some oil and gas operations also use water."}
+    direct_dependencies: [Water and wastewater pumping and treatment depend on electricity, Thermal power plants depend on water availability, Refineries depend on water supply and discharge]
+    indirect_dependencies: [Drought can affect both water supply and power plant cooling, Loss of water pressure can affect firefighting at energy facilities]
+    economic_significance: Energy and water are closely linked - often called the energy-water nexus - and both are lifeline sectors on which the rest of the economy depends.
+    shared_infrastructure: [Rivers and reservoirs, Local distribution networks, Similar control system technologies]
+    resilience_considerations: [Priority restoration for water and wastewater facilities, Backup generation and fuel at water utilities, Drought planning for power plant cooling]
+    cooperation_opportunities: [Joint drought and heat planning, Shared OT security practices, Energy efficiency and on-site generation at water utilities]
+    public_research: [cisa-sectors, eia-energy-explained]
+    confidence: high
+    evidence_status: documented
+    sources: [cisa-sectors, cisa-energy-sector, eia-energy-explained]
+
+# Energy value chain at the level of resource and industry categories. No companies, facilities, quantities or
+# shares: link widths are uniform and no amounts are implied.
+supply_chain:
+  nodes:
+    # upstream - primary energy resources
+    - {key: crude-oil, label: Crude oil, layer: upstream, description: "Produced from onshore and offshore wells and refined into transportation fuels and other petroleum products."}
+    - {key: natural-gas, label: Natural gas, layer: upstream, description: "Produced from wells, often together with oil; processed and moved by pipeline to power plants, industry, homes and businesses, or liquefied for export."}
+    - {key: coal, label: Coal, layer: upstream, description: "Mined from surface and underground mines; in the United States most coal is used to generate electricity."}
+    - {key: uranium, label: Uranium and nuclear fuel, layer: upstream, description: "Mined, converted, enriched and fabricated into fuel assemblies for nuclear reactors."}
+    - {key: renewable-resources, label: Wind, solar, water and geothermal resources, layer: upstream, description: "Renewable flows of energy - wind, sunlight, moving water and the Earth's heat - converted directly into electricity or heat."}
+    - {key: biomass, label: Biomass feedstocks, layer: upstream, description: "Crops, wood, residues and wastes used to make biofuels or burned for heat and power."}
+    - {key: critical-minerals, label: Critical minerals and materials, layer: upstream, description: "Minerals such as lithium, cobalt, nickel, graphite, copper and rare earth elements used in batteries, magnets, wiring and electronics."}
+    # midstream - conversion, transport, storage and delivery
+    - {key: gas-processing, label: Natural gas processing, layer: midstream, description: "Removal of water, impurities and natural gas liquids so that gas meets pipeline quality."}
+    - {key: petroleum-refining, label: Petroleum refining, layer: midstream, description: "Conversion of crude oil into gasoline, diesel, jet fuel, heating oil, petrochemical feedstocks and other products."}
+    - {key: fuel-transport, label: Fuel transport, layer: midstream, description: "Movement of crude oil, natural gas, refined products, coal and fuel by pipeline, rail, barge, tanker and truck."}
+    - {key: fuel-storage, label: Fuel storage and terminals, layer: midstream, description: "Tank farms, petroleum terminals, underground natural gas storage, LNG facilities and strategic reserves that buffer supply and demand."}
+    - {key: power-generation, label: Power generation, layer: midstream, description: "Conversion of fuels and renewable resources into electricity in thermal, nuclear, hydroelectric, wind and solar plants."}
+    - {key: energy-storage, label: Electricity storage, layer: midstream, description: "Batteries, pumped-storage hydropower and other technologies that shift electricity from one time to another and support grid stability."}
+    - {key: transmission, label: Electric transmission, layer: midstream, description: "High-voltage lines and substations that move bulk power across long distances, operated within the Eastern, Western and Texas interconnections."}
+    - {key: distribution, label: Electric distribution, layer: midstream, description: "Lower-voltage networks that deliver electricity from substations to homes and businesses."}
+    - {key: gas-distribution, label: Natural gas distribution, layer: midstream, description: "Local utility pipe networks that deliver natural gas to homes, businesses and industry."}
+    # downstream - end uses
+    - {key: residential, label: Residential, layer: downstream, description: "Homes use electricity, natural gas, propane and heating oil for heating, cooling, cooking, lighting and appliances."}
+    - {key: commercial, label: Commercial, layer: downstream, description: "Offices, stores, schools, hospitals and other buildings use electricity and natural gas."}
+    - {key: industrial, label: Industrial, layer: downstream, description: "Manufacturing, mining, agriculture and construction use fuels for heat and power and as raw materials."}
+    - {key: transportation, label: Transportation, layer: downstream, description: "Vehicles, aircraft, ships and trains use petroleum fuels, biofuels and, increasingly, electricity."}
+    - {key: lifeline-services, label: Lifeline and critical services, layer: downstream, description: "Water, communications, healthcare, emergency services and other critical sectors that cannot function for long without energy."}
+    - {key: exports, label: Energy exports, layer: downstream, description: "Crude oil, refined products, LNG, natural gas by pipeline and coal sold to other countries."}
+    # supporting
+    - {key: system-operations, label: Grid operations and markets, layer: supporting, description: "Balancing authorities, system operators and wholesale markets that keep supply and demand in balance and schedule power flows."}
+    - {key: digital-systems, label: Control systems and digital technology, layer: supporting, description: "SCADA, energy management systems, protection, metering, communications and enterprise IT."}
+    - {key: equipment-manufacturing, label: Equipment and manufacturing, layer: supporting, description: "Transformers, turbines, breakers, pipe, compressors, inverters, batteries and spare parts."}
+    - {key: workforce, label: Workforce, layer: supporting, description: "Operators, line workers, engineers, technicians, security staff and contractors."}
+    - {key: government-and-regulation, label: Government and regulation, layer: supporting, description: "Reliability standards, safety and security regulation, permitting, public data and emergency coordination."}
+    - {key: financial-services, label: Financial services, layer: supporting, description: "Capital, insurance, payments, clearing and commodity trading."}
+    - {key: research-and-development, label: Research and development, layer: supporting, description: "National laboratories, universities and industry research on new technologies and resilience."}
+    - {key: water-resources, label: Water resources, layer: supporting, description: "Water for cooling, steam, hydropower and fuel production."}
+    - {key: mutual-assistance, label: Emergency response and mutual assistance, layer: supporting, description: "Crews, equipment and coordination shared between utilities and with government during major outages."}
+
+  links:
+    # upstream -> midstream
+    - {from: crude-oil, to: fuel-transport, exchanged: "crude oil", description: "Crude oil moves from production areas to refineries by pipeline, tanker, barge, rail and truck.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: crude-oil, to: petroleum-refining, exchanged: "crude oil feedstock", description: "Refineries separate and convert crude oil into finished petroleum products.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: natural-gas, to: gas-processing, exchanged: "raw natural gas", description: "Gas from wells is processed to remove impurities and natural gas liquids before it enters interstate pipelines.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: coal, to: fuel-transport, exchanged: "coal shipments", description: "Most coal moves from mines to power plants by rail, with barge and truck also used.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: coal, to: power-generation, exchanged: "fuel for coal-fired plants", description: "Most U.S. coal consumption is in the electric power sector.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, llnl-flowcharts]}
+    - {from: uranium, to: power-generation, exchanged: "nuclear fuel", description: "Fabricated fuel assemblies power nuclear reactors, which refuel periodically rather than continuously.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, doe-ne]}
+    - {from: renewable-resources, to: power-generation, exchanged: "wind, solar, hydro and geothermal energy", description: "Renewable resources are converted to electricity by wind turbines, solar panels, hydroelectric turbines and geothermal plants.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, llnl-flowcharts]}
+    - {from: biomass, to: petroleum-refining, exchanged: "biofuels for blending", description: "Ethanol and biodiesel are blended with gasoline and diesel, and some refineries produce renewable diesel.", confidence: medium, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: biomass, to: power-generation, exchanged: "wood and waste fuels", description: "Some plants burn wood, agricultural residues or municipal waste to generate electricity.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: critical-minerals, to: energy-storage, exchanged: "battery materials", description: "Lithium-ion batteries use minerals such as lithium, nickel, cobalt, manganese and graphite.", confidence: high, evidence_status: widely_accepted, sources: [doe-storage, iea]}
+    - {from: critical-minerals, to: power-generation, exchanged: "materials for turbines, panels and magnets", description: "Wind turbines, solar panels and generators use copper, rare earth elements, silicon and other materials.", confidence: medium, evidence_status: widely_accepted, sources: [iea]}
+    # midstream -> midstream
+    - {from: gas-processing, to: fuel-transport, exchanged: "pipeline-quality natural gas and natural gas liquids", description: "Processed gas enters transmission pipelines; separated liquids move to fractionators and petrochemical plants.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: petroleum-refining, to: fuel-transport, exchanged: "refined products", description: "Gasoline, diesel and jet fuel move from refineries by product pipeline, barge, tanker and truck.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: fuel-transport, to: fuel-storage, exchanged: "crude oil, products and gas into storage", description: "Terminals and storage fields receive fuel from pipelines and ships and release it as demand requires.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, phmsa]}
+    - {from: fuel-storage, to: power-generation, exchanged: "natural gas and backup fuel", description: "Stored natural gas helps meet winter demand from power plants, and some plants keep on-site oil or coal stocks as backup fuel.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, ferc-nerc-uri-report]}
+    - {from: fuel-storage, to: gas-distribution, exchanged: "natural gas for peak demand", description: "Underground storage and LNG peak-shaving supplies help gas utilities meet cold-weather peaks.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: fuel-transport, to: power-generation, exchanged: "pipeline natural gas", description: "Natural gas-fired plants usually depend on just-in-time pipeline deliveries, linking gas and electric reliability.", confidence: high, evidence_status: documented, sources: [ferc-nerc-uri-report, eia-energy-explained]}
+    - {from: fuel-transport, to: gas-distribution, exchanged: "natural gas at city gates", description: "Interstate and intrastate pipelines deliver gas to local distribution utilities.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: power-generation, to: transmission, exchanged: "bulk electricity", description: "Generators feed electricity into the high-voltage transmission system through step-up substations.", confidence: high, evidence_status: documented, sources: [eia-electricity]}
+    - {from: power-generation, to: energy-storage, exchanged: "charging energy", description: "Storage charges from the grid, often when demand is low or solar output is high.", confidence: high, evidence_status: widely_accepted, sources: [doe-storage]}
+    - {from: energy-storage, to: transmission, exchanged: "stored electricity and grid services", description: "Batteries and pumped storage return energy at times of high demand and provide fast reserves.", confidence: high, evidence_status: widely_accepted, sources: [doe-storage]}
+    - {from: transmission, to: distribution, exchanged: "electricity at distribution substations", description: "Substations step voltage down from transmission to distribution levels.", confidence: high, evidence_status: documented, sources: [eia-electricity]}
+    # midstream -> downstream
+    - {from: distribution, to: residential, exchanged: "electricity", description: "Homes receive electricity through local distribution networks.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: distribution, to: commercial, exchanged: "electricity", description: "Commercial buildings receive electricity through distribution networks.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: distribution, to: lifeline-services, exchanged: "electricity for critical facilities", description: "Water systems, hospitals, communications sites and emergency facilities depend on distribution service and backup power.", confidence: high, evidence_status: documented, sources: [cisa-energy-sector]}
+    - {from: transmission, to: industrial, exchanged: "electricity for large industrial customers", description: "Some large industrial customers take service directly at transmission voltage.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: distribution, to: transportation, exchanged: "electricity for transit and electric vehicles", description: "Rail transit and electric vehicle charging draw power from the grid.", confidence: high, evidence_status: widely_accepted, sources: [eia-energy-explained]}
+    - {from: gas-distribution, to: residential, exchanged: "natural gas for heating and cooking", description: "Gas utilities deliver natural gas for space and water heating and cooking.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: gas-distribution, to: commercial, exchanged: "natural gas for heating", description: "Commercial buildings use natural gas for space and water heating.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: fuel-transport, to: industrial, exchanged: "natural gas and fuels for industry", description: "Large industrial users receive natural gas from pipelines and fuels by rail, barge and truck, for heat, power and as feedstock.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, llnl-flowcharts]}
+    - {from: fuel-storage, to: transportation, exchanged: "gasoline, diesel and jet fuel", description: "Petroleum terminals supply fuel by truck to retail stations, airports and fleets; most petroleum is used for transportation.", confidence: high, evidence_status: documented, sources: [eia-energy-explained, llnl-flowcharts]}
+    - {from: fuel-storage, to: residential, exchanged: "heating oil and propane", description: "Some homes, particularly in rural areas and the Northeast, are heated with fuel oil or propane delivered by truck.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: fuel-storage, to: lifeline-services, exchanged: "fuel for backup generators", description: "Hospitals, water utilities, communications sites and emergency services rely on delivered fuel for backup generators during outages.", confidence: high, evidence_status: widely_accepted, sources: [fema-esf12]}
+    - {from: fuel-transport, to: exports, exchanged: "crude oil, products, LNG and coal for export", description: "Export volumes move through ports and cross-border pipelines.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    # supporting -> midstream
+    - {from: system-operations, to: transmission, exchanged: "real-time balancing and scheduling", description: "Balancing authorities and system operators match supply and demand second by second and manage transmission flows.", confidence: high, evidence_status: documented, sources: [ferc-rto, nerc]}
+    - {from: system-operations, to: power-generation, exchanged: "dispatch instructions and market signals", description: "Generators are scheduled and dispatched through markets or by vertically integrated utilities.", confidence: high, evidence_status: documented, sources: [ferc-rto]}
+    - {from: digital-systems, to: transmission, exchanged: "SCADA, energy management and protection systems", description: "Grid operation depends on control centre software, telemetry, protective relays and communications.", confidence: high, evidence_status: documented, sources: [nist-sp-800-82r3, cisa-energy-sector]}
+    - {from: digital-systems, to: fuel-transport, exchanged: "pipeline SCADA and leak detection", description: "Pipelines are monitored and controlled remotely from control rooms.", confidence: high, evidence_status: documented, sources: [phmsa, tsa-pipeline]}
+    - {from: digital-systems, to: distribution, exchanged: "distribution management, metering and automation", description: "Utilities use distribution management systems, advanced metering and field automation.", confidence: high, evidence_status: widely_accepted, sources: [nist-ir-7628]}
+    - {from: equipment-manufacturing, to: transmission, exchanged: "transformers, breakers and conductors", description: "Transmission depends on large power transformers and other specialised equipment, some with long lead times.", confidence: high, evidence_status: documented, sources: [doe-energy-sector-ssp]}
+    - {from: equipment-manufacturing, to: power-generation, exchanged: "turbines, inverters and plant equipment", description: "Generating plants need turbines, generators, inverters and replacement parts.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: equipment-manufacturing, to: fuel-transport, exchanged: "pipe, compressors, pumps and valves", description: "Pipelines are built and maintained with steel pipe, compressors, pumps and valves.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: workforce, to: distribution, exchanged: "line workers and field technicians", description: "Maintenance and restoration depend on trained line workers working under electrical safety rules.", confidence: high, evidence_status: documented, sources: [osha-electric-power, bls-ces]}
+    - {from: workforce, to: power-generation, exchanged: "operators, engineers and technicians", description: "Safe plant operation depends on trained and qualified staff.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: government-and-regulation, to: transmission, exchanged: "reliability standards and transmission regulation", description: "FERC regulates interstate transmission and approves NERC reliability standards, including CIP standards.", confidence: high, evidence_status: documented, sources: [ferc, nerc-standards]}
+    - {from: government-and-regulation, to: fuel-transport, exchanged: "pipeline safety and security requirements", description: "PHMSA regulates pipeline safety and TSA oversees pipeline security.", confidence: high, evidence_status: documented, sources: [phmsa, tsa-pipeline]}
+    - {from: government-and-regulation, to: fuel-storage, exchanged: "Strategic Petroleum Reserve and emergency authorities", description: "The federal government holds emergency crude oil stocks in the Strategic Petroleum Reserve.", confidence: high, evidence_status: documented, sources: [doe-spr]}
+    - {from: financial-services, to: power-generation, exchanged: "capital, insurance and market settlement", description: "New generation and transmission depend on long-term financing, and wholesale markets depend on settlement and clearing.", confidence: medium, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: research-and-development, to: energy-storage, exchanged: "new storage technologies", description: "Public and private research is developing new battery chemistries and long-duration storage.", confidence: high, evidence_status: documented, sources: [doe-storage]}
+    - {from: research-and-development, to: power-generation, exchanged: "advanced reactors, renewables and hydrogen", description: "Research programmes support advanced nuclear, renewable and hydrogen technologies.", confidence: high, evidence_status: documented, sources: [doe-ne, doe-hydrogen]}
+    - {from: water-resources, to: power-generation, exchanged: "cooling water and hydropower flows", description: "Thermal plants need cooling water and hydropower depends on river flows and reservoirs.", confidence: high, evidence_status: documented, sources: [eia-energy-explained]}
+    - {from: water-resources, to: petroleum-refining, exchanged: "process and cooling water", description: "Refineries use water for cooling, steam and processing.", confidence: high, evidence_status: widely_accepted, sources: [applied-insight-editorial]}
+    - {from: mutual-assistance, to: distribution, exchanged: "crews and equipment during major outages", description: "Utilities share crews and equipment through mutual assistance networks to speed restoration after storms.", confidence: high, evidence_status: widely_accepted, sources: [fema-esf12, doe-ceser]}
+    - {from: mutual-assistance, to: transmission, exchanged: "restoration support and spare equipment", description: "Coordinated restoration and spare equipment programmes help recover from damage to the bulk power system.", confidence: medium, evidence_status: widely_accepted, sources: [doe-energy-sector-ssp]}
+
+  strategies:
+    - slug: fuel-reserves
+      name: Fuel inventories and strategic reserves
+      summary: Holding fuel in storage - from on-site backup fuel at power plants and hospitals to underground gas storage and the Strategic Petroleum Reserve - so that a supply interruption does not immediately become an energy shortage.
+      details:
+        how_it_helps: Stored fuel buys time between the start of a disruption and the arrival of replacement supply, and covers predictable peaks such as winter heating demand.
+        trade_offs: [Storage costs money and space, Some fuels degrade over time and must be rotated, Stored fuel brings its own safety and environmental obligations]
+      sources: [doe-spr, eia-energy-explained]
+    - slug: fuel-diversity
+      name: Fuel and resource diversity
+      summary: Drawing on a mix of fuels, resources and supply routes so that one interruption does not affect every source at once.
+      details:
+        how_it_helps: A diverse resource mix and multiple supply routes reduce the chance that a single pipeline problem, weather pattern or market shock affects all supply at the same time.
+        trade_offs: [Diversity can cost more than relying on the cheapest single source, Different resources can still share hidden dependencies such as weather or a common pipeline, Diversity needs to be planned at the system level]
+      sources: [ferc-nerc-uri-report, applied-insight-editorial]
+    - slug: transmission-redundancy
+      name: Network redundancy and alternative paths
+      summary: Designing transmission, distribution and pipeline networks with more than one path so that losing one element does not interrupt supply.
+      details:
+        how_it_helps: Redundant paths let power or fuel be rerouted around a failed line, transformer or pipeline segment. Bulk power system planning standards require the system to withstand the loss of single elements.
+        trade_offs: [Extra lines and equipment are expensive and need permits, Redundant paths can still share a corridor or substation, More connections can make system operation more complex]
+      sources: [nerc-standards, applied-insight-editorial]
+    - slug: spare-equipment
+      name: Spare equipment and sharing programmes
+      summary: Keeping, or having agreed access to, spare transformers, breakers and other long-lead equipment.
+      details:
+        how_it_helps: Repair time after damage is often set by how long it takes to obtain one specialised component. Spares and industry sharing programmes can turn months of downtime into days or weeks.
+        trade_offs: [Spares tie up capital, Equipment must be compatible and stored properly, Transporting very large equipment takes planning]
+      sources: [doe-energy-sector-ssp, applied-insight-editorial]
+    - slug: weatherization
+      name: Weatherization and extreme weather preparedness
+      summary: Preparing generating plants, fuel supply and networks for extreme cold, heat, wildfire and storms.
+      details:
+        how_it_helps: Investigations of major cold-weather events found that many generating unit outages were caused by freezing equipment and fuel supply problems that preparation could have reduced.
+        trade_offs: [Weatherization has upfront and maintenance costs, Rare extremes are hard to plan for, Preparedness must cover fuel supply as well as plants]
+      sources: [ferc-nerc-uri-report, nerc]
+    - slug: restoration-planning
+      name: Restoration and black start planning
+      summary: Deciding in advance how to restore the system after a widespread outage, including black start resources, priorities and coordination, and practising the plan.
+      details:
+        how_it_helps: Restoring a grid from a blackout is a delicate, step-by-step process. Rehearsed plans, trained operators and clear priorities make restoration faster and safer.
+        trade_offs: [Requires staff time, drills and coordination across organisations, Plans go out of date as the system changes, Black start resources must be maintained and tested]
+      sources: [nerc-standards, blackout-2003-report]
+    - slug: mutual-assistance
+      name: Mutual assistance and emergency coordination
+      summary: Sharing crews, equipment and information between utilities and with government during major emergencies.
+      details:
+        how_it_helps: Large storms can exceed any single utility's workforce. Mutual assistance networks and coordination through Emergency Support Function 12 bring in extra crews and resources quickly.
+        trade_offs: [Visiting crews need logistics, safety briefings and coordination, Regional events can stretch every nearby utility at once, Agreements must be in place before the event]
+      sources: [fema-esf12, doe-ceser]
+    - slug: demand-flexibility
+      name: Demand response, storage and flexibility
+      summary: Using demand response, energy storage and flexible loads to reduce peaks and balance the system when supply is tight.
+      details:
+        how_it_helps: Reducing or shifting demand during tight conditions can avoid rotating outages, and storage can cover short shortfalls and provide fast reserves.
+        trade_offs: [Customers must be willing and able to respond, Storage has limited duration, Flexibility must be visible to and controllable by system operators]
+      sources: [doe-storage, ferc-rto]
+    - slug: situational-awareness
+      name: Situational awareness and information sharing
+      summary: Sharing timely information about supply conditions, threats and outages among energy companies, system operators, other sectors and government.
+      details:
+        how_it_helps: Early warning gives everyone more time to act, for example by building fuel stocks before a storm, coordinating gas and electric operations, or responding to a security threat.
+        trade_offs: [Requires trust and clear rules for sensitive information, Shared information must itself be protected, Information alone does not create supply]
+      sources: [e-isac, doe-ceser]

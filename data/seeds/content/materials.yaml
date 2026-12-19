@@ -1,0 +1,185 @@
+# Energy resources, fuels and carriers. Category-level, educational descriptions only; no statistics are
+# stated here - quantitative data belongs in statistical_observations with provenance.
+table: materials
+items:
+  - slug: crude-oil
+    name: Crude oil
+    category: Fossil fuel
+    summary: Crude oil is a liquid mixture of hydrocarbons produced from underground reservoirs. Refineries turn it into gasoline, diesel, jet fuel and many other products.
+    details:
+      what_it_is: A naturally occurring mixture of hydrocarbons, ranging from light to heavy and from "sweet" (low sulfur) to "sour" (high sulfur). Its properties determine how it is refined and what it is worth.
+      role_in_energy_sector: The primary feedstock of the petroleum subsector. Refined products fuel most transportation and supply heating, backup power, asphalt and petrochemical feedstocks.
+      typical_sources: [Onshore conventional and tight oil production, Offshore production, Imports by pipeline and tanker, Strategic and commercial inventories]
+      derived_product_categories: [Gasoline, Diesel and heating oil, Jet fuel, Liquefied petroleum gases, Residual fuel oil, Asphalt and lubricants, Petrochemical feedstocks]
+      resilience_considerations: Crude oil is traded globally, so supply shocks anywhere affect prices everywhere. Domestic resilience depends on diverse supply routes, refinery flexibility to process different crude grades, commercial inventories and the Strategic Petroleum Reserve.
+    sources: [eia-energy-explained, doe-spr]
+    related: ["segment:petroleum", "material:refined-products", "facility:oil-and-gas-production-site", "facility:petroleum-refinery", "facility:oil-pipeline-system", "industry:211120", "category:oil-and-gas-production", "regulation:strategic-petroleum-reserve"]
+    last_verified: 2026-12-19
+
+  - slug: natural-gas
+    name: Natural gas
+    category: Fossil fuel
+    summary: Natural gas, mostly methane, is produced from wells and delivered by pipeline. It is a major fuel for power plants, heating and industry.
+    details:
+      what_it_is: A gaseous fossil fuel consisting largely of methane, often produced with heavier hydrocarbons, water and impurities that are removed in processing before it enters transmission pipelines.
+      role_in_energy_sector: A leading fuel for electricity generation and space heating, a source of industrial heat, and a feedstock for hydrogen, ammonia and chemicals. Exported as LNG.
+      typical_sources: [Shale and tight gas production, Conventional gas wells, Associated gas from oil production, Underground storage withdrawals, Pipeline imports and LNG]
+      derived_product_categories: [Pipeline-quality gas, Electricity from gas-fired plants, Hydrogen, Liquefied natural gas, Compressed natural gas]
+      resilience_considerations: Gas is mostly delivered just in time by pipeline, so extreme cold can raise demand while freezing production and equipment. Storage, firm transportation, weatherization and gas-electric coordination are the main resilience levers.
+    sources: [eia-energy-explained, ferc-nerc-uri-report]
+    related: ["segment:natural-gas", "segment:electricity", "material:natural-gas-liquids", "facility:natural-gas-processing-plant", "facility:compressor-station", "facility:underground-gas-storage", "facility:lng-terminal", "industry:211130", "safety:cold-weather-preparedness", "incident:winter-storm-uri-2021"]
+    last_verified: 2026-12-19
+
+  - slug: natural-gas-liquids
+    name: Natural gas liquids
+    category: Fossil fuel
+    summary: Natural gas liquids - ethane, propane, butanes and natural gasoline - are separated from natural gas during processing. They are used as fuels and petrochemical feedstocks.
+    details:
+      what_it_is: Hydrocarbons heavier than methane that are recovered from raw natural gas at processing plants and separated into "purity products" at fractionators.
+      role_in_energy_sector: Propane is a heating and crop-drying fuel, especially in rural areas; ethane and other NGLs feed petrochemical plants; natural gasoline is blended into motor fuels. NGL value also affects the economics of gas production.
+      typical_sources: [Natural gas processing plants, Refinery gas streams, Fractionation hubs]
+      derived_product_categories: [Propane for heating and agriculture, Butanes for fuel blending, Ethane for petrochemicals, Natural gasoline]
+      resilience_considerations: Propane supply for winter heating depends on seasonal inventory building and pipeline, rail and truck delivery; cold snaps can tighten regional supply. Fractionation and export capacity are concentrated in a few hubs.
+    sources: [eia-energy-explained]
+    related: ["segment:natural-gas", "segment:petroleum", "material:natural-gas", "facility:natural-gas-processing-plant", "industry:211130", "industry:486990", "sector:chemical"]
+    last_verified: 2026-12-19
+
+  - slug: coal
+    name: Coal
+    category: Fossil fuel
+    summary: Coal is a combustible sedimentary rock mined from surface and underground mines. It is used mainly to generate electricity and in steelmaking.
+    details:
+      what_it_is: A carbon-rich rock formed from ancient plant material, classified by rank - lignite, subbituminous, bituminous and anthracite - according to carbon and energy content.
+      role_in_energy_sector: Fuel for coal-fired power plants and some industrial boilers; metallurgical coal is used to make coke for steel.
+      typical_sources: [Surface mines, Underground mines, On-site stockpiles at power plants]
+      derived_product_categories: [Electricity, Coke for steelmaking, Industrial heat]
+      resilience_considerations: On-site stockpiles let coal plants run through short fuel-delivery disruptions, but rail disruptions, frozen coal and equipment in extreme cold, and plant retirements affect its contribution to reliability.
+    sources: [eia-energy-explained]
+    related: ["segment:coal", "facility:coal-mine", "facility:thermal-power-plant", "industry:212114", "industry:212115", "guidance:fuel-diversity-and-security"]
+    last_verified: 2026-12-19
+
+  - slug: uranium
+    name: Uranium
+    category: Nuclear fuel
+    summary: Uranium is a heavy metal that, after enrichment and fabrication into fuel, powers nuclear reactors. A small amount of fuel releases a very large amount of energy.
+    details:
+      what_it_is: A naturally occurring radioactive element. Reactor fuel uses uranium enriched in the fissile isotope uranium-235, formed into ceramic pellets sealed in metal fuel rods.
+      role_in_energy_sector: The fuel for commercial nuclear power plants. The fuel cycle includes mining and milling, conversion, enrichment and fabrication, followed by spent fuel storage.
+      typical_sources: [Domestic and foreign uranium mines, Conversion and enrichment services, Fuel fabrication plants, Inventories held by utilities and governments]
+      derived_product_categories: [Nuclear fuel assemblies, Electricity from nuclear plants, Advanced reactor fuels]
+      resilience_considerations: Reactors refuel only every year or two and utilities hold fuel inventories, which buffers short disruptions. Longer-term concerns center on concentration of conversion and enrichment services and the supply of fuel for advanced reactors.
+    sources: [doe-ne, nrc, eia-energy-explained]
+    related: ["segment:nuclear-power", "facility:nuclear-power-plant", "sector:nuclear", "technology:light-water-reactor", "technology:small-modular-reactors", "regulation:nrc-10-cfr-50"]
+    last_verified: 2026-12-19
+
+  - slug: wind-resource
+    name: Wind resource
+    category: Renewable resource
+    summary: The kinetic energy of moving air, captured by wind turbines. Wind is free and renewable but varies with weather and season.
+    details:
+      what_it_is: Air movement driven by uneven heating of the earth's surface. Usable wind resource depends on speed, consistency and height above ground, and is generally stronger offshore and on open plains and ridges.
+      role_in_energy_sector: The energy source for onshore and offshore wind farms, a growing share of new generation.
+      typical_sources: [Onshore wind regions, Offshore wind areas, Distributed small wind]
+      derived_product_categories: [Electricity from wind turbines]
+      resilience_considerations: Output varies hour to hour and seasonally and can be low during some extreme weather. Forecasting, geographic diversity, transmission, storage and flexible resources keep supply reliable. Turbines need cold-weather packages in cold climates.
+    sources: [eia-energy-explained]
+    related: ["segment:renewable-energy", "facility:wind-farm", "technology:wind-turbine", "industry:221115", "technology:inverter-based-resources"]
+    last_verified: 2026-12-19
+
+  - slug: solar-resource
+    name: Solar resource
+    category: Renewable resource
+    summary: Sunlight that can be converted to electricity by photovoltaic panels or to heat by solar thermal systems.
+    details:
+      what_it_is: Radiant energy from the sun. The usable resource depends on latitude, climate, cloud cover and season, and is strongest in the Southwest.
+      role_in_energy_sector: The energy source for utility-scale and rooftop photovoltaic systems and concentrating solar power plants.
+      typical_sources: [Utility-scale solar sites, Rooftop and community solar, Concentrating solar thermal sites]
+      derived_product_categories: [Electricity from photovoltaics, Solar thermal heat and power]
+      resilience_considerations: Output follows a predictable daily cycle but drops with clouds and to zero at night, so evening demand must be met by other resources or storage. Hail, wildfire smoke and snow can reduce output.
+    sources: [eia-energy-explained]
+    related: ["segment:renewable-energy", "facility:solar-farm", "technology:solar-photovoltaics", "industry:221114", "technology:battery-energy-storage"]
+    last_verified: 2026-12-19
+
+  - slug: hydropower-water
+    name: Hydropower water resource
+    category: Renewable resource
+    summary: The energy of flowing or falling water, captured at dams and run-of-river plants. Hydropower is flexible and long-lived but depends on rainfall and snowpack.
+    details:
+      what_it_is: Water flow through rivers and reservoirs whose height difference (head) and volume determine how much electricity a hydro plant can produce. Pumped storage uses water moved between two reservoirs.
+      role_in_energy_sector: Supplies renewable electricity and fast-responding flexible capacity; pumped storage provides large-scale energy storage. Many dams also serve flood control, irrigation, navigation and water supply.
+      typical_sources: [Reservoirs behind dams, Run-of-river flows, Pumped storage reservoirs]
+      derived_product_categories: [Electricity, Grid flexibility and reserves, Energy storage]
+      resilience_considerations: Drought reduces output, and competing water uses constrain operations. Hydropower plants can often provide black-start capability. Dam safety and security are coordinated with the Dams Sector.
+    sources: [eia-energy-explained]
+    related: ["segment:renewable-energy", "segment:energy-storage", "facility:hydroelectric-plant", "technology:pumped-storage-hydro", "industry:221111", "sector:dams", "safety:system-restoration-and-black-start"]
+    last_verified: 2026-12-19
+
+  - slug: geothermal-heat
+    name: Geothermal heat
+    category: Renewable resource
+    summary: Heat from within the earth, used to generate electricity or to heat and cool buildings.
+    details:
+      what_it_is: Thermal energy stored in rock and fluids beneath the earth's surface. High-temperature resources suitable for power are concentrated in the West; lower-temperature heat is available almost everywhere for heat pumps.
+      role_in_energy_sector: Provides firm renewable electricity from geothermal plants and heating and cooling through ground-source heat pumps. Enhanced and advanced geothermal systems aim to expand where power can be produced.
+      typical_sources: [Hydrothermal reservoirs, Enhanced geothermal systems, Shallow ground for heat pumps]
+      derived_product_categories: [Electricity, Direct-use heat, Building heating and cooling]
+      resilience_considerations: Geothermal output is steady and weather-independent, but suitable high-temperature sites are geographically limited and development requires drilling and reservoir management.
+    sources: [eia-energy-explained]
+    related: ["segment:renewable-energy", "industry:221116", "technology:advanced-geothermal"]
+    last_verified: 2026-12-19
+
+  - slug: biomass-feedstocks
+    name: Biomass feedstocks
+    category: Renewable resource
+    summary: Organic material - wood, crop residues, energy crops, wastes and landfill gas - used to make electricity, heat and liquid or gaseous fuels.
+    details:
+      what_it_is: Plant and animal material and organic wastes whose stored chemical energy can be released by combustion or converted into biofuels and biogas.
+      role_in_energy_sector: Fuels biomass power plants and combined heat and power; feedstock for ethanol, biodiesel, renewable diesel, sustainable aviation fuel and renewable natural gas.
+      typical_sources: [Wood and wood-processing residues, Agricultural residues and energy crops, Vegetable oils and fats, Landfill gas, Manure and wastewater biogas, Municipal solid waste]
+      derived_product_categories: [Electricity and heat, Ethanol, Biodiesel and renewable diesel, Sustainable aviation fuel, Renewable natural gas]
+      resilience_considerations: Supply depends on harvests, weather and competing uses such as food and feed. Feedstocks are bulky and usually sourced locally. Lifecycle emissions vary by feedstock and process.
+    sources: [eia-energy-explained]
+    related: ["segment:renewable-energy", "segment:hydrogen-and-emerging-fuels", "industry:221117", "sector:food-and-agriculture"]
+    last_verified: 2026-12-19
+
+  - slug: critical-minerals
+    name: Critical minerals
+    category: Mineral
+    summary: Minerals such as lithium, cobalt, nickel, graphite, copper and rare earth elements that are essential to batteries, wind turbines, solar panels, transformers and power electronics.
+    details:
+      what_it_is: Mineral commodities identified by the federal government as essential to the economy or national security and subject to supply chain risk. Copper and electrical steel are not always on official critical lists but are vital to grid equipment.
+      role_in_energy_sector: Battery cells, permanent magnets in some wind turbine generators and motors, solar cells, inverters and transformers all depend on these materials. Demand rises with electrification and grid expansion.
+      typical_sources: [Domestic and foreign mines, Processing and refining facilities, Recycling of batteries and electronics]
+      derived_product_categories: [Battery cells, Permanent magnets, Solar modules, Power electronics, Transformers and conductors]
+      resilience_considerations: Mining and especially processing are geographically concentrated, creating exposure to trade restrictions and disruptions. Diversified sourcing, domestic processing, recycling, alternative chemistries and spare equipment strategies reduce risk.
+    sources: [doe-storage, iea]
+    related: ["segment:energy-storage", "segment:renewable-energy", "technology:battery-energy-storage", "technology:solar-photovoltaics", "technology:wind-turbine", "guidance:spare-transformer-strategies", "sector:critical-manufacturing"]
+    last_verified: 2026-12-19
+
+  - slug: refined-products
+    name: Refined petroleum products
+    category: Energy carrier
+    summary: Gasoline, diesel, jet fuel, heating oil, propane and other fuels produced by refining crude oil. They are moved by pipeline, ship, rail and truck to terminals and consumers.
+    details:
+      what_it_is: Fuels and other products made by separating and converting crude oil at refineries, blended to meet quality and environmental specifications.
+      role_in_energy_sector: The main fuels for road, air, marine and rail transport, emergency generators and heating in some regions. They are critical to emergency response and to other infrastructure sectors.
+      typical_sources: [Domestic refineries, Product pipelines, Marine imports, Bulk terminals and storage]
+      derived_product_categories: [Gasoline, Diesel, Jet fuel, Heating oil, Propane, Residual fuel oil, Asphalt]
+      resilience_considerations: Regional supply can tighten quickly when a refinery, pipeline or terminal is disrupted, because many regions depend on a few supply routes. Terminal inventories, alternative delivery modes and emergency fuel planning reduce impacts.
+    sources: [eia-energy-explained, cisa-energy-sector]
+    related: ["segment:petroleum", "material:crude-oil", "facility:petroleum-refinery", "facility:petroleum-terminal", "facility:oil-pipeline-system", "industry:324110", "industry:486910", "industry:424710", "guidance:fuel-supply-emergencies", "sector:transportation-systems", "incident:colonial-pipeline-ransomware-2021"]
+    last_verified: 2026-12-19
+
+  - slug: hydrogen
+    name: Hydrogen
+    category: Energy carrier
+    summary: Hydrogen is a gas that stores and carries energy. Today it is used mainly in refining and fertilizer production; it is being explored as a low-carbon fuel.
+    details:
+      what_it_is: The lightest element, used as an energy carrier rather than a primary energy source because it must be produced from other resources such as natural gas, water and electricity, or biomass.
+      role_in_energy_sector: Used in refineries to remove sulfur and upgrade products, and in ammonia production. Potential future roles include industrial heat, heavy transport, power generation and long-duration storage.
+      typical_sources: [Steam methane reforming of natural gas, Electrolysis of water, By-product hydrogen from refining and chemical processes]
+      derived_product_categories: [Refinery hydrotreating, Ammonia, Fuel cell power, Synthetic fuels]
+      resilience_considerations: Most hydrogen is produced at or near where it is used, so supply depends on natural gas or electricity availability at those sites. Dedicated pipelines and storage are limited, and safety codes are still evolving for new uses.
+    sources: [doe-hydrogen]
+    related: ["segment:hydrogen-and-emerging-fuels", "material:natural-gas", "technology:clean-hydrogen-electrolysis", "facility:petroleum-refinery", "sector:chemical"]
+    last_verified: 2026-12-19

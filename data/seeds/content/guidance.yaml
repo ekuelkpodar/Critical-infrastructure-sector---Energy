@@ -1,0 +1,818 @@
+table: guidance_topics
+# Protective principles and organizational checklists for physical security, emergency preparedness and
+# resilience in the energy sector. Educational only and generic: nothing here describes a real site, and
+# nothing describes how to defeat security measures. Checklists support discussion and planning; completing
+# one does not demonstrate compliance with NERC, TSA, NRC, PHMSA or any other requirement.
+sources:
+  - {slug: fema-nims, name: National Incident Management System, publisher: Federal Emergency Management Agency, url: "https://www.fema.gov/emergency-managers/nims", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-physical-security, name: Physical Security, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/physical-security", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: cisa-insider-threat, name: Insider Threat Mitigation, publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/topics/physical-security/insider-threat-mitigation", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: dhs-see-something, name: "If You See Something, Say Something", publisher: U.S. Department of Homeland Security, url: "https://www.dhs.gov/see-something-say-something", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: ready-business, name: Ready Business, publisher: Federal Emergency Management Agency (Ready.gov), url: "https://www.ready.gov/business", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: fema-nri, name: National Risk Index, publisher: Federal Emergency Management Agency, url: "https://hazards.fema.gov/nri/", license: U.S. Government work (public domain), access_method: manual}
+  - {slug: eei, name: Edison Electric Institute, publisher: Edison Electric Institute, url: "https://www.eei.org/", license: Publicly available (summarised only), access_method: manual}
+items:
+  # ---------------------------------------------------------------- physical security
+  - slug: security-governance
+    name: Security governance
+    module: physical-security
+    category: Governance
+    summary: Clear ownership, policy and oversight for security, so that protecting people, grid and fuel assets and operations is managed like any other enterprise risk.
+    details:
+      principles:
+        - A named senior leader is accountable for physical and cyber security
+        - Security decisions follow a documented, regularly reviewed risk assessment
+        - Physical security, cybersecurity, operations and safety are coordinated rather than siloed
+        - Security spending is prioritized by consequence to reliability, safety and the public
+      checklist:
+        - Is there a written security policy approved by leadership?
+        - Are security roles and responsibilities documented, including for field and remote sites?
+        - Is the security risk assessment reviewed on a schedule and after significant events?
+        - Do security, operations, engineering and IT meet regularly to review risks?
+        - Are corrective actions from assessments tracked to completion?
+      training_points:
+        - Why energy assets need security as well as reliability and safety programs
+        - Who to contact with a security concern
+        - How security policies apply to each role
+    sources: [cisa-physical-security, cisa-energy-sector, nerc-cip]
+    related: ["guidance:cyber-physical-integration", "guidance:security-awareness", "control:executive-accountability", "control:security-policies", "regulation:nerc-cip", "regulation:tsa-pipeline-security-guidelines", "org:cisa"]
+    last_verified: 2026-12-19
+
+  - slug: controlled-access
+    name: Controlled facility access
+    module: physical-security
+    category: Access
+    summary: Making sure only authorized people and vehicles enter energy facilities and their sensitive areas, such as control rooms and equipment rooms, with access matched to need.
+    details:
+      principles:
+        - Access is granted by role and need, and removed promptly when no longer needed
+        - Sensitive areas such as control rooms, relay houses and server rooms have stronger controls
+        - Access records are kept and reviewed
+        - Physical access to cyber assets is treated as a cybersecurity control
+      checklist:
+        - Is there a current list of who may enter each sensitive area?
+        - Are access rights reviewed periodically and on role changes or departures?
+        - Are keys, cards and codes inventoried and recovered or changed when needed?
+        - Are access logs retained and reviewed for anomalies?
+        - Is there a process for emergency access that is logged and reviewed afterwards?
+      training_points:
+        - Never lend credentials or allow others to follow you through a controlled door
+        - How to challenge or report an unfamiliar person politely and safely
+        - Why access to control rooms and substations is restricted
+    sources: [cisa-physical-security, nerc-cip]
+    related: ["guidance:visitor-management", "guidance:perimeter-and-substation-protection", "control:periodic-access-reviews", "control:account-lifecycle-management", "facility:grid-control-center", "regulation:nerc-cip"]
+    last_verified: 2026-12-19
+
+  - slug: perimeter-and-substation-protection
+    name: Perimeter and substation protection
+    module: physical-security
+    category: Protection
+    summary: Layered protection of remote and unstaffed energy sites such as substations, compressor stations and terminals, combining deterrence, detection, delay and response proportionate to each site's importance.
+    details:
+      principles:
+        - Protection is proportionate to the consequence of losing the site, based on a documented assessment
+        - Layers of deterrence, detection, delay and response work together; no single measure is relied on
+        - Detection is only useful if someone is alerted and can respond in time
+        - Restoration planning (spares, mobile equipment, redundancy) is part of protection
+        - Details of protective measures at specific sites are treated as sensitive information
+      checklist:
+        - Have sites been assessed for their importance to reliability and public safety?
+        - Is there a physical security plan for the most important sites, reviewed periodically?
+        - Are alarms and monitoring tested and are responses to alerts defined?
+        - Are fences, gates and locks inspected and repaired as part of routine maintenance?
+        - Are restoration options identified for critical equipment at each important site?
+        - Is security plan information protected and shared only with those who need it?
+      training_points:
+        - Recognizing and reporting signs of tampering or damage at remote sites
+        - Personal safety first when discovering a security incident at a site
+        - Why site security details should not be discussed publicly or on social media
+    sources: [ferc-metcalf, nerc-cip, cisa-physical-security]
+    related: ["regulation:nerc-cip-014", "control:substation-physical-protection", "threat:physical-attacks-on-grid-assets", "facility:transmission-substation", "facility:distribution-substation", "facility:compressor-station", "incident:metcalf-substation-attack-2013", "incident:moore-county-substation-attacks-2022", "guidance:spare-transformer-strategies"]
+    last_verified: 2026-12-19
+
+  - slug: visitor-management
+    name: Visitor management
+    module: physical-security
+    category: Access
+    summary: Registering, identifying and escorting visitors, delivery drivers and short-term guests so they can do their business safely without unsupervised access to sensitive areas.
+    details:
+      principles:
+        - Visitors are expected, identified and recorded
+        - Escort requirements match the sensitivity of the area
+        - Visitors receive the safety information they need for the site
+        - Visitor badges are visibly different and returned at departure
+      checklist:
+        - Are visitors pre-registered and their identity checked on arrival?
+        - Are escort rules defined for control rooms, substations and process areas?
+        - Do visitors receive a site safety briefing and required protective equipment?
+        - Are visitor logs kept and badges recovered?
+        - Are deliveries received at defined points and checked?
+      training_points:
+        - Responsibilities of an escort
+        - What to do if a visitor is found unescorted
+        - Safety briefing basics for visitors to energy facilities
+    sources: [cisa-physical-security]
+    related: ["guidance:controlled-access", "guidance:contractor-management", "control:least-privilege"]
+    last_verified: 2026-12-19
+
+  - slug: personnel-security
+    name: Personnel security
+    module: physical-security
+    category: People
+    summary: Measures across the employment lifecycle, from hiring to departure, that help ensure people trusted with access to critical systems and sites are suitable for that trust.
+    details:
+      principles:
+        - Screening is proportionate to the access and responsibility of each role and complies with law
+        - Access changes promptly when people change roles or leave
+        - Personnel security respects privacy and fair treatment
+        - A supportive workplace culture reduces insider risk
+      checklist:
+        - Are roles with access to critical systems and sites identified?
+        - Is pre-employment screening defined for those roles and applied consistently?
+        - Is there a documented process to remove physical and logical access on departure?
+        - Are periodic re-checks defined where required by regulation or policy?
+        - Are employees aware of how to raise concerns confidentially?
+      training_points:
+        - Why personnel security matters for critical infrastructure
+        - Reporting changes that affect one's own access needs
+        - Confidential channels for raising concerns
+    sources: [cisa-insider-threat, nerc-cip]
+    related: ["guidance:insider-risk", "control:account-lifecycle-management", "control:periodic-access-reviews", "threat:insider-threats", "regulation:nerc-cip"]
+    last_verified: 2026-12-19
+
+  - slug: insider-risk
+    name: Insider risk management
+    module: physical-security
+    category: People
+    summary: Preventing, detecting and responding to harm caused, deliberately or accidentally, by people with legitimate access, through a fair, multidisciplinary program.
+    details:
+      principles:
+        - Most insider incidents are preceded by observable concerning behaviour that colleagues can report
+        - Programs combine HR, security, legal, IT and operations perspectives
+        - Least privilege and separation of duties limit the harm any one person can do
+        - The goal is early, supportive intervention, not surveillance or blame
+      checklist:
+        - Is there a documented insider risk program with clear governance?
+        - Are critical functions protected by separation of duties or two-person rules where appropriate?
+        - Can staff report concerns confidentially and without retaliation?
+        - Are access and activity on critical systems reviewed for anomalies?
+        - Are departing employees' access rights removed promptly?
+      training_points:
+        - Recognizing and reporting concerning behaviours
+        - Accidental insider risk, such as mishandling sensitive information
+        - Support resources for employees under stress
+    sources: [cisa-insider-threat]
+    related: ["threat:insider-threats", "guidance:personnel-security", "control:least-privilege", "control:behavioral-analytics", "control:privileged-access-management"]
+    last_verified: 2026-12-19
+
+  - slug: contractor-management
+    name: Contractor and vendor management
+    module: physical-security
+    category: Third parties
+    summary: Managing the safety and security of contractors, vendors and service providers who work at energy sites or connect to their systems, which is common in maintenance, outages and construction.
+    details:
+      principles:
+        - Contractors meet the same security and safety expectations as employees for equivalent access
+        - Security requirements are written into contracts
+        - Contractor access is time-limited and supervised according to risk
+        - Vendor remote access to operational systems is tightly controlled
+      checklist:
+        - Are security and safety requirements included in contractor agreements?
+        - Are contractors briefed and badged before starting work?
+        - Is contractor access removed when work ends?
+        - Is vendor remote access approved per session, monitored and logged?
+        - Are large outage or construction workforces planned for in security procedures?
+      training_points:
+        - Host responsibilities for contractor safety and security
+        - Reporting contractor behaviour or access concerns
+        - Controls on vendor laptops and removable media in operational areas
+    sources: [cisa-physical-security, osha-electric-power]
+    related: ["control:supplier-governance", "control:remote-access-governance", "threat:third-party-compromise", "guidance:visitor-management", "regulation:osha-1910-269"]
+    last_verified: 2026-12-19
+
+  - slug: protective-monitoring
+    name: Protective monitoring
+    module: physical-security
+    category: Detection
+    summary: Using alarms, video and sensors at energy facilities, with defined monitoring and response, so that intrusions or damage are detected and acted on in time.
+    details:
+      principles:
+        - Monitoring is designed around the response it should trigger
+        - Alarms are tested, maintained and tuned to limit false alarms
+        - Monitoring systems are themselves protected from tampering and cyber compromise
+        - Monitoring respects privacy and legal requirements
+      checklist:
+        - Are alarm and video systems covering important sites defined and maintained?
+        - Is there a staffed function that receives alarms and knows how to respond?
+        - Are response times measured and reviewed?
+        - Are monitoring systems on networks that are protected and segmented?
+        - Are alarm tests and outcomes recorded?
+      training_points:
+        - How to handle and escalate a security alarm
+        - Avoiding alarm fatigue
+        - Preserving recorded evidence after an incident
+    sources: [cisa-physical-security, ferc-metcalf]
+    related: ["control:defensive-monitoring", "control:substation-physical-protection", "guidance:perimeter-and-substation-protection", "guidance:cyber-physical-integration", "threat:physical-attacks-on-grid-assets"]
+    last_verified: 2026-12-19
+
+  - slug: security-awareness
+    name: Security awareness
+    module: physical-security
+    category: Culture
+    summary: Helping everyone in an energy organization recognize security risks, from tailgating to phishing to oversharing online, and know how to respond and report.
+    details:
+      principles:
+        - Security is everyone's job, not just the security team's
+        - Awareness training is role-based, short and repeated
+        - Reporting is easy, encouraged and never punished for honest mistakes
+        - Physical and cyber awareness are taught together
+      checklist:
+        - Does every employee and contractor receive security awareness training?
+        - Are field crews and control room operators given role-specific content?
+        - Is there a simple, well-known way to report concerns?
+        - Are awareness messages refreshed after notable industry events?
+        - Is training completion tracked?
+      training_points:
+        - Spotting phishing and social engineering, including AI-generated impersonation
+        - Being careful about sharing site photos or operational details online
+        - Reporting suspicious people, vehicles or drones near facilities
+    sources: [cisa-physical-security, dhs-see-something]
+    related: ["threat:phishing", "threat:ai-social-engineering", "control:security-training", "guidance:suspicious-activity-reporting", "guidance:security-governance"]
+    last_verified: 2026-12-19
+
+  - slug: suspicious-activity-reporting
+    name: Suspicious activity reporting
+    module: physical-security
+    category: Detection
+    summary: Encouraging and channelling reports of suspicious behaviour near energy facilities so that potential threats are assessed and shared with authorities and sector partners.
+    details:
+      principles:
+        - Report behaviour, not appearance; avoid profiling
+        - Reports go through a defined internal channel and are assessed promptly
+        - Significant reports are shared with law enforcement and sector information-sharing bodies
+        - Reporters receive feedback where possible to sustain participation
+      checklist:
+        - Is there a defined way for staff and the public to report suspicious activity?
+        - Are reports logged, assessed and escalated according to criteria?
+        - Are relationships in place with local law enforcement and fusion centres?
+        - Does the organization share relevant reports with the E-ISAC or equivalent?
+        - Are trends in reports reviewed periodically?
+      training_points:
+        - Examples of suspicious behaviour, such as unusual interest in site security
+        - What details to record safely (time, place, description)
+        - Never confront; observe and report
+    sources: [dhs-see-something, e-isac]
+    related: ["control:information-sharing-e-isac", "control:incident-escalation", "guidance:law-enforcement-coordination", "guidance:security-awareness", "org:e-isac", "threat:physical-attacks-on-grid-assets"]
+    last_verified: 2026-12-19
+
+  - slug: law-enforcement-coordination
+    name: Law enforcement coordination
+    module: physical-security
+    category: Partnerships
+    summary: Building working relationships with local, state and federal law enforcement before an incident, so that response to attacks, theft or threats against energy facilities is fast and well coordinated.
+    details:
+      principles:
+        - Relationships are built before they are needed
+        - Responders know which facilities are important and how to reach the operator 24 hours a day
+        - Evidence preservation is balanced with safe restoration of service
+        - Information shared with law enforcement is protected appropriately
+      checklist:
+        - Are law enforcement contacts current for each operating area?
+        - Have local agencies been briefed on facility hazards and access arrangements?
+        - Is there an agreed process for reporting crimes such as vandalism, theft and gunfire damage?
+        - Are joint exercises held with law enforcement periodically?
+        - Do restoration procedures consider evidence preservation?
+      training_points:
+        - When and how to call law enforcement for a security event
+        - Safety and evidence considerations at an incident scene
+        - Reporting copper theft and vandalism
+    sources: [cisa-physical-security, e-isac]
+    related: ["guidance:suspicious-activity-reporting", "guidance:incident-command", "control:coordination-with-safety-and-authorities", "threat:physical-attacks-on-grid-assets", "org:dhs"]
+    last_verified: 2026-12-19
+
+  - slug: cyber-physical-integration
+    name: Cyber-physical security integration
+    module: physical-security
+    category: Governance
+    summary: Coordinating physical security and cybersecurity, because energy systems can be harmed by physical access to cyber assets, by cyber attacks on physical security systems, or by combined attacks.
+    details:
+      principles:
+        - Physical access to control equipment can bypass network defenses, so both are protected together
+        - Security systems such as cameras and access control are cyber assets that need protecting
+        - Incident response plans cover combined physical and cyber events
+        - Safety systems remain independent of security systems
+      checklist:
+        - Are physical and cyber security teams jointly reviewing risks?
+        - Are physical security systems included in the cyber asset inventory?
+        - Do incident response plans address events with both physical and cyber elements?
+        - Are cyber assets in substations and field sites physically protected?
+        - Are joint exercises held covering combined scenarios?
+      training_points:
+        - How a physical intrusion can become a cyber incident, and vice versa
+        - Reporting unexplained equipment, cables or devices in control areas
+        - Coordinated escalation between security operations and grid operations
+    sources: [cisa-physical-security, nerc-cip, nist-sp-800-82r3]
+    related: ["threat:cyber-physical", "control:cyber-process-safety-coordination", "control:asset-inventory", "control:electronic-security-perimeters", "guidance:security-governance", "regulation:nerc-cip"]
+    last_verified: 2026-12-19
+
+  - slug: spare-equipment-security
+    name: Spare equipment security
+    module: physical-security
+    category: Protection
+    summary: Protecting spare transformers, breakers, relays and other critical spares from theft, damage and tampering, and keeping their location and condition information appropriately protected.
+    details:
+      principles:
+        - Spares are only useful if they are intact, compatible and can be moved when needed
+        - Storage locations of critical spares are treated as sensitive
+        - Spares are inspected and maintained like in-service equipment
+        - Supply chain integrity of spares is verified before installation
+      checklist:
+        - Is there an inventory of critical spares with condition and location?
+        - Are storage sites protected in proportion to the value of what they hold?
+        - Are spares inspected and tested on a schedule?
+        - Is transportation of large spares pre-planned?
+        - Are firmware and configuration of spare digital devices verified before installation?
+      training_points:
+        - Why spare equipment information is sensitive
+        - Reporting damage or missing items from storage yards
+        - Verifying spare device integrity before use
+    sources: [ferc-metcalf, doe-ceser]
+    related: ["guidance:spare-transformer-strategies", "control:asset-inventory", "control:supplier-governance", "threat:software-supply-chain", "regulation:fast-act-grid-security"]
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- emergency preparedness
+  - slug: emergency-response-planning
+    name: Emergency response planning
+    module: emergency-preparedness
+    category: Planning
+    summary: Written, practised plans for how an energy organization protects people, stabilises its systems and coordinates with responders during emergencies such as storms, fires, leaks or attacks.
+    details:
+      principles:
+        - Plans are based on the hazards and scenarios the organization actually faces
+        - Life safety comes first, then system stabilisation and restoration
+        - Roles, contacts and decision authority are clear and current
+        - Plans are coordinated with local emergency management and responders
+      checklist:
+        - Does the plan cover the main natural, technological and security hazards?
+        - Are emergency roles assigned with alternates?
+        - Are contact lists for staff, responders and partners kept current?
+        - Has the plan been shared with local emergency management and fire services?
+        - Is the plan reviewed after exercises and real events?
+      training_points:
+        - Personal role in the emergency plan
+        - Evacuation, shelter and accountability procedures
+        - How to report an emergency internally and to responders
+    sources: [fema-preparedness, phmsa, nerc-standards]
+    related: ["safety:emergency-planning", "control:incident-response-plans", "guidance:incident-command", "guidance:drills-and-exercises", "regulation:nerc-reliability-standards", "regulation:phmsa-pipeline-safety-regulations"]
+    last_verified: 2026-12-19
+
+  - slug: incident-command
+    name: Incident command
+    module: emergency-preparedness
+    category: Response
+    summary: Using a standard incident command structure, such as the Incident Command System within NIMS, so that utility and responder teams can work together with clear roles during an emergency.
+    details:
+      principles:
+        - A single, clear command structure scales with the incident
+        - Common terminology lets utilities and public agencies work together
+        - Span of control is kept manageable
+        - Unified command is used when multiple agencies share responsibility
+      checklist:
+        - Are staff who may lead responses trained in the Incident Command System?
+        - Is there a designated emergency operations centre with backup?
+        - Are utility liaisons identified for local and state emergency operations centres?
+        - Are incident action plans and situation reports templated?
+        - Is command structure exercised with responders?
+      training_points:
+        - Basic ICS roles and terms
+        - How utility operations interface with an incident command post
+        - Situation reporting and briefings
+    sources: [fema-nims, fema-preparedness]
+    related: ["guidance:emergency-response-planning", "guidance:esf-12-coordination", "control:incident-response-ownership", "org:fema"]
+    last_verified: 2026-12-19
+
+  - slug: mutual-assistance
+    name: Mutual assistance
+    module: emergency-preparedness
+    category: Partnerships
+    summary: Pre-arranged agreements under which utilities share crews, equipment and expertise after major events, a long-standing practice in the electric and gas industries.
+    details:
+      principles:
+        - Agreements and procedures are in place before the event
+        - Visiting crews are briefed on local safety rules and system differences
+        - Logistics (lodging, fuel, food, staging) are planned as carefully as the work itself
+        - Mutual assistance can also include cyber and specialist expertise
+      checklist:
+        - Is the organization part of a regional or national mutual assistance group?
+        - Are processes for requesting and receiving help documented?
+        - Are staging areas and logistics support pre-identified?
+        - Are safety orientations prepared for visiting crews?
+        - Are cost-tracking and documentation procedures defined?
+      training_points:
+        - Working safely on an unfamiliar system
+        - Host and visiting crew responsibilities
+        - Documentation needed for cost recovery
+    sources: [eei, fema-esf12]
+    related: ["guidance:restoration-prioritization", "guidance:workforce-resilience", "org:eei", "org:nreca", "org:appa", "org:aga"]
+    last_verified: 2026-12-19
+
+  - slug: drills-and-exercises
+    name: Drills and exercises
+    module: emergency-preparedness
+    category: Exercises
+    summary: Regular tabletop, functional and full-scale exercises that test plans, build skills and reveal gaps before a real emergency, including sector-wide grid security exercises.
+    details:
+      principles:
+        - Exercises test plans; they are not meant to be passed
+        - Scenarios reflect realistic hazards, including combined cyber and physical events
+        - Partners such as responders, regulators and neighbouring utilities participate
+        - Lessons are tracked to completion
+      checklist:
+        - Is there a multi-year exercise schedule?
+        - Do exercises include operations, IT, security, communications and leadership?
+        - Are external partners invited where relevant?
+        - Is an after-action report produced for each exercise?
+        - Are improvement actions assigned and tracked?
+      training_points:
+        - Participating constructively in a tabletop exercise
+        - Exercise safety for field drills
+        - Writing and using after-action reports
+    sources: [fema-preparedness, nerc, e-isac]
+    related: ["control:recovery-exercises", "control:restoration-testing", "guidance:emergency-response-planning", "safety:system-restoration-and-black-start", "org:nerc", "org:e-isac"]
+    last_verified: 2026-12-19
+
+  - slug: public-communication-during-outages
+    name: Public communication during outages
+    module: emergency-preparedness
+    category: Communication
+    summary: Giving customers and the public timely, accurate and accessible information during outages and emergencies, including restoration estimates and safety messages.
+    details:
+      principles:
+        - Safety messages (downed lines, generator use, gas odour) come first
+        - Information is timely, honest about uncertainty and updated regularly
+        - Messages reach people through multiple channels and in accessible formats
+        - Critical-care customers and community partners receive targeted communication
+      checklist:
+        - Are pre-approved safety messages ready for common hazards?
+        - Can outage information be published through several channels if one fails?
+        - Are restoration estimates communicated with appropriate caveats?
+        - Are messages available in the main languages of the service area?
+        - Are spokespeople trained and coordinated with public officials?
+      training_points:
+        - Key safety messages during outages
+        - Communicating uncertainty honestly
+        - Coordinating messages with emergency management
+    sources: [fema-preparedness, ready-business]
+    related: ["guidance:crisis-communications", "control:communications-planning", "incident:moore-county-substation-attacks-2022", "incident:winter-storm-uri-2021"]
+    last_verified: 2026-12-19
+
+  - slug: continuity-of-operations
+    name: Continuity of operations
+    module: emergency-preparedness
+    category: Continuity
+    summary: Keeping essential functions such as grid control, gas control, dispatch and customer service running when facilities, systems or staff are unavailable.
+    details:
+      principles:
+        - Essential functions and their dependencies are identified in advance
+        - Backup facilities and alternate work arrangements are ready and tested
+        - Orders of succession and delegations of authority are documented
+        - Manual and degraded-mode procedures exist for critical operations
+      checklist:
+        - Are essential functions and their maximum tolerable outage documented?
+        - Is there a backup control centre or equivalent capability, and is it tested?
+        - Are succession and delegation of authority documented?
+        - Are procedures for operating without key IT systems available and practised?
+        - Are vital records protected and accessible offsite?
+      training_points:
+        - Relocating to a backup facility
+        - Working in degraded or manual mode
+        - Who holds decision authority when leaders are unavailable
+    sources: [fema-preparedness, iso-22301, nerc-standards]
+    related: ["control:business-continuity", "control:manual-operations-readiness", "guidance:business-impact-analysis", "guidance:recovery-objectives", "facility:grid-control-center"]
+    last_verified: 2026-12-19
+
+  - slug: restoration-prioritization
+    name: Restoration prioritization
+    module: emergency-preparedness
+    category: Restoration
+    summary: Deciding in advance how service will be restored after major outages, typically starting with the system backbone and critical public services such as hospitals, water and emergency communications.
+    details:
+      principles:
+        - Restoration follows a pre-agreed priority approach that is shared with public officials
+        - Safety and system stability govern the order of work
+        - Critical facilities and their dependencies are identified ahead of time
+        - Black start and system restoration plans underpin wide-area recovery
+      checklist:
+        - Is there a current list of critical facilities agreed with local emergency management?
+        - Are restoration priorities documented and communicated?
+        - Are black start and restoration plans current and exercised?
+        - Are interdependencies, such as gas supply for generators, considered?
+        - Is the priority approach reviewed after major events?
+      training_points:
+        - The general order of restoration and why
+        - Identifying and protecting critical customer information
+        - Safe re-energization practices
+    sources: [nerc-standards, fema-esf12]
+    related: ["safety:system-restoration-and-black-start", "control:safe-operational-recovery", "guidance:interdependency-planning", "guidance:mutual-assistance"]
+    last_verified: 2026-12-19
+
+  - slug: fuel-supply-emergencies
+    name: Fuel supply emergencies
+    module: emergency-preparedness
+    category: Fuel
+    summary: Preparing for disruptions to supplies of gasoline, diesel, jet fuel, propane, heating oil or natural gas, including coordination with government emergency measures and reserves.
+    details:
+      principles:
+        - Critical operations hold or can obtain fuel for a planned period without resupply
+        - Fuel suppliers and alternatives are identified in advance
+        - Government emergency tools such as waivers and reserves are understood
+        - Public communication helps prevent panic buying
+      checklist:
+        - Are fuel needs for backup generators, vehicles and critical operations documented?
+        - Are on-site storage levels and fuel quality maintained?
+        - Are priority supply arrangements in place with more than one supplier?
+        - Are contacts with state energy offices and DOE established?
+        - Are fuel emergency procedures exercised?
+      training_points:
+        - Managing backup fuel safely
+        - How federal and state fuel emergency measures work in general terms
+        - Communicating with the public during fuel shortages
+    sources: [doe-spr, doe-ceser, fema-esf12]
+    related: ["regulation:strategic-petroleum-reserve", "incident:colonial-pipeline-ransomware-2021", "guidance:esf-12-coordination", "guidance:fuel-diversity-and-security", "segment:petroleum", "material:refined-products", "org:doe"]
+    last_verified: 2026-12-19
+
+  - slug: esf-12-coordination
+    name: ESF-12 energy coordination
+    module: emergency-preparedness
+    category: Partnerships
+    summary: How energy companies work with Emergency Support Function 12 (Energy), led by DOE under the National Response Framework, to share situational information and support restoration during federal disaster responses.
+    details:
+      principles:
+        - DOE coordinates federal energy support during declared emergencies
+        - Accurate, timely outage and supply information helps government target assistance
+        - Industry and government coordinate through established partnership structures
+        - State energy offices are key partners
+      checklist:
+        - Does the organization know how to reach DOE and its state energy office during emergencies?
+        - Are processes for submitting required emergency incident reports to DOE understood?
+        - Are requests for government assistance (such as waivers or transport support) channelled correctly?
+        - Are liaisons assigned to state emergency operations centres where appropriate?
+        - Are lessons from federal responses reviewed?
+      training_points:
+        - The role of ESF-12 and DOE in emergencies
+        - What information government partners typically need
+        - Reporting obligations for major electric disturbances
+    sources: [fema-esf12, doe-ceser, doe-oe-417]
+    related: ["org:doe", "org:doe-ceser", "org:fema", "guidance:incident-command", "guidance:fuel-supply-emergencies", "control:coordination-with-safety-and-authorities"]
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- resilience
+  - slug: business-impact-analysis
+    name: Business impact analysis
+    module: resilience
+    category: Analysis
+    summary: Identifying which functions, systems, suppliers and people an energy organization depends on, and how quickly the loss of each would harm safety, reliability, customers and finances.
+    details:
+      principles:
+        - Impact is assessed in terms of safety, reliability, customers, legal obligations and finances
+        - Dependencies on IT, OT, suppliers, fuel and staff are mapped
+        - Results drive recovery objectives and investment priorities
+        - The analysis is refreshed when systems or operations change
+      checklist:
+        - Have critical functions been identified with input from operations?
+        - Are dependencies for each function documented?
+        - Are maximum tolerable downtimes agreed by leadership?
+        - Are results used to set recovery objectives?
+        - Is the analysis reviewed periodically?
+      training_points:
+        - How a business impact analysis supports emergency planning
+        - Identifying hidden dependencies
+        - Linking impacts to recovery priorities
+    sources: [iso-22301, ready-business]
+    related: ["guidance:recovery-objectives", "guidance:continuity-of-operations", "guidance:interdependency-planning", "control:business-continuity", "control:asset-inventory"]
+    last_verified: 2026-12-19
+
+  - slug: redundancy
+    name: Redundancy and diversity
+    module: resilience
+    category: Design
+    summary: Designing energy systems and supporting services with backup paths and diverse components so that the loss of one element does not cause loss of service.
+    details:
+      principles:
+        - Critical functions avoid single points of failure where practical
+        - Redundant components are diverse enough not to fail for the same reason
+        - Redundancy is tested; untested backups are assumptions
+        - Redundancy is balanced against cost and complexity
+      checklist:
+        - Have single points of failure in critical systems been identified?
+        - Do backup communications and control paths use diverse routes and technologies?
+        - Are redundant systems tested under realistic conditions?
+        - Are common-cause failures (shared power, location, software) considered?
+        - Are redundancy decisions documented with their rationale?
+      training_points:
+        - The difference between redundancy and diversity
+        - Common-cause failures
+        - Why backup systems must be tested
+    sources: [nerc-standards, doe-ceser]
+    related: ["guidance:business-impact-analysis", "control:secure-backups", "technology:utility-communications-networks", "incident:aliso-canyon-leak-2015"]
+    last_verified: 2026-12-19
+
+  - slug: spare-transformer-strategies
+    name: Spare transformer strategies
+    module: resilience
+    category: Equipment
+    summary: Approaches for reducing the long outage risk from losing large power transformers, which are custom-built with long lead times, through spares, sharing programs, standardization and transport planning.
+    details:
+      principles:
+        - Long replacement lead times make large transformers a resilience priority
+        - Spare programs can be owned, shared among utilities or arranged with manufacturers
+        - Standardized designs improve the chance that a spare will fit
+        - Transport and installation logistics are planned in advance
+      checklist:
+        - Are critical transformers and their replacement lead times identified?
+        - Does the organization hold or have access to suitable spares?
+        - Does the organization participate in an industry spare-sharing program?
+        - Are transport routes, permits and installation resources pre-planned?
+        - Are spare storage sites protected and spares maintained?
+      training_points:
+        - Why large transformers are hard to replace
+        - How spare-sharing programs work in general terms
+        - Planning for heavy-haul transport
+    sources: [doe-ceser, ferc-metcalf, congress-fast-act]
+    related: ["regulation:fast-act-grid-security", "guidance:spare-equipment-security", "guidance:perimeter-and-substation-protection", "facility:transmission-substation", "incident:metcalf-substation-attack-2013"]
+    last_verified: 2026-12-19
+
+  - slug: fuel-diversity-and-security
+    name: Fuel diversity and fuel security
+    module: resilience
+    category: Fuel
+    summary: Managing the risk that generation or other critical energy operations lose fuel supply, through diverse fuels, firm supply arrangements, on-site storage and attention to gas-electric interdependence.
+    details:
+      principles:
+        - Fuel supply risk is assessed for extreme weather and supply disruptions
+        - Diversity of fuel sources and supply routes reduces common-mode risk
+        - Gas and electric planning are coordinated
+        - Weather-dependent resources are paired with planning for their variability
+      checklist:
+        - Has fuel supply risk been assessed for each critical generating resource?
+        - Are firm transportation or backup fuel arrangements in place where needed?
+        - Are dual-fuel capabilities tested and fuel inventories maintained?
+        - Is gas-electric coordination formalized with pipeline operators?
+        - Are lessons from recent cold-weather events applied?
+      training_points:
+        - How gas supply problems can affect electricity reliability
+        - Testing and maintaining backup fuel systems
+        - Seasonal fuel readiness
+    sources: [ferc-nerc-uri-report, nerc-reliability-assessments]
+    related: ["incident:winter-storm-uri-2021", "guidance:interdependency-planning", "guidance:fuel-supply-emergencies", "safety:cold-weather-preparedness", "segment:natural-gas", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: workforce-resilience
+    name: Workforce resilience
+    module: resilience
+    category: People
+    summary: Making sure an energy organization has enough trained, healthy and available people to operate and restore systems during long emergencies, pandemics and periods of staff turnover.
+    details:
+      principles:
+        - Critical roles have trained backups and documented knowledge
+        - Fatigue is managed during extended emergencies
+        - Staff and their families' safety and needs are supported during disasters
+        - Knowledge transfer addresses retirements and turnover
+      checklist:
+        - Are critical roles and minimum staffing levels identified?
+        - Are cross-training and backup assignments in place?
+        - Are fatigue limits and rest rotations defined for emergencies?
+        - Are plans in place for sequestration or remote work where needed?
+        - Is critical knowledge documented and transferred?
+      training_points:
+        - Recognizing and managing fatigue
+        - Personal and family preparedness
+        - Cross-training expectations
+    sources: [fema-preparedness, phmsa]
+    related: ["guidance:mutual-assistance", "guidance:continuity-of-operations", "safety:control-room-management", "control:security-training"]
+    last_verified: 2026-12-19
+
+  - slug: natural-hazard-preparedness
+    name: Natural hazard preparedness
+    module: resilience
+    category: Hazards
+    summary: Preparing energy assets and operations for hurricanes, floods, wildfires, extreme cold and heat, earthquakes and geomagnetic disturbances based on the hazards of each region.
+    details:
+      principles:
+        - Preparedness is based on the hazards most relevant to each area
+        - Seasonal readiness reviews precede peak hazard seasons
+        - Hardening, operational measures and restoration planning are combined
+        - Lessons from past events are applied systematically
+      checklist:
+        - Is there a hazard assessment covering each operating area?
+        - Are seasonal readiness checklists used before winter, summer and storm seasons?
+        - Are critical sites assessed for flood and wildfire exposure?
+        - Are weather monitoring and pre-event staging procedures defined?
+        - Are post-event reviews used to improve preparedness?
+      training_points:
+        - Seasonal readiness duties
+        - Working safely after storms and disasters
+        - Recognizing hazard-specific risks such as wildfire ignition
+    sources: [fema-nri, fema-preparedness, nerc-standards]
+    related: ["safety:cold-weather-preparedness", "safety:extreme-heat-and-wildfire-mitigation", "safety:vegetation-management", "guidance:climate-adaptation", "incident:winter-storm-uri-2021"]
+    last_verified: 2026-12-19
+
+  - slug: climate-adaptation
+    name: Climate adaptation
+    module: resilience
+    category: Hazards
+    summary: Adjusting the planning, design and operation of energy infrastructure to account for changing patterns of heat, cold, drought, flooding, wildfire and storms over its long lifetime.
+    details:
+      principles:
+        - Long-lived assets are designed for the conditions expected over their life, not only past conditions
+        - Planning uses credible, documented climate and hazard information
+        - Adaptation measures are prioritized by consequence and cost-effectiveness
+        - Adaptation plans are revisited as information improves
+      checklist:
+        - Are changing hazard conditions considered in asset planning and design standards?
+        - Are equipment ratings reviewed for higher temperatures where relevant?
+        - Are water-dependent operations assessed for drought risk?
+        - Are flood-prone sites identified and protected or relocated as needed?
+        - Is there a documented adaptation or resilience plan?
+      training_points:
+        - How changing conditions can affect equipment and operations
+        - Using hazard data responsibly in planning
+        - Linking adaptation to everyday maintenance decisions
+    sources: [fema-nri, doe-ceser]
+    related: ["guidance:natural-hazard-preparedness", "safety:extreme-heat-and-wildfire-mitigation", "regulation:ferc-order-881", "material:hydropower-water"]
+    last_verified: 2026-12-19
+
+  - slug: crisis-communications
+    name: Crisis communications
+    module: resilience
+    category: Communication
+    summary: Planning how an energy organization communicates with employees, regulators, partners, media and the public during a crisis such as a major outage, cyber incident or accident.
+    details:
+      principles:
+        - One coordinated voice, with clear approval paths that work quickly
+        - Accuracy over speed when facts are uncertain, while still communicating early
+        - Regulatory and legal notification obligations are known in advance
+        - Communication channels have backups if primary systems are down
+      checklist:
+        - Is there a crisis communications plan with roles and approval paths?
+        - Are notification requirements for regulators and partners listed?
+        - Are holding statements prepared for likely scenarios?
+        - Can staff be reached if email and phone systems are unavailable?
+        - Are spokespeople trained?
+      training_points:
+        - Who may speak for the organization
+        - Handling media enquiries
+        - Internal communication during an incident
+    sources: [ready-business, nist-sp-800-61]
+    related: ["control:communications-planning", "control:incident-escalation", "guidance:public-communication-during-outages", "regulation:circia"]
+    last_verified: 2026-12-19
+
+  - slug: recovery-objectives
+    name: Recovery objectives
+    module: resilience
+    category: Recovery
+    summary: Setting and testing targets for how quickly critical functions and systems must be restored and how much data loss is tolerable, so that recovery investments match what matters most.
+    details:
+      principles:
+        - Objectives are derived from business impact analysis and safety needs
+        - Objectives for OT and IT systems are set together, since operations may depend on both
+        - Recovery capabilities are tested against the objectives
+        - Safe operational recovery takes priority over speed
+      checklist:
+        - Are recovery time and recovery point objectives defined for critical systems?
+        - Do backup and restoration capabilities meet those objectives?
+        - Are restorations tested, including from offline backups?
+        - Are recovery procedures for control systems verified with operations and engineering?
+        - Are gaps reported to leadership?
+      training_points:
+        - What recovery time and recovery point objectives mean
+        - Why restoration tests matter
+        - Safety checks before returning systems to service
+    sources: [iso-22301, nist-sp-800-61, cisa-stopransomware]
+    related: ["guidance:business-impact-analysis", "control:restoration-testing", "control:offline-backups", "control:safe-operational-recovery", "threat:ransomware"]
+    last_verified: 2026-12-19
+
+  - slug: interdependency-planning
+    name: Interdependency planning
+    module: resilience
+    category: Analysis
+    summary: Understanding and planning for the ways energy depends on, and supports, other sectors such as water, communications, transportation and finance, as well as the dependence between electricity and natural gas.
+    details:
+      principles:
+        - Energy both depends on and supports other critical infrastructure sectors
+        - Cascading effects across sectors are considered in planning and exercises
+        - Partners in dependent sectors share information and coordinate priorities
+        - Gas-electric interdependence deserves particular attention
+      checklist:
+        - Have dependencies on water, communications, transport and other services been mapped?
+        - Are critical customers in other sectors identified and engaged?
+        - Do exercises include cross-sector partners?
+        - Are telecommunications dependencies for operations and restoration understood?
+        - Are gas facilities that need electricity identified in load-shed planning?
+      training_points:
+        - How a failure in one sector can cascade to others
+        - Examples of energy interdependencies from past events
+        - Coordination with partners in other sectors
+    sources: [cisa-sectors, ferc-nerc-uri-report, doe-energy-sector-ssp]
+    related: ["incident:winter-storm-uri-2021", "incident:aliso-canyon-leak-2015", "guidance:fuel-diversity-and-security", "guidance:restoration-prioritization", "sector:water-and-wastewater", "sector:communications", "sector:transportation-systems"]
+    last_verified: 2026-12-19

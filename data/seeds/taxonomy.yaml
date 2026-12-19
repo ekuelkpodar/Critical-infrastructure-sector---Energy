@@ -1,0 +1,254 @@
+# NAICS 2022 industries used to describe the Energy Sector (CISA Sector 08).
+# Codes and titles follow the official "2-6 digit 2022 Codes" file published at https://www.census.gov/naics/ .
+# Descriptions and examples are editorial summaries, not the official NAICS definitions.
+# The Energy Sector spans several NAICS sectors (Utilities, Mining, Manufacturing, Transportation, Wholesale
+# Trade), so this file holds several separate roots. Intermediate codes that are not used elsewhere in the
+# atlas are omitted; a code whose parent is not listed here has parent null. Statistics for different
+# roots describe different programs and activities and must never be summed into one "energy" total.
+system: NAICS2022
+source: census-naics
+last_verified: 2026-12-19
+industries:
+  # ---- 2211 Electric power ------------------------------------------------------------------
+  - code: "2211"
+    title: Electric Power Generation, Transmission and Distribution
+    level: 4
+    parent: null
+    description: Establishments that generate electric power, operate the high-voltage transmission system that moves it in bulk, control the flow of power, or distribute it to end users. Together these make up the statistical core of the electricity subsector.
+    examples: [Power plants of every fuel type, Bulk transmission operation, Electric distribution utilities, Electric cooperatives and public power systems]
+  - code: "22111"
+    title: Electric Power Generation
+    level: 5
+    parent: "2211"
+    description: Establishments that operate facilities converting other forms of energy - falling water, fossil fuels, nuclear fission, sunlight, wind, geothermal heat or biomass - into electricity. The six-digit industries below separate generation by energy source.
+    examples: [Hydroelectric, Fossil fuel, Nuclear, Solar, Wind, Geothermal, Biomass and other generation]
+  - code: "221111"
+    title: Hydroelectric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate hydroelectric generating facilities, which use the energy of moving or falling water to turn turbines. Pumped storage hydropower is generally classified here as well.
+    examples: [Conventional dam-based hydropower, Run-of-river hydropower, Pumped storage hydropower]
+  - code: "221112"
+    title: Fossil Fuel Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate generating facilities that burn coal, natural gas, oil or other fossil fuels, typically in boilers, combustion turbines or reciprocating engines.
+    examples: [Coal-fired steam plants, Natural gas combined-cycle plants, Combustion turbine peaking plants, Oil-fired units]
+  - code: "221113"
+    title: Nuclear Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate nuclear generating facilities, in which heat from controlled nuclear fission produces steam to drive turbines.
+    examples: [Pressurized water reactor plants, Boiling water reactor plants]
+  - code: "221114"
+    title: Solar Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate solar generating facilities, either photovoltaic arrays that convert sunlight directly to electricity or solar thermal plants that use concentrated sunlight to make steam.
+    examples: [Utility-scale photovoltaic plants, Concentrating solar power plants]
+  - code: "221115"
+    title: Wind Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate wind turbines that convert the kinetic energy of wind into electricity, on land or offshore.
+    examples: [Onshore wind farms, Offshore wind farms]
+  - code: "221116"
+    title: Geothermal Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate generating facilities that use heat from within the earth, usually as steam or hot water produced from wells, to drive turbines.
+    examples: [Dry steam plants, Flash steam plants, Binary cycle plants]
+  - code: "221117"
+    title: Biomass Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that operate generating facilities fuelled by biomass such as wood and wood waste, agricultural residues, landfill gas or other organic material.
+    examples: [Wood-waste plants, Landfill gas generation, Agricultural residue plants]
+  - code: "221118"
+    title: Other Electric Power Generation
+    level: 6
+    parent: "22111"
+    description: Establishments that generate electricity using sources not covered by the other generation industries, such as tidal power or waste heat.
+    examples: [Tidal and wave power, Other unconventional generation]
+  - code: "22112"
+    title: Electric Power Transmission, Control, and Distribution
+    level: 5
+    parent: "2211"
+    description: Establishments that operate the high-voltage transmission network, control bulk power flows, or distribute electricity from the transmission system to customers.
+    examples: [Transmission owners and operators, Balancing and system control, Distribution utilities]
+  - code: "221121"
+    title: Electric Bulk Power Transmission and Control
+    level: 6
+    parent: "22112"
+    description: Establishments that operate electric power transmission systems and/or control (dispatch) the transfer of electricity from generators to distribution systems.
+    examples: [High-voltage transmission operation, Bulk power system control and dispatch, Independent transmission companies]
+  - code: "221122"
+    title: Electric Power Distribution
+    level: 6
+    parent: "22112"
+    description: Establishments that operate electric power distribution systems - the lower-voltage lines, substations and transformers that deliver power to homes and businesses - or that act as brokers or agents arranging electricity sales.
+    examples: [Investor-owned distribution utilities, Municipal utilities, Rural electric cooperatives, Electricity brokers and agents]
+
+  # ---- 2212 Natural gas distribution --------------------------------------------------------
+  - code: "2212"
+    title: Natural Gas Distribution
+    level: 4
+    parent: null
+    description: Establishments that operate the local networks of mains and service lines delivering natural gas to residential, commercial and industrial customers, and that broker or market gas.
+    examples: [Local gas distribution companies, Municipal gas systems, Natural gas marketers and brokers]
+  - code: "221210"
+    title: Natural Gas Distribution
+    level: 6
+    parent: "2212"
+    description: Establishments that distribute natural gas to end users through local distribution systems, or that act as brokers or agents for natural gas sales.
+    examples: [Local distribution companies, Gas marketers, Gas brokers]
+
+  # ---- 211 Oil and gas extraction -----------------------------------------------------------
+  - code: "211"
+    title: Oil and Gas Extraction
+    level: 3
+    parent: null
+    description: Establishments that operate or develop oil and gas field properties, extracting crude petroleum, natural gas and associated liquids from underground reservoirs, including initial field processing.
+    examples: [Onshore oil and gas production, Offshore production, Field processing of natural gas]
+  - code: "2111"
+    title: Oil and Gas Extraction
+    level: 4
+    parent: "211"
+    description: Establishments that produce crude petroleum and natural gas from wells, and that recover liquid hydrocarbons from natural gas in the field.
+    examples: [Crude oil production, Natural gas production, Natural gas liquids recovery]
+  - code: "211120"
+    title: Crude Petroleum Extraction
+    level: 6
+    parent: "2111"
+    description: Establishments that operate or develop oil field properties to produce crude petroleum, including from oil sands and oil shale.
+    examples: [Conventional oil production, Tight oil production, Enhanced oil recovery operations]
+  - code: "211130"
+    title: Natural Gas Extraction
+    level: 6
+    parent: "2111"
+    description: Establishments that operate or develop gas field properties to produce natural gas, and that recover natural gas liquids from field gas.
+    examples: [Natural gas production, Shale gas production, Natural gas liquids recovery in the field]
+
+  # ---- 2121 Coal mining ---------------------------------------------------------------------
+  - code: "2121"
+    title: Coal Mining
+    level: 4
+    parent: null
+    description: Establishments that mine bituminous coal, subbituminous coal, lignite and anthracite, by surface or underground methods, and that prepare coal for market.
+    examples: [Surface mines, Underground mines, Coal preparation plants]
+  - code: "21211"
+    title: Coal Mining
+    level: 5
+    parent: "2121"
+    description: Establishments engaged in coal mining and coal beneficiation, split at the six-digit level by mining method.
+    examples: [Surface coal mining, Underground coal mining]
+  - code: "212114"
+    title: Surface Coal Mining
+    level: 6
+    parent: "21211"
+    description: Establishments that mine coal by removing the overlying earth and rock, including strip and open-pit methods, and that may also clean and prepare the coal.
+    examples: [Strip mining, Area and contour mining, Coal preparation at surface operations]
+  - code: "212115"
+    title: Underground Coal Mining
+    level: 6
+    parent: "21211"
+    description: Establishments that mine coal from underground seams using methods such as longwall and room-and-pillar mining, and that may also clean and prepare the coal.
+    examples: [Longwall mining, Room-and-pillar mining, Coal preparation at underground operations]
+
+  # ---- 2131 Support activities (parent codes not listed) -----------------------------------
+  - code: "213111"
+    title: Drilling Oil and Gas Wells
+    level: 6
+    parent: null
+    description: Establishments that drill oil and gas wells for others on a contract or fee basis, including spudding in, drilling in, redrilling and directional drilling.
+    examples: [Contract drilling of oil and gas wells, Directional and horizontal drilling services]
+  - code: "213112"
+    title: Support Activities for Oil and Gas Operations
+    level: 6
+    parent: null
+    description: Establishments that perform support services for oil and gas field operations on a contract or fee basis, other than drilling itself.
+    examples: [Well servicing and workover, Well completion services, Cementing and casing, Field surveying, Hydraulic fracturing services]
+
+  # ---- 324 Petroleum and coal products ------------------------------------------------------
+  - code: "324"
+    title: Petroleum and Coal Products Manufacturing
+    level: 3
+    parent: null
+    description: Establishments that transform crude petroleum and coal into usable products. Petroleum refining is the dominant activity for the Energy Sector.
+    examples: [Petroleum refining, Asphalt products, Lubricating oils and greases]
+  - code: "3241"
+    title: Petroleum and Coal Products Manufacturing
+    level: 4
+    parent: "324"
+    description: Establishments that refine crude petroleum or make products from refined petroleum and coal.
+    examples: [Petroleum refineries, Asphalt paving and roofing materials, Petroleum lubricating oil and grease]
+  - code: "324110"
+    title: Petroleum Refineries
+    level: 6
+    parent: "3241"
+    description: Establishments that refine crude petroleum into finished fuels and other products through processes such as distillation, cracking, reforming and treating.
+    examples: [Gasoline, Diesel fuel and heating oil, Jet fuel, Liquefied petroleum gases, Residual fuel oil, Petrochemical feedstocks]
+
+  # ---- 486 Pipeline transportation ----------------------------------------------------------
+  - code: "486"
+    title: Pipeline Transportation
+    level: 3
+    parent: null
+    description: Establishments that transport products such as crude oil, natural gas and refined petroleum products by pipeline. Pipeline operators move most of the oil and gas that reaches refineries, power plants and distribution systems.
+    examples: [Crude oil pipelines, Natural gas transmission pipelines, Refined products pipelines]
+  - code: "4861"
+    title: Pipeline Transportation of Crude Oil
+    level: 4
+    parent: "486"
+    description: Establishments that transport crude oil by pipeline from production areas and import terminals to refineries and storage hubs.
+    examples: [Gathering-to-trunkline crude transport, Long-haul crude pipelines]
+  - code: "486110"
+    title: Pipeline Transportation of Crude Oil
+    level: 6
+    parent: "4861"
+    description: Establishments that operate pipelines transporting crude oil.
+    examples: [Crude oil trunklines, Crude oil gathering pipelines operated as transportation]
+  - code: "4862"
+    title: Pipeline Transportation of Natural Gas
+    level: 4
+    parent: "486"
+    description: Establishments that transport natural gas from processing plants to local distribution systems and large customers through high-pressure transmission pipelines.
+    examples: [Interstate gas transmission, Intrastate gas transmission]
+  - code: "486210"
+    title: Pipeline Transportation of Natural Gas
+    level: 6
+    parent: "4862"
+    description: Establishments that operate natural gas transmission pipelines, including the storage of natural gas that is incidental to transmission.
+    examples: [Gas transmission pipelines, Compression services, Storage incidental to transmission]
+  - code: "4869"
+    title: Other Pipeline Transportation
+    level: 4
+    parent: "486"
+    description: Establishments that transport products other than crude oil and natural gas by pipeline, chiefly refined petroleum products.
+    examples: [Refined products pipelines, Other product pipelines]
+  - code: "486910"
+    title: Pipeline Transportation of Refined Petroleum Products
+    level: 6
+    parent: "4869"
+    description: Establishments that transport refined petroleum products such as gasoline, diesel and jet fuel by pipeline.
+    examples: [Gasoline pipelines, Distillate pipelines, Jet fuel pipelines]
+  - code: "486990"
+    title: All Other Pipeline Transportation
+    level: 6
+    parent: "4869"
+    description: Establishments that transport products other than crude oil, natural gas and refined petroleum products by pipeline.
+    examples: [Natural gas liquids pipelines, Other product pipelines]
+
+  # ---- 42471 Petroleum bulk stations and terminals ------------------------------------------
+  - code: "42471"
+    title: Petroleum Bulk Stations and Terminals
+    level: 5
+    parent: null
+    description: Establishments with bulk liquid storage facilities that wholesale crude petroleum and petroleum products.
+    examples: [Bulk fuel terminals, Bulk plants, Marine petroleum terminals]
+  - code: "424710"
+    title: Petroleum Bulk Stations and Terminals
+    level: 6
+    parent: "42471"
+    description: Establishments with bulk liquid storage facilities engaged in the merchant wholesale distribution of crude petroleum and petroleum products, including liquefied petroleum gas.
+    examples: [Fuel terminals, Bulk stations, LPG bulk storage and wholesale]

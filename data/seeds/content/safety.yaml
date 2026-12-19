@@ -1,0 +1,362 @@
+table: safety_controls
+# Energy operational safety and reliability education topics (Sector 08). Educational only: this content does not
+# replace qualified engineers, safety professionals, system operators, emergency responders or compliance specialists,
+# and it summarises rather than reproduces regulations and standards.
+sources:
+  - {slug: nfpa-70e, name: "NFPA 70E Standard for Electrical Safety in the Workplace", publisher: "National Fire Protection Association", url: "https://www.nfpa.org", license: "Proprietary standard (summary only)", access_method: manual}
+  - {slug: nrc-safety-culture, name: "NRC Safety Culture", publisher: "US Nuclear Regulatory Commission", url: "https://www.nrc.gov/about-nrc/safety-culture.html", license: "US Government work", access_method: manual}
+items:
+  - slug: defense-in-depth
+    name: Defense in depth
+    category: Reliability
+    summary: Layering several independent safeguards so that no single failure, mistake or attack leads to a serious outage, release or injury.
+    details:
+      what_it_is: A design and operating philosophy used across the energy sector. Nuclear plants use successive physical barriers and independent safety systems; the grid uses planning margins, protection systems and operating limits; pipelines and plants combine control systems, alarms, safety instrumented systems and mechanical relief.
+      why_it_matters: Complex systems fail in unexpected ways. Independent layers mean that when one safeguard fails, another is still there.
+      key_elements:
+        - Independent safeguards that do not share a common failure cause
+        - Engineered protection that does not depend on software alone
+        - Operating limits and margins planned in advance
+        - Monitoring that shows when a layer is degraded
+      common_pitfalls:
+        - Counting layers that share the same power supply, network or people
+        - Letting degraded layers persist because others remain
+        - Assuming cyber events cannot defeat several layers at once
+      related_requirements:
+        - NRC defense-in-depth principles for reactor safety
+        - NERC transmission planning and protection standards
+        - IEC 61511 for safety instrumented systems in process facilities
+    sources: [nrc, nerc-standards, nist-sp-800-82r3]
+    related: ["safety:protection-and-control", "safety:nuclear-safety-culture", "control:safety-system-independence", "control:cyber-process-safety-coordination", "GUIDED_BY regulation:nrc-10-cfr-50", "GUIDED_BY regulation:nerc-reliability-standards"]
+    last_verified: 2026-12-19
+
+  - slug: process-safety-management
+    name: Process safety management
+    category: Process safety
+    summary: A management system for preventing fires, explosions and toxic releases at facilities such as refineries, gas processing plants and some generation sites that handle hazardous materials.
+    details:
+      what_it_is: A set of connected practices covering process knowledge, hazard analysis, operating procedures, training, mechanical integrity, management of change, incident investigation and emergency planning. In the United States, OSHA's process safety management standard (29 CFR 1910.119) applies to processes involving listed highly hazardous chemicals or large quantities of flammable liquids and gases, with specific exemptions.
+      why_it_matters: Major accidents at refineries and processing plants, such as the 2005 BP Texas City explosion investigated by the US Chemical Safety Board, show how several weaknesses can line up over time.
+      key_elements:
+        - Process safety information and process hazard analysis
+        - Operating procedures, training and contractor management
+        - Mechanical integrity and management of change
+        - Incident investigation, emergency planning and compliance audits
+      common_pitfalls:
+        - Measuring success only by personal-injury rates
+        - Letting recommendations from analyses go unresolved
+        - Treating the system as paperwork rather than a way of running the facility
+      related_requirements:
+        - OSHA 29 CFR 1910.119
+        - EPA Risk Management Program (40 CFR Part 68) where applicable
+    sources: [osha-psm, csb-bp-texas-city, csb-philadelphia]
+    related: ["GUIDED_BY regulation:osha-psm", "safety:management-of-change", "safety:incident-investigation", "facility:petroleum-refinery", "facility:natural-gas-processing-plant", "incident:bp-texas-city-2005", "incident:philadelphia-refinery-fire-2019"]
+    last_verified: 2026-12-19
+
+  - slug: electrical-safety-work-practices
+    name: Electrical safety work practices
+    category: Worker safety
+    summary: Rules and practices that protect line workers, substation technicians and plant electricians from electric shock, arc flash and falls when working on or near energised equipment.
+    details:
+      what_it_is: Requirements and practices for qualified workers, including training, hazard assessment, approach distances, de-energising and grounding, lockout/tagout, personal protective equipment and job briefings. OSHA 29 CFR 1910.269 covers electric power generation, transmission and distribution work, and NFPA 70E provides widely used guidance for electrical safety in the workplace.
+      why_it_matters: Electric power work carries serious hazards, and the consequences of a single error can be fatal.
+      key_elements:
+        - Qualified worker training and job briefings
+        - Minimum approach distances
+        - De-energising, testing and grounding before work
+        - Arc flash hazard assessment and protective equipment
+        - Lockout/tagout and switching procedures
+      common_pitfalls:
+        - Assuming equipment is de-energised without testing
+        - Skipping job briefings during storm restoration
+        - Inadequate coordination between control room switching and field crews
+      related_requirements:
+        - OSHA 29 CFR 1910.269
+        - NFPA 70E
+    sources: [osha-electric-power, nfpa-70e]
+    related: ["GUIDED_BY regulation:osha-1910-269", "control:approved-maintenance-procedures", "facility:transmission-substation", "facility:distribution-substation"]
+    last_verified: 2026-12-19
+
+  - slug: vegetation-management
+    name: Vegetation management
+    category: Reliability
+    summary: Keeping trees and other vegetation clear of power lines to prevent outages and wildfire ignitions.
+    details:
+      what_it_is: Planned inspection, trimming and removal of vegetation near transmission and distribution lines. NERC FAC-003 requires certain transmission owners to manage vegetation to prevent encroachment into minimum clearance distances.
+      why_it_matters: Tree contact with transmission lines was a factor in the 2003 Northeast blackout, according to the US-Canada task force report, and vegetation contact can ignite wildfires.
+      key_elements:
+        - Regular patrols and inspections
+        - Clearance targets based on line voltage and growth
+        - Risk-based prioritisation including fire-prone areas
+        - Records of work performed
+      common_pitfalls:
+        - Deferring work for budget reasons
+        - Ignoring trees outside the right-of-way that could fall into lines
+        - Poor records making compliance difficult
+      related_requirements:
+        - NERC FAC-003 (transmission vegetation management)
+        - State utility commission requirements for distribution
+    sources: [nerc-standards, blackout-2003-report]
+    related: ["safety:extreme-heat-and-wildfire-mitigation", "incident:northeast-blackout-2003", "GUIDED_BY regulation:nerc-reliability-standards"]
+    last_verified: 2026-12-19
+
+  - slug: cold-weather-preparedness
+    name: Cold weather preparedness
+    category: Reliability
+    summary: Preparing generation, fuel supply and grid equipment to operate during extreme cold.
+    details:
+      what_it_is: Measures including freeze protection, winterisation, fuel supply arrangements and operating plans for extreme cold. Following Winter Storm Uri in 2021, FERC and NERC recommended changes, and NERC adopted cold weather requirements for generators.
+      why_it_matters: Extreme cold can cause generators to fail and fuel supplies to drop at the same time as demand rises, as the FERC-NERC report on Winter Storm Uri documented.
+      key_elements:
+        - Freeze protection for critical equipment
+        - Plans for fuel supply under cold conditions
+        - Operating temperature data shared with system operators
+        - Coordination between electricity and natural gas systems
+      common_pitfalls:
+        - Assuming past mild winters reflect future risk
+        - Not testing freeze protection before the season
+      related_requirements:
+        - NERC EOP-012 (extreme cold weather)
+        - Regional and state requirements
+    sources: [ferc-nerc-uri-report, nerc-standards]
+    related: ["incident:winter-storm-uri-2021", "guidance:natural-hazard-preparedness", "GUIDED_BY regulation:nerc-reliability-standards"]
+    last_verified: 2026-12-19
+
+  - slug: extreme-heat-and-wildfire-mitigation
+    name: Extreme heat and wildfire mitigation
+    category: Reliability
+    summary: Reducing the risk that energy infrastructure starts wildfires, and maintaining reliability during heat waves.
+    details:
+      what_it_is: Measures including wildfire mitigation plans, equipment hardening, situational awareness, and in some areas public safety power shutoffs. Heat preparedness covers equipment ratings, demand forecasting and coordination with operators.
+      why_it_matters: Heat waves stress grid equipment and raise demand, and wildfire risk affects both safety and reliability.
+      key_elements:
+        - Risk mapping and situational awareness
+        - Equipment hardening and protection settings for fire conditions
+        - Public communication and coordination
+      common_pitfalls:
+        - Not accounting for changing climate conditions
+        - Insufficient communication with affected communities
+      related_requirements:
+        - State wildfire mitigation plan requirements where applicable
+        - NERC reliability assessments
+    sources: [nerc-reliability-assessments, doe-ceser]
+    related: ["safety:vegetation-management", "guidance:climate-adaptation", "guidance:natural-hazard-preparedness"]
+    last_verified: 2026-12-19
+
+  - slug: protection-and-control
+    name: Protection and control
+    category: Reliability
+    summary: Protective relays and control systems that detect faults and isolate them quickly so equipment is protected and outages do not spread.
+    details:
+      what_it_is: Protection systems include relays, communications, voltage and current sensing, station batteries and breakers. NERC PRC standards address protection system maintenance, coordination and analysis of misoperations.
+      why_it_matters: Correctly set and maintained protection prevents equipment damage and helps stop cascading outages; misoperations were a factor in major blackouts.
+      key_elements:
+        - Coordinated protection settings
+        - Maintenance and testing programmes
+        - Misoperation analysis and correction
+        - Secure engineering access to relays
+      common_pitfalls:
+        - Settings errors after changes
+        - Deferred maintenance
+        - Inadequate coordination between neighbouring systems
+      related_requirements:
+        - NERC PRC standards
+        - NERC CIP standards for relays within applicable BES Cyber Systems
+    sources: [nerc-standards, ferc-nerc-2011-southwest]
+    related: ["control:protection-system-integrity", "technology:protective-relays", "incident:southwest-blackout-2011", "GUIDED_BY regulation:nerc-reliability-standards"]
+    last_verified: 2026-12-19
+
+  - slug: system-restoration-and-black-start
+    name: System restoration and black start
+    category: Reliability
+    summary: Plans and resources to restart the power system after a widespread blackout, starting from generators that can start without external power.
+    details:
+      what_it_is: Black start resources can start without power from the grid and energise transmission paths to restart other generators. NERC EOP-005 requires transmission operators to have restoration plans from black start resources and to train and test.
+      why_it_matters: After a widespread outage, a well-practised restoration plan shortens the time customers are without power.
+      key_elements:
+        - Identified black start resources and cranking paths
+        - Restoration plans coordinated with neighbours
+        - Testing of black start capability
+        - Operator training and drills
+      common_pitfalls:
+        - Black start resources dependent on fuel or communications that may fail
+        - Plans not updated after system changes
+      related_requirements:
+        - NERC EOP-005 and EOP-006
+    sources: [nerc-standards, blackout-2003-report]
+    related: ["control:safe-operational-recovery", "control:recovery-exercises", "guidance:restoration-prioritization", "GUIDED_BY regulation:nerc-reliability-standards"]
+    last_verified: 2026-12-19
+
+  - slug: pipeline-integrity-management
+    name: Pipeline integrity management
+    category: Pipeline safety
+    summary: A systematic programme for finding and fixing threats to pipeline integrity, such as corrosion and cracking, especially in areas where a failure could harm people or the environment.
+    details:
+      what_it_is: PHMSA regulations require integrity management programmes for hazardous liquid pipelines in high consequence areas and for gas transmission pipelines in high consequence areas, including identification of threats, assessments, repairs and preventive measures.
+      why_it_matters: Pipeline failures can cause fires, explosions and environmental damage; the 2010 San Bruno explosion, investigated by the NTSB, led to significant changes.
+      key_elements:
+        - Identification of high consequence areas
+        - Threat identification and risk assessment
+        - Inspection methods such as in-line inspection and pressure testing
+        - Repairs and preventive measures
+        - Accurate records
+      common_pitfalls:
+        - Incomplete records of pipe properties
+        - Inspection methods unsuitable for the threat
+      related_requirements:
+        - 49 CFR Part 192 Subpart O (gas transmission integrity management)
+        - 49 CFR 195.452 (hazardous liquid integrity management)
+    sources: [phmsa, ntsb-san-bruno]
+    related: ["incident:san-bruno-pipeline-2010", "facility:oil-pipeline-system", "GUIDED_BY regulation:phmsa-pipeline-safety-regulations"]
+    last_verified: 2026-12-19
+
+  - slug: control-room-management
+    name: Control room management
+    category: Pipeline safety
+    summary: Practices that help pipeline and grid control room operators work safely, including clear roles, good alarm management, fatigue management and training.
+    details:
+      what_it_is: PHMSA control room management rules (49 CFR 192.631 and 195.446) require pipeline operators to define controller roles, provide adequate information, manage fatigue and alarms, and train controllers. Grid control rooms follow NERC requirements for operator training and certification.
+      why_it_matters: Controllers depend on accurate information and must respond correctly under pressure.
+      key_elements:
+        - Defined roles and responsibilities
+        - Alarm management
+        - Fatigue mitigation
+        - Training and change management for control room changes
+      common_pitfalls:
+        - Alarm floods
+        - Inadequate handover between shifts
+      related_requirements:
+        - 49 CFR 192.631 and 195.446
+        - NERC PER standards
+    sources: [phmsa, nerc-standards]
+    related: ["control:human-oversight", "control:manual-operations-readiness", "GUIDED_BY regulation:phmsa-control-room-management"]
+    last_verified: 2026-12-19
+
+  - slug: damage-prevention
+    name: Damage prevention
+    category: Pipeline safety
+    summary: Preventing excavation and construction damage to buried pipelines, gas mains and underground cables through one-call notification, accurate locating and safe digging.
+    details:
+      what_it_is: A shared responsibility among excavators, facility operators, locators and states. Anyone planning to dig contacts the 811 one-call system so that operators can mark the approximate location of buried lines before work begins. PHMSA sets minimum standards for state damage prevention enforcement programmes (49 CFR Part 198) and federal requirements for excavators near pipelines where a state programme is found inadequate (49 CFR Part 196).
+      why_it_matters: Excavation damage is a recognised cause of pipeline and distribution incidents and can lead to gas leaks, fires, explosions and service outages. Most such damage is preventable with notification and careful digging.
+      key_elements:
+        - Calling 811 before any digging, every time
+        - Accurate, timely locating and marking by operators
+        - Careful hand-digging or vacuum excavation within the tolerance zone
+        - Reporting of any contact or damage, even if it appears minor
+        - State enforcement and public awareness programmes
+      common_pitfalls:
+        - Digging without notification or before marks are complete
+        - Inaccurate or outdated maps and records of buried facilities
+        - Failing to report minor scrapes that can later grow into leaks
+        - Poor communication between excavators and operators on large projects
+      related_requirements:
+        - 49 CFR Part 196 (protection of underground pipelines from excavation activity)
+        - 49 CFR Part 198 (state damage prevention programmes)
+        - Operator public awareness requirements under 49 CFR Parts 192 and 195
+        - State one-call laws
+    sources: [phmsa]
+    related: ["safety:pipeline-integrity-management", "safety:emergency-planning", "facility:oil-pipeline-system", "GUIDED_BY regulation:phmsa-pipeline-safety-regulations"]
+    last_verified: 2026-12-19
+
+  - slug: management-of-change
+    name: Management of change
+    category: Process safety
+    summary: Reviewing changes to equipment, procedures, software, settings and organisation for their safety and reliability effects before they are made.
+    details:
+      what_it_is: A formal process for identifying proposed changes, analysing the hazards they could introduce, obtaining approval from qualified people, and updating drawings, procedures and training before the change takes effect. It is an element of OSHA process safety management for covered processes, appears in PHMSA control room management rules for changes affecting controllers, and is good practice for protection settings, control system logic and staffing changes across the sector.
+      why_it_matters: Many serious incidents trace back to changes whose consequences were not recognised. The NTSB investigation of the 2018 Merrimack Valley natural gas explosions found that a gas main replacement project did not account for regulator sensing lines, leading to over-pressurisation of a low-pressure distribution system.
+      key_elements:
+        - A clear definition of what counts as a change, including temporary and emergency changes
+        - Hazard review by people with operations, engineering and safety knowledge
+        - Approval before implementation, with conditions recorded
+        - Updated records, procedures and training
+        - Pre-startup checks before returning equipment to service
+      common_pitfalls:
+        - Missing temporary, like-for-like or software changes
+        - Not reviewing organisational and staffing changes
+        - Incomplete records that leave later workers unaware of earlier changes
+        - Treating security changes to control systems as outside the process
+      related_requirements:
+        - OSHA 29 CFR 1910.119 management of change element
+        - PHMSA control room management (49 CFR 192.631 and 195.446)
+        - NERC CIP-010 configuration change management for applicable cyber systems
+    sources: [osha-psm, ntsb-merrimack, phmsa]
+    related: ["control:engineering-change-management", "safety:process-safety-management", "safety:control-room-management", "incident:merrimack-valley-gas-2018", "GUIDED_BY regulation:osha-psm", "GUIDED_BY regulation:phmsa-control-room-management"]
+    last_verified: 2026-12-19
+
+  - slug: nuclear-safety-culture
+    name: Nuclear safety culture
+    category: Nuclear safety
+    summary: The shared values and behaviours, from leadership to every worker, that put nuclear safety ahead of competing goals such as schedule and cost.
+    details:
+      what_it_is: The NRC's Safety Culture Policy Statement sets the expectation that individuals and organisations performing regulated activities establish and maintain a positive safety culture, and it describes traits such as leadership safety values and actions, problem identification and resolution, personal accountability, work processes, continuous learning, an environment for raising concerns, effective safety communication, respect in the workplace and a questioning attitude. The IAEA promotes similar principles internationally.
+      why_it_matters: Investigations of the 1979 Three Mile Island accident highlighted weaknesses in training, operator interfaces and organisational learning, and led to major changes in reactor oversight and in how the industry shares operating experience. Safety culture weaknesses tend to show up first as small, tolerated deviations.
+      key_elements:
+        - Visible leadership commitment to safety over production
+        - A work environment where anyone can raise concerns without fear of retaliation
+        - A questioning attitude toward unexpected conditions
+        - Rigorous problem identification and corrective action
+        - Learning from internal and industry operating experience
+      common_pitfalls:
+        - Production or schedule pressure overriding conservative decisions
+        - Normalising small deviations from procedures
+        - Treating safety culture as a survey score rather than daily behaviour
+      related_requirements:
+        - NRC Safety Culture Policy Statement
+        - 10 CFR Part 50 (domestic licensing of production and utilization facilities), including quality assurance criteria
+        - IAEA safety standards on leadership and management for safety
+    sources: [nrc-safety-culture, nrc-backgrounder-tmi, iaea]
+    related: ["safety:defense-in-depth", "safety:incident-investigation", "incident:three-mile-island-1979", "facility:nuclear-power-plant", "GUIDED_BY regulation:nrc-10-cfr-50"]
+    last_verified: 2026-12-19
+
+  - slug: incident-investigation
+    name: Incident investigation
+    category: Learning
+    summary: Investigating incidents, near misses and disturbances to understand underlying causes and prevent them from happening again.
+    details:
+      what_it_is: A structured process that preserves information, reconstructs what happened, identifies immediate and underlying causes, and produces corrective actions tracked to completion. Inside companies it covers worker injuries, process safety events, protection misoperations and grid disturbances. Public investigations by the NTSB, the US Chemical Safety Board and joint FERC-NERC teams provide independent lessons for the whole sector.
+      why_it_matters: Major events such as the 2003 Northeast blackout, the 2010 San Bruno pipeline explosion and the 2005 BP Texas City refinery explosion produced findings that reshaped standards and practice. Near misses offer the same lessons at lower cost.
+      key_elements:
+        - Prompt reporting of incidents and near misses in a just culture
+        - Preservation of physical evidence, data and logs, including control system records
+        - Analysis of organisational and technical causes, not only individual actions
+        - Corrective actions with owners and due dates, verified when closed
+        - Sharing of lessons across sites and with industry
+      common_pitfalls:
+        - Stopping at human error as the cause
+        - Corrective actions that are never verified
+        - Not considering whether a cyber event could have contributed to an unexplained malfunction
+      related_requirements:
+        - OSHA 29 CFR 1910.119 incident investigation element where it applies
+        - NERC event analysis and protection misoperation reporting
+        - Pipeline incident reporting to PHMSA under 49 CFR Parts 191 and 195
+    sources: [ntsb, csb-bp-texas-city, nerc, blackout-2003-report]
+    related: ["safety:process-safety-management", "safety:nuclear-safety-culture", "incident:bp-texas-city-2005", "incident:northeast-blackout-2003", "incident:san-bruno-pipeline-2010"]
+    last_verified: 2026-12-19
+
+  - slug: emergency-planning
+    name: Emergency planning
+    category: Emergency preparedness
+    summary: Preparing to protect workers, the public and the system when emergencies occur, from a gas leak or plant fire to a widespread outage, and coordinating with responders and government partners.
+    details:
+      what_it_is: Written emergency plans, trained responders, equipment and agreements that define how an organisation responds to fires, releases, severe weather, physical attacks and loss of supply. Requirements vary by asset type, including OSHA emergency action plans, PHMSA emergency plans for pipeline operators, NRC emergency preparedness for nuclear plants and NERC emergency operations standards for the grid. Federal energy emergency coordination is organised under Emergency Support Function 12, led by DOE.
+      why_it_matters: The first hours of an emergency determine how much harm results. Practised plans and established relationships with fire services, emergency management and mutual assistance partners make response faster and safer.
+      key_elements:
+        - Hazard-specific response procedures
+        - Liaison with local fire, police and emergency management before incidents
+        - Drills and exercises with lessons tracked to completion
+        - Mutual assistance agreements for restoration
+        - Public warning and communication arrangements
+      common_pitfalls:
+        - Plans that are never exercised with outside responders
+        - Contact lists that are out of date
+        - Assuming normal communications will be available
+      related_requirements:
+        - OSHA emergency action plan requirements (29 CFR 1910.38)
+        - PHMSA emergency plans (49 CFR 192.615 and 195.402)
+        - NRC emergency preparedness requirements for nuclear plants
+        - NERC EOP standards
+    sources: [fema-preparedness, fema-esf12, phmsa, nerc-standards]
+    related: ["guidance:emergency-response-planning", "guidance:drills-and-exercises", "guidance:mutual-assistance", "guidance:esf-12-coordination", "control:incident-response-plans"]
+    last_verified: 2026-12-19
