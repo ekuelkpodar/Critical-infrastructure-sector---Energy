@@ -25,6 +25,7 @@ FORBIDDEN_PUBLIC_FIELDS = frozenset({
     "facility_name", "facility_id", "trifd", "frs_id", "chemical_inventory", "inventory_quantity",
     "storage_quantity", "security_posture", "vulnerability", "vulnerabilities", "network_diagram",
     "ip_address", "credentials", "password", "password_hash", "assessment_responses",
+    "plant_id", "plant_name", "plant_code", "generator_id", "unit_name", "substation_name", "line_route",
 })
 
 

@@ -1,25 +1,28 @@
 # Implementation plan and status
 
-Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked**. Last updated 2026-12-15.
+Source of truth for what is **done and tested**, **done but not fully tested**, **pending** and **blocked** in the Energy Intelligence Atlas (Sector 08 of 16). Last updated 2026-12-19.
 
 Legend: ✅ implemented and covered by automated tests · 🟡 implemented, checked by hand or only partly tested · ⬜ not implemented · ⛔ blocked on something external.
 
-## Verification performed (2026-12-15)
+## Scope and specification
+
+The Energy Atlas re-bases the Applied Insight Chemical Intelligence Atlas (Sector 01) onto the U.S. Energy Sector, keeping its architecture, design system, rules and platform shape. The build request referred to a specification file, `Energy-Atlas-Claude-Code.md`; that file was **not found** in this repository, the Chemical Atlas repository or the connected workspaces, so scope was taken from the request itself: electricity, petroleum, natural gas, renewable energy, nuclear electricity generation, energy storage, national statistics, geographic visualization, energy economics, interactive energy flow diagrams, knowledge graphs, defensive cybersecurity, regulatory intelligence, a simulation laboratory and a learning academy, with compatibility for a future unified 16-sector platform. Items the missing specification may have required beyond that are unknown.
+
+## Verification performed (2026-12-19)
 
 | Check | Result |
 |---|---|
-| `uv run pytest tests/api` on SQLite | 68 passed |
-| Same suite on PostgreSQL 14 (`ATLAS_TEST_DATABASE_URL`) | 68 passed. This run found and fixed a column-width bug that SQLite does not enforce |
+| `uv run pytest tests/api` on SQLite | 83 passed |
+| Same suite on PostgreSQL 16 (`ATLAS_TEST_DATABASE_URL`) | 83 passed |
 | `pnpm test:web` (Vitest) | 12 passed |
-| `pnpm test:e2e` (Playwright, system Chrome) | 84 passed: 50 routes render without errors; 9 user flows; axe WCAG 2.2 AA scan of 8 pages in light and dark themes with no serious or critical violations; 8 mobile-viewport layout checks and the mobile navigation drawer |
+| `pnpm test:e2e` (Playwright, Chromium against a production build) | 92 passed: every route renders without errors; 9 user flows (overview provenance, search, energy flow year change, atlas selection, simulation, academy quiz, guest assessment, assistant, account lifecycle); axe WCAG 2.2 AA scan in light and dark themes; mobile layout checks and the navigation drawer |
 | `pnpm typecheck`, `uv run ruff check .` | clean |
-| `next build` with the API unreachable | succeeds |
-| `atlas seed` | 0 warnings (no dangling references) |
-| GitHub Actions CI on a clean Ubuntu runner | All jobs pass (API on SQLite and PostgreSQL 17, web, end-to-end with Chromium). The first run exposed a fresh-clone build failure, since fixed |
-| Manual browser review | Desktop, light and dark themes, most modules |
-| Chart palette validator (dataviz) | Passes for both themes; light theme has a contrast warning for four hues, mitigated by labels and a table view on every chart |
+| `next build` (production) | succeeds |
+| `atlas seed` on a fresh database | 0 warnings (no dangling references); 53,424 observations, 0 rejected rows |
+| Source URL check (HTTP, 2026-12-19) | 158 registry sources and 53 organisation websites requested. 94 sources and 34 websites answered 200 (including 4 corrected during the check); 3 dead URLs were replaced. 62 sources and 19 websites (cisa.gov, ferc.gov, congress.gov, osha.gov, fema.gov, bls.gov, census.gov, iso.org and others) refused automated requests from the check environment with bot-protection pages (Akamai "Access Denied", Cloudflare challenge) and are **unverified, not known broken**. The OE-417 page did not respond; its URL was confirmed by search. All seven ingestion endpoints were fetched successfully |
+| Manual review | Overview, energy flow, electricity subsector, atlas and other pages viewed as screenshots in both themes |
 
-Not verified: Docker images and `docker compose up` (no Docker daemon in the authoring environment); Firefox and Safari; screen-reader testing with real assistive technology; the generative assistant path (no API key was configured — only the retrieval path is tested); load or performance testing.
+Not verified: Docker images and `docker compose up` (no Docker daemon in the build environment); GitHub Actions CI on this branch (no pull request was opened); Firefox and Safari; screen readers; the generative assistant path (no API key configured); load testing; subject-matter or legal review of the content.
 
 ## Phase 1 — Foundation
 
@@ -28,62 +31,63 @@ Not verified: Docker images and `docker compose up` (no Docker daemon in the aut
 | Monorepo (uv + pnpm workspaces), settings, CLI | ✅ |
 | Schema: 49 tables + 4 views, Alembic migration, SQLite and PostgreSQL | ✅ |
 | Publication workflow, classifications, roles | ✅ |
-| Disclosure layer (geography limit, entity allow-list, minimum cell size, field deny-list) | ✅ |
-| Source registry (76 sources, 10 datasets) and seed loader | ✅ |
-| Design system, app shell, 7 groups / 36 modules, breadcrumbs, command palette, light/dark, guided tour | ✅ (tour: 🟡 manual only) |
-| CI workflow (GitHub Actions: lint, API tests on SQLite and PostgreSQL 17, typecheck, unit tests, build, end-to-end) | ✅ passing on pull request #1 |
+| Disclosure layer (geography limit, entity allow-list, minimum cell size, field deny-list including plant and unit identifiers) | ✅ |
+| Sector registry (16 sectors), Energy `SectorConfig` (Sector 08, default), data-driven sector profile (`sector.yaml`) | ✅ |
+| Source registry (158 sources, 7 datasets, 43 metrics) and seed loader | ✅ |
+| Design system, app shell, 8 groups / 38 modules, breadcrumbs, command palette, light/dark, guided tour | ✅ (tour: 🟡 manual only) |
+| CI workflow (lint, API tests on SQLite and PostgreSQL, typecheck, unit tests, build, end-to-end) | 🟡 carried over from the Chemical Atlas, where it passed; **not run** for this branch |
 | Docker Compose, Dockerfiles | 🟡 written, **not run** |
 
-## Phase 2 — Core intelligence
+## Phase 2 — National statistics, geography and economics
 
 | Item | Status |
 |---|---|
-| National overview: 18 KPIs with definition, value, unit, period, scope, source, verification date, methodology, limitations; 5 indicators shown as unavailable | ✅ |
-| Industry taxonomy (55 NAICS categories) with statistics and state data; 11 ecosystem categories with NAICS crosswalk | ✅ |
-| Chemical encyclopedia: 54 chemicals, 21 families, identifiers; PubChem properties and 3D/2D structures for 49 | ✅ (3D viewer 🟡 manual) |
-| Fertilizer module (FAOSTAT 1961–2024 by nutrient) and five other segment pages | ✅ |
-| Facility types (14, generic), organisations (69), raw materials (16) | ✅ |
-| Statistics / trade / economy explorers, CSV export with provenance | ✅ |
-| Environmental intelligence (EPA TRI state and national aggregates, 2019–2023) | ✅ |
-| Geographic atlas: state choropleth, change layer, ranking, region panel, accessible table | ✅ |
-| **Trade values (Census international trade)** | ⛔ adapter written and unit-parsed, **not run**: needs `ATLAS_CENSUS_API_KEY`. Trade page currently shows FAOSTAT fertilizer trade only and says so |
-| Firms, value added, capital expenditure (Economic Census / ASM tables) | ⬜ shown as "not available" |
-| CDR production volumes | ⬜ only cycle-level counts of chemicals reported are loaded |
-| BEA input-output tables, USGS minerals, USDA, EIA, SEC, UN Comtrade, OECD | ⬜ registered as sources where cited in content; no ingestion |
-| Atlas layers: research ecosystems, transport and trade, agricultural demand, sustainability | ⬜ listed in the UI as planned |
+| EIA Monthly Energy Review adapter (24 tables, keyless CSV): annual 1949–2025, recent monthly to 2026-10 | ✅ |
+| EIA SEDS adapter (keyless complete file): states, DC and U.S., 2005–2024 | ✅ |
+| EIA-860M adapter: operating/planned capacity and plants by state × technology, battery energy, plants aggregated in memory, cells under 3 plants suppressed | ✅ |
+| NRC reactor status adapter: national daily units reported, mean power, units at 0 % | ✅ |
+| Census CBP (25 energy NAICS codes, 2017–2023) and BLS (PPI and CES energy series) | ✅ |
+| National overview: 22 KPIs in 5 groups with definition, value, unit, period, scope, source, verification date, methodology, limitations; 5 indicators shown as not available | ✅ |
+| Eight subsector pages with data panels (electricity, petroleum, natural gas, renewables, nuclear, storage, coal; hydrogen says no data is loaded) | ✅ (rendered by e2e; chart content 🟡 manual) |
+| Statistics explorer with frequency selector (annual and monthly never mixed), trade, economy and environment pages, CSV export with provenance | ✅ |
+| Geographic atlas: 14 state layers (production, consumption, per-capita, prices, expenditures, intensity, capacity, plants, battery energy, establishments, employment, payroll) plus a change layer; ranking, region panel, accessible table | ✅ |
+| Energy trade in dollars (Census trade) | ⬜ Btu trade from the MER is shown; dollar values are listed as not available |
+| Reliability indices (EIA-861 SAIDI/SAIFI), OE-417 disturbance events, EIA-930 hourly grid data, interconnection queues (LBNL) | ⬜ listed as not available; sources registered |
+| EIA Open Data API v2, EIA STEO forecasts | ⬜ not used: v2 needs a key, and forecasts are not observations |
 
-## Phase 3 — Relationships
-
-| Item | Status |
-|---|---|
-| Knowledge graph (546 nodes, 2,625 edges) with per-edge source, evidence, confidence, review date; filters, search, neighbourhoods, guided paths, list view, JSON export | ✅ |
-| Supply chain: 32 categories, 63 links with evidence status, 8 resilience strategies, Sankey | ✅ |
-| Cross-sector explorer for all 16 sectors | ✅ |
-| Quantified flows (link widths from input-output data) | ⬜ widths are uniform and labelled as such |
-
-## Phase 4 — Security, safety and resilience
+## Phase 3 — Energy flows and relationships
 
 | Item | Status |
 |---|---|
-| Industrial technology (29 technologies, IT/OT/safety layers), cyber threat categories (13), control library (49 controls across the six CSF 2.0 functions) | ✅ |
-| Physical security, emergency preparedness, resilience guidance (38 topics) | ✅ |
-| Process safety (15 topics; Swiss-cheese, bow-tie, protection-layer and hierarchy-of-controls diagrams) | ✅ |
-| Incident library (12 case studies, 36 lessons with evidence status) | ✅ |
-| Regulatory library (20 documents, 52 version entries, legal status + verification date; CFATS recorded as lapsed) | ✅ |
-| Private maturity self-assessment (13 domains, 52 practices, radar, roadmap, print, guest and saved modes) | ✅ |
-| PDF generation on the server | ⬜ reports use the browser's print-to-PDF with a print stylesheet |
+| Energy flow explorer: Sankey from MER tables 2.2–2.6, year in the URL, detail threshold, sector totals table, method note, missing series listed; years offered only when all core series exist | ✅ |
+| Knowledge graph (560 nodes, 3,850 edges) with per-edge source, evidence, confidence, review date; filters, search, neighbourhoods, 5 guided paths, list view, JSON export | ✅ |
+| Supply chain: 31 categories, 54 links with evidence status, 9 resilience strategies, Sankey | ✅ |
+| Cross-sector explorer for all 16 sectors (inbound and outbound dependencies) | ✅ |
+| Quantified supply-chain flows | ⬜ link widths are uniform and labelled as such (the energy flow Sankey is the quantified view) |
 
-Content in this phase is original educational summary text citing public sources. It has **not** been reviewed by subject-matter experts or counsel; that review is a prerequisite for relying on it.
-
-## Phase 5 — Research, simulation and learning
+## Phase 4 — Security, reliability and regulation
 
 | Item | Status |
 |---|---|
-| Simulation lab: Monte Carlo supply interruption, system-dynamics inventory, network redundancy, discrete-event recovery; seeds, uncertainty bands, playback, scenario comparison, sensitivity, CSV/JSON export | ✅ |
-| Agent-based modelling, forecasting, optimisation | ⬜ listed as planned in the UI |
-| Research index (106 OpenAlex records in 8 themes) | ✅; 🟡 relevance — queries are topical and citation-ranked, so some results are only loosely related |
-| Learning academy: 24 courses, 57 lessons, 116 quiz questions, server-checked quizzes, browser-stored progress | ✅ |
-| Server-side sync of bookmarks and progress for signed-in users | ⬜ (tables exist, unused) |
+| Operational technology (35 entries incl. SCADA, EMS, DER, BESS, protection relays; 9 emerging), 16 threat categories, 58 defensive controls across the six NIST CSF 2.0 functions | ✅ |
+| Physical security, emergency preparedness and resilience guidance | ✅ |
+| Reliability and safety (15 topics; defense-in-depth, barrier and bow-tie diagrams) | ✅ |
+| Incident library (16 case studies, 49 lessons with evidence status) | ✅ |
+| Regulatory library (31 documents, 64 version entries, legal status + verification date 2026-12-19; NERC CIP, FERC orders, TSA pipeline directives, NRC rules, CIRCIA, PHMSA, IRA/OBBBA credits) | ✅ (status text 🟡 needs re-verification as rules change) |
+| Private maturity self-assessment (12 C2M2-themed domains, 49 practices, radar, roadmap, print, guest and saved modes) | ✅ |
+| Assistant screening for energy attack, targeting and blackout-causing requests | ✅ |
+| PDF generation on the server | ⬜ reports use the browser's print-to-PDF |
+
+Content in this phase is original educational summary text citing public sources, drafted for this build. It has **not** been reviewed by subject-matter experts or counsel; that review is a prerequisite for relying on it.
+
+## Phase 5 — Simulation, research and learning
+
+| Item | Status |
+|---|---|
+| Simulation lab, seven synthetic models: fuel interruption (Monte Carlo), terminal inventory (system dynamics), delivery-network redundancy (network), restoration backlog (discrete-event), resource adequacy through a cold snap (Monte Carlo), frequency response after a generator trip (system dynamics), battery storage and the evening peak (deterministic dispatch); seeds, bands, sensitivity over defensive levers, CSV/JSON export | ✅ |
+| Agent-based modelling, power-flow or production-cost models, forecasting | ⬜ listed as planned in the UI |
+| Research index (123 OpenAlex records) | ✅; 🟡 relevance — topical, citation-ranked queries |
+| Learning academy: 20 courses, 79 lessons, 100 quiz questions, server-checked quizzes, browser-stored progress | ✅ |
 | Assistant: retrieval mode with citations and request screening | ✅ |
 | Assistant: generated answers via the Anthropic API | 🟡 implemented, **never exercised** (no key) |
 | Semantic (embedding) search | ⬜ TF-IDF only |
@@ -95,53 +99,37 @@ Content in this phase is original educational summary text citing public sources
 | Accounts, sessions, CSRF, roles, rate limiting, audit log, account deletion | ✅ |
 | Review queue and publication (CLI and `/admin`), user role management | ✅ |
 | Share links with URL state, citations, print briefs, chart SVG/PNG/CSV, public collections restricted to public routes | ✅ (chart image export 🟡 manual) |
-| Project page on GitHub Pages (`docs/index.html`): static overview and screenshots | 🟡 static page only — the application itself needs the API and a database, so there is **no hosted live demo** |
-| Open Graph metadata | 🟡 title and description only; no generated preview images |
-| Password reset, e-mail verification, MFA | ⬜ |
-| Shared rate-limit store, background job runner | ⬜ |
-| OpenAPI → TypeScript generation | ⛔ `openapi.json` is exported, but `openapi-typescript` does not run under TypeScript 7; hand-written types in `packages/types` are used |
+| Project page (`docs/index.html`): static overview and screenshots | 🟡 static page; no hosted live demo |
+| Password reset, e-mail verification, MFA; shared rate-limit store; background job runner | ⬜ |
 
-## Acceptance criteria
+## Compatibility with the future platform
 
-Grouped and paraphrased from the 22 criteria in the project brief; check the brief for exact wording.
-
-| # | Criterion | Status |
+| Target | What is in place | Status |
 |---|---|---|
-| 1 | Runs locally from documented commands | ✅ |
-| 2 | Real frontend connected to a real API and database | ✅ |
-| 3 | Navigation covers all modules; no dead links or buttons | ✅ (unit test checks every nav entry has a route; e2e renders each) |
-| 4 | KPIs show source, period and limitations | ✅ |
-| 5 | No fabricated statistics; missing data shown as missing | ✅ |
-| 6 | Taxonomy, encyclopedia, atlas, graph, supply chain work on real or clearly synthetic data | ✅ |
-| 7 | Security and safety content is defensive and educational | ✅ by design and screening tests; expert review pending |
-| 8 | Private assessment is private | ✅ (isolation test across users, search, graph, exports, assistant, audit log) |
-| 9 | Simulations are synthetic, seeded and labelled | ✅ |
-| 10 | Assistant optional, cited, guarded | ✅ retrieval path; 🟡 generative path |
-| 11 | Disclosure controls enforced on the server | ✅ |
-| 12 | Publication workflow enforced | ✅ |
-| 13 | Accessibility (WCAG 2.2 AA) | 🟡 automated axe scan clean on 8 representative pages in both themes, keyboard-operable controls, table alternatives for charts and map; no manual assistive-technology audit |
-| 14 | Responsive | 🟡 no horizontal overflow on 8 pages at phone width and the drawer works (automated); not reviewed visually on devices |
-| 15 | Tests exist and pass | ✅ 164 automated tests |
-| 16 | Documentation set present | ✅ |
-| 17 | Docker / CI | ✅ CI passing; 🟡 Docker written, not run |
-| 18 | Extensible to other sectors | 🟡 architecture supports it; only the chemical sector exists |
+| Unified 16-sector platform | Sector registry and per-sector config; shared schema (chemical tables kept, empty); sector profile file; `SITE` branding constant; nav and module counts data-driven | 🟡 single-sector deployment; no multi-sector database has been assembled |
+| Network Dynamics Engine | Graph nodes with stable prefixed keys; cross-sector edges with direction, evidence and confidence; graph JSON export | 🟡 export format exists; no integration contract agreed |
+| MarketAnalytics360 | Uniform observation contract (metric, entity, region, period, unit, dataset version, source) via `/observations` and CSV export | 🟡 API exists; no integration built |
+| Regulatory Intelligence Knowledge Graph | Regulatory documents with versions, status and verification date as graph nodes linked to controls and subsectors | 🟡 data exists; no integration built |
+| Autonomous Cyber Defense platform | Threat categories and controls keyed and linked (CSF functions) | 🟡 defensive reference data only; no operational integration, by design |
 
 ## Known limitations
 
-- Statistical coverage is narrow: eight datasets. Shipments exist only for 2017 and 2022 from a published article; there is no annual production series.
-- CBP state data covers 2017, 2022 and 2023 only; other years were not ingested.
-- TRI aggregation uses each facility's primary NAICS code and a single small-cell rule; no complementary suppression.
-- Unused schema tables: `hazard_categories`, `organization_categories`, `products`, `reports`, `bookmarks`.
-- The search index is rebuilt in memory at start-up and after a review decision in that process only.
-- The data snapshots are dated 2026-12-14; nothing refreshes them automatically.
-- Regulatory statuses were verified on 2026-12-14 and will go stale; each page shows its verification date.
+- MER annual values for the current year are partial until EIA publishes the full year; the overview uses the latest complete year.
+- SEDS lags two years behind the MER; state and national figures for "the same" quantity can differ in period and method.
+- EIA-860M is a single month (2026-10); no capacity history is loaded.
+- CBP under-represents publicly owned utilities; it is labelled but not corrected.
+- Small-cell suppression is a single rule with no complementary suppression.
+- Unused schema tables: `chemicals`, `chemical_families`, `chemical_identifiers`, `hazard_categories`, `organization_categories`, `products`, `reports`, `bookmarks`.
+- The search index is rebuilt in memory after a seed or a review decision, in that process only.
+- Snapshots are dated 2026-12-19; nothing refreshes them automatically.
+- Four organisation or source URLs were flagged by content authors for extra checking (NRC safety culture, ACP, SERC, the renamed National Laboratory of the Rockies); they could not all be verified automatically.
 
 ## Next steps, in priority order
 
-1. Run `docker compose up --build` on a machine with Docker; fix whatever it reveals.
-2. Obtain a Census API key, run `atlas ingest trade`, review and publish; then ingest Economic Census / ASM tables for value added, capital expenditure and firms.
-3. Subject-matter and legal review of safety, security and regulatory content.
-4. Exercise and evaluate the generative assistant path with an API key, including adversarial prompts.
-5. Manual accessibility audit (screen reader, zoom, high contrast) and device testing.
-6. BEA input-output data to quantify supply-chain links; additional atlas layers.
+1. Open a pull request so CI runs on GitHub; fix whatever it reveals. Run `docker compose up --build` on a machine with Docker.
+2. Subject-matter and legal review of reliability, security and regulatory content; re-verify TSA, CIRCIA and tax-credit statuses.
+3. Check the 81 bot-protected URLs from a normal browser.
+4. Ingest EIA-861 reliability indices and OE-417 events (both public, keyless files), and EIA-860M history.
+5. Exercise and evaluate the generative assistant path with an API key, including adversarial prompts.
+6. Manual accessibility audit and device testing.
 7. Password reset and e-mail verification; shared rate-limit store; nonce-based CSP.

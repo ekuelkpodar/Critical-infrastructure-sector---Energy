@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.2.0 — 2026-12-19 (unreleased) — Energy Intelligence Atlas, Sector 08 of 16
+
+The application was re-based from the Chemical Intelligence Atlas (Sector 01) onto the U.S. Energy Sector. Architecture, design system, rules and platform shape are unchanged; data, content and sector-specific modules are new. Versions below 0.2.0 describe the Chemical Atlas this codebase came from.
+
+### Added
+- Keyless ingestion adapters for the EIA Monthly Energy Review, EIA State Energy Data System, EIA-860M (aggregated to state × technology, small cells suppressed) and NRC reactor status (aggregated to national daily indicators); Census CBP and BLS adapters re-targeted at 25 energy NAICS codes and energy price/employment series. Seven dated snapshots, 53,424 observations, 43 metrics.
+- `SectorConfig` for Energy (number 8, default sector), a data-driven sector profile (`data/seeds/sector.yaml`) for KPIs, guided paths and examples, and a profile-driven national overview (22 KPIs, 5 indicators listed as not available).
+- Energy flow explorer (`/energy/flow`, Sankey from MER tables 2.2–2.6, year selectable, missing series listed).
+- Eight subsector pages with their own data panels: electricity, petroleum, natural gas, renewable energy, nuclear power, energy storage, coal, hydrogen and emerging fuels.
+- Energy content: 13 resources, 11 ecosystem categories, 38 NAICS industries, 19 facility types, 35 technologies, 16 threat categories, 58 controls, 15 reliability and safety topics, 31 regulatory documents (status verified 2026-12-19), 16 incident case studies, 54 institutions, 20 courses, a 12-domain C2M2-themed self-assessment, supply chain (31 categories, 54 links), cross-sector dependencies for all 16 sectors; knowledge graph of 560 nodes and 3,850 edges.
+- Three energy simulation models: resource adequacy through a cold snap, frequency response after a generator trip, battery storage and the evening peak (seven models in total).
+- Statistics explorer frequency selector (annual and monthly never mixed); `period_type` and `period_from` observation filters; energy search synonyms; assistant screening for grid, substation, pipeline and reactor attack requests.
+- `ATLAS_E2E_CHROMIUM` option for Playwright and the screenshot script.
+
+### Changed
+- Navigation: 8 groups, 38 modules. Raw materials became Energy resources (`/resources`); process safety became Reliability and safety (`/reliability`).
+- Branding: Energy Intelligence Atlas · Applied Insight · Sector 08 of 16, driven from one `SITE` constant.
+
+### Removed
+- Chemical encyclopedia, fertilizer module, and the FAOSTAT, EPA TRI, PubChem and Census trade adapters. Chemical tables remain in the schema (empty) for platform compatibility.
+
+### Fixed during verification
+- The energy flow defaulted to 2007 because a discontinued coal series was treated as required; years now depend on core series only.
+- Parallel loss links between the same two Sankey nodes are merged into one labelled sum.
+- Eight energy layers were missing from the atlas layer selector, which only listed the chemical-era domains.
+- Three cited source URLs returned 404 and were replaced; the NRC status file moved and the adapter follows its new location.
+
 ## 0.1.0 — 2026-12-15 (unreleased)
 
 First working version.
