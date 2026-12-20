@@ -1,0 +1,120 @@
+table: simulation_models
+items:
+  - slug: supply-disruption
+    name: Fuel supply interruption and recovery (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: A fictional fuel supply region loses part of its primary supply for an uncertain time. Compare how reserve inventory, a second supply source, surge capacity and recovery planning change how much demand is still met.
+    details:
+      method: "Monte Carlo simulation over a daily inventory balance. Each run draws the disruption start, depth (share of primary supply lost) and duration (lognormal) and daily demand (normal), then tracks inventory, deliveries and unmet demand. Results are shown as a mean with a 5th-95th percentile band across runs."
+      assumptions:
+        - One fictional fuel and one aggregate group of customers; average demand is fixed at 100 abstract units per day with adjustable day-to-day variability.
+        - Normal supply capacity sits a chosen margin above average demand; a disruption removes a share of the primary source only, and the second source is unaffected.
+        - Output returns to normal along a linear ramp lasting a quarter of the disruption length.
+        - Surge capacity at the second source becomes available three days after the disruption starts and is used only while primary output is impaired.
+        - Rehearsed recovery planning shortens the drawn disruption duration by up to 40 percent.
+        - Supply first meets demand and then refills the reserve to its target level.
+        - No prices, no real terminals, pipelines or refineries - quantities are abstract units.
+      outputs: [Service level (share of demand met), "Inventory, supply and unmet demand over time with 5th-95th percentile band", Days with a shortage, Probability of any shortage, Total unmet demand, Drawn disruption length]
+      limitations: "Illustrative only. Real fuel supply systems involve contracts, multiple products, logistics constraints, market responses and emergency authorities that are not modelled."
+    sources: [applied-insight-synthetic]
+    related: ["guidance:fuel-supply-emergencies", "guidance:fuel-diversity-and-security", "regulation:strategic-petroleum-reserve", "course:simulation-and-modeling-for-energy-systems"]
+    last_verified: 2026-12-19
+  - slug: inventory-dynamics
+    name: Fuel terminal inventory and ordering dynamics (system dynamics)
+    category: System dynamics
+    summary: A stock-and-flow model of a fictional fuel terminal shows how delivery delays and a sudden change in demand create inventory swings and over-ordering, and how ordering policy damps them.
+    details:
+      method: "System dynamics: two stocks (terminal inventory and fuel on order in transit) integrated with a fixed quarter-day time step. Orders follow an anchor-and-adjust rule: a smoothed demand forecast plus a correction for the inventory gap and, optionally, for fuel already on order."
+      assumptions:
+        - Deterministic; a single step change in demand on a chosen day (base demand 100 abstract units per day).
+        - Ordered fuel arrives after a fixed average delivery delay.
+        - The terminal corrects a fraction of its inventory gap each day and pays a chosen amount of attention to orders already placed.
+        - Demand is forecast by exponential smoothing.
+      outputs: [Inventory over time, Orders placed versus demand, Peak orders, Minimum and maximum inventory, Inventory swing, Order amplification, Unmet demand]
+      limitations: "A teaching model of the bullwhip effect, not a forecast or an operating tool for any real terminal."
+    sources: [applied-insight-synthetic]
+    related: ["facility:petroleum-terminal", "guidance:fuel-supply-emergencies", "course:simulation-and-modeling-for-energy-systems"]
+    last_verified: 2026-12-19
+  - slug: network-redundancy
+    name: Delivery network redundancy (network science)
+    category: Network science
+    summary: A randomly generated fictional four-layer delivery network - suppliers, plants, hubs and customers, which can be read as fuel sources, generating plants, substations and customer areas. See how added redundant links change the share of customers that stay connected when random links are interrupted.
+    details:
+      method: "Graph analysis with random link failures (percolation). A baseline network gives every node one upstream connection; the redundancy setting adds extra links with a chosen probability on the same backbone. For each share of links removed at random, many trials check whether each customer can still be reached from any supplier."
+      assumptions:
+        - The network is generated from the random seed; it resembles no real grid or pipeline system.
+        - Failures are random and independent. The model does not rank, search for or optimise which links to remove.
+        - A customer is served if any path from any supplier remains.
+        - Connectivity only - no line capacities, power flows, voltages or protection behaviour.
+      outputs: [Share of customers served versus share of links interrupted, Comparison of baseline and added-redundancy networks with 5th-95th percentile band, Network diagram, Number of links in each network]
+      limitations: "Connectivity only. Real electric networks obey physical power-flow laws and can fail in cascades that this model does not represent."
+    sources: [applied-insight-synthetic]
+    related: ["guidance:redundancy", "safety:protection-and-control", "course:simulation-and-modeling-for-energy-systems"]
+    last_verified: 2026-12-19
+  - slug: recovery-queue
+    name: Restoration work backlog (discrete-event simulation)
+    category: Discrete-event simulation
+    summary: Repair jobs arrive at a fictional utility's restoration crews, and a period of unsafe working conditions halts all field work. Explore how crew numbers, workforce availability and mutual-assistance crews affect how quickly the backlog clears.
+    details:
+      method: "Discrete-event simulation (SimPy): work orders arrive at random, wait for one of a limited number of crews and are completed after a random working time. During the outage period every crew slot is blocked; afterwards staffing can be reduced or supplemented by extra crews. Many replications give a backlog band."
+      assumptions:
+        - Exponential times between work-order arrivals and exponential working times.
+        - Work orders are handled first in, first out; there is no prioritisation of critical customers.
+        - Workforce availability after the outage scales the number of crews; extra crews (for example from mutual assistance) are added during recovery.
+        - The backlog is sampled every six hours; "cleared" means it has returned to the level seen before the outage.
+      outputs: [Backlog over time with 5th-95th percentile band, Average and 95th percentile waiting time, Peak backlog, Days to clear the backlog after the outage, Share of replications cleared within the horizon, Normal crew utilisation]
+      limitations: "A queueing illustration; it does not represent real storm restoration, switching, damage assessment or the restoration priorities of any utility."
+    sources: [applied-insight-synthetic]
+    related: ["guidance:mutual-assistance", "guidance:restoration-prioritization", "guidance:workforce-resilience", "course:emergency-response-and-restoration"]
+    last_verified: 2026-12-19
+  - slug: resource-adequacy
+    name: Resource adequacy through a cold snap (Monte Carlo)
+    category: Monte Carlo simulation
+    summary: An hour-by-hour supply and demand balance for a fictional power system through a week that includes a cold snap. See how reserve margin, weatherization, battery storage and demand response change the expected hours of load shedding.
+    details:
+      method: "Monte Carlo simulation of an hourly balance. Dispatchable units fail and are repaired at random each hour; wind and solar output follows a fictional profile with random variation; batteries discharge when supply is short and recharge from surplus; demand response is used before any load is shed."
+      assumptions:
+        - A fictional system with a chosen peak demand and a daily demand shape peaking in the evening; demand is higher during the cold snap, which occupies the middle of the horizon.
+        - Firm dispatchable capacity equals peak demand plus the planning reserve margin, split into equal units; wind and solar are additional.
+        - Each unit fails independently at an hourly rate based on its forced outage rate, with a mean repair time of 24 hours; during the cold snap the outage rate is multiplied, and weatherization reduces that increase.
+        - Wind and solar output is reduced during the cold snap.
+        - Batteries start full, are limited by their power and energy ratings, and recharge with 85 percent efficiency.
+        - Transmission limits, fuel supply and imports from neighbours are not modelled.
+      outputs: [Load shed over time, Operating margin over time, Battery state of charge, Expected loss-of-load hours, Expected unserved energy, Probability of any load shed]
+      limitations: "A simplified teaching model of adequacy concepts such as loss-of-load hours. It is not a planning study and says nothing about any real region."
+    sources: [applied-insight-synthetic]
+    related: ["safety:cold-weather-preparedness", "incident:winter-storm-uri-2021", "technology:battery-energy-storage", "course:grid-reliability-and-resilience"]
+    last_verified: 2026-12-19
+  - slug: frequency-response
+    name: Frequency response after a generator trip (system dynamics)
+    category: System dynamics
+    summary: A fictional interconnection suddenly loses a block of generation. Watch frequency fall and recover, and see how system inertia, governor response and fast frequency response from inverters and batteries change the lowest point reached.
+    details:
+      method: "Deterministic simulation of the aggregate swing equation with a small fixed time step. The rate of change of frequency depends on the power imbalance and system inertia; governor response follows a first-order lag; load damping reduces demand as frequency falls."
+      assumptions:
+        - Nominal frequency 60 Hz; the generation loss occurs one second into the run.
+        - Governor response comes from a chosen share of online generation with 5 percent droop and a chosen time constant.
+        - Fast frequency response ramps in within half a second once frequency drops below 59.9 Hz.
+        - A frequency nadir below 59.3 Hz is flagged as reaching an illustrative under-frequency load-shedding threshold.
+        - One aggregate machine - no individual generators, network or protection settings.
+      outputs: [Frequency over time, Governor and fast frequency response over time, Frequency nadir, Initial rate of change of frequency, Settling frequency, Whether the illustrative load-shedding threshold was reached]
+      limitations: "A single-bus teaching model. Real interconnections have many machines, regional oscillations, protection schemes and operator actions that are not represented, and real load-shedding settings vary."
+    sources: [applied-insight-synthetic]
+    related: ["technology:inverter-based-resources", "technology:grid-forming-inverter", "safety:protection-and-control", "course:how-the-grid-works"]
+    last_verified: 2026-12-19
+  - slug: storage-peak-shaving
+    name: Battery storage and the evening peak (deterministic dispatch)
+    category: Deterministic dispatch
+    summary: A battery at a fictional utility charges from midday solar and discharges against the evening peak in net load. Explore how battery power, duration and efficiency change how far the peak can be reduced.
+    details:
+      method: "Deterministic hourly dispatch over one to seven days. For each day a threshold is found by bisection - the level to which the battery's energy can shave the net-load peak - and the battery discharges above that threshold and charges during the lowest-load hours."
+      assumptions:
+        - A fictional daily load shape with morning and evening peaks; net load is load minus solar output.
+        - Solar output follows a daylight curve reduced by each day's cloudiness, drawn at random around the chosen average.
+        - The battery starts half full and is limited by its power rating, energy capacity and round-trip efficiency.
+        - The dispatch rule is a simple heuristic with perfect knowledge of the day's net load, not an optimisation.
+      outputs: [Net load before and after storage, Battery output, Battery state of charge, Peak net load before and after, Peak reduction percentage]
+      limitations: "Illustrative only. Real storage dispatch responds to prices, forecasts, grid constraints and battery degradation, none of which are modelled."
+    sources: [applied-insight-synthetic]
+    related: ["technology:battery-energy-storage", "technology:solar-photovoltaics", "segment:energy-storage", "course:energy-storage-fundamentals"]
+    last_verified: 2026-12-19

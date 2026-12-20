@@ -1,0 +1,103 @@
+table: assessment_templates
+items:
+  - slug: energy-sector-maturity-v1
+    name: Energy sector security and resilience self-assessment
+    category: Self-assessment
+    summary: A voluntary, private, educational self-assessment across twelve domains, organised around the themes of the DOE Cybersecurity Capability Maturity Model (C2M2) plus grid reliability and restoration and physical security. It is a platform-specific learning tool - not an official C2M2 evaluation, a NERC CIP audit or a compliance determination.
+    sources: [doe-c2m2, nerc-cip, nist-csf-2, cisa-cpg, applied-insight-editorial]
+    last_verified: 2026-12-19
+    details:
+      disclaimer: "This self-assessment is specific to the Energy Intelligence Atlas and is for education and internal discussion only. Its domains are inspired by the themes of the DOE Cybersecurity Capability Maturity Model (C2M2), but it is not an official C2M2 evaluation and does not use the C2M2 practice text or scoring. It is not a NERC CIP audit, an NRC, TSA or PHMSA inspection, or a determination of legal or regulatory compliance, and it does not certify anything. Do not enter sensitive operational details such as network diagrams, asset locations, vulnerabilities or security configurations: a level and a short non-sensitive note are all that is needed."
+      scale:
+        - "0 :: Not assessed :: The practice has not been reviewed yet."
+        - "1 :: Initial :: Performed ad hoc, depends on individuals, largely undocumented."
+        - "2 :: Developing :: Partly in place; documented in some areas; inconsistent."
+        - "3 :: Defined :: Documented, approved and applied consistently across the organisation."
+        - "4 :: Managed :: Measured, reviewed on a schedule and corrected when it drifts."
+        - "5 :: Continuously improving :: Lessons, exercises and metrics routinely drive improvement."
+      domains:
+        - key: asset-change-configuration
+          name: Asset, change and configuration management
+          practices:
+            - {key: acm-1, text: "An authorised inventory of IT and OT assets - including control systems, protection and communication equipment and software - is maintained.", evidence: "Inventory with owners and last-reviewed dates"}
+            - {key: acm-2, text: "Assets are categorised by their importance to safe and reliable energy delivery, and each critical asset has a named owner.", evidence: "Criticality and ownership fields populated"}
+            - {key: acm-3, text: "Configuration baselines exist for critical systems and deviations are detected and reviewed.", evidence: "Baseline documents; deviation review records"}
+            - {key: acm-4, text: "Changes to control, protection and network systems follow a change process that includes operations and engineering review.", evidence: "Change records with operations sign-off"}
+        - key: threat-vulnerability
+          name: Threat and vulnerability management
+          practices:
+            - {key: tvm-1, text: "Threat information relevant to energy operations is received from trusted sources and reviewed by named staff.", evidence: "Information-sharing memberships; review log"}
+            - {key: tvm-2, text: "Vulnerabilities in IT and OT systems are identified and prioritised by their potential effect on operations.", evidence: "Vulnerability management procedure; prioritisation records"}
+            - {key: tvm-3, text: "Patches and mitigations for OT are risk-assessed, tested and scheduled with operations.", evidence: "OT patch procedure; test records"}
+            - {key: tvm-4, text: "Where a patch cannot be applied, compensating measures are documented and reviewed.", evidence: "Compensating measure register"}
+        - key: risk-management
+          name: Risk management
+          practices:
+            - {key: rm-1, text: "Cyber and physical security risks are assessed and reported alongside reliability, safety and business risk.", evidence: "Risk register entries; leadership reporting"}
+            - {key: rm-2, text: "Risk tolerance is defined and approved by leadership.", evidence: "Approved risk appetite statement"}
+            - {key: rm-3, text: "Risk assessments consider dependencies on other sectors such as communications, water and transportation.", evidence: "Dependency analysis notes"}
+            - {key: rm-4, text: "Applicable regulatory obligations are identified and tracked with owners.", evidence: "Obligations register"}
+        - key: identity-access
+          name: Identity and access management
+          practices:
+            - {key: iam-1, text: "Multifactor authentication protects remote access and privileged accounts where technically feasible.", evidence: "Access policy; configuration review record"}
+            - {key: iam-2, text: "Access follows least privilege and is removed promptly when roles change.", evidence: "Joiner-mover-leaver procedure; sample checks"}
+            - {key: iam-3, text: "Physical and logical access to critical systems is authorised, recorded and periodically reviewed.", evidence: "Completed access review records"}
+            - {key: iam-4, text: "Shared and service accounts in OT environments are inventoried and controlled.", evidence: "Account list; review record"}
+        - key: situational-awareness
+          name: Situational awareness
+          practices:
+            - {key: sa-1, text: "Security-relevant logs from key IT and OT systems are collected centrally and retained.", evidence: "Log source list; retention setting"}
+            - {key: sa-2, text: "OT network activity is monitored passively for unexpected behaviour.", evidence: "Monitoring coverage description"}
+            - {key: sa-3, text: "Operational and security information is brought together so that operators can recognise when an event may be cyber-related.", evidence: "Operating procedure; joint review notes"}
+            - {key: sa-4, text: "Monitoring coverage is reviewed after incidents, exercises and significant changes.", evidence: "Review notes; tuning records"}
+        - key: event-incident-response
+          name: Event and incident response
+          practices:
+            - {key: ir-1, text: "A documented incident response plan covers IT and OT and names decision makers, including operations leadership.", evidence: "Approved plan with roles and contacts"}
+            - {key: ir-2, text: "Events are classified by their potential effect on safety, reliability and customers, with defined escalation thresholds.", evidence: "Classification scheme"}
+            - {key: ir-3, text: "Regulatory, information-sharing and public notification duties are known and built into the plan.", evidence: "Notification matrix"}
+            - {key: ir-4, text: "The plan is exercised regularly with operations staff, including scenarios with loss of control system visibility.", evidence: "Exercise reports and action tracking"}
+        - key: third-party
+          name: Third-party risk management
+          practices:
+            - {key: tp-1, text: "Suppliers and service providers with access to systems, data or sites are inventoried and risk-ranked.", evidence: "Supplier register with risk tier"}
+            - {key: tp-2, text: "Security expectations and incident notification are written into contracts.", evidence: "Contract clauses"}
+            - {key: tp-3, text: "Vendor remote access and on-site work on OT is authorised, supervised and logged.", evidence: "Work authorisation and session records"}
+            - {key: tp-4, text: "Single-source dependencies for critical equipment, fuel and services are identified with contingency options.", evidence: "Dependency review; contingency notes"}
+        - key: workforce
+          name: Workforce management
+          practices:
+            - {key: wf-1, text: "All staff receive role-appropriate security awareness training, including phishing and social engineering.", evidence: "Training completion records"}
+            - {key: wf-2, text: "Operators, engineers and field technicians are trained on OT security practices relevant to their roles.", evidence: "OT training curriculum"}
+            - {key: wf-3, text: "Staff know how to report suspicious cyber or physical activity and are encouraged to do so without blame.", evidence: "Reporting channel; awareness material"}
+            - {key: wf-4, text: "Critical operational and security roles have trained deputies and documented procedures.", evidence: "Succession and cross-training records"}
+        - key: architecture
+          name: Cybersecurity architecture
+          practices:
+            - {key: arc-1, text: "Enterprise IT and OT networks are separated, with controlled and documented connections.", evidence: "Approved architecture description; conduit list"}
+            - {key: arc-2, text: "OT networks are segmented by function and criticality, and electronic security boundaries are defined.", evidence: "Zone definitions; rule review record"}
+            - {key: arc-3, text: "Remote access to OT is brokered, approved, time-bound and logged.", evidence: "Remote access procedure; session records"}
+            - {key: arc-4, text: "Backups of critical systems, including control and protection settings, are kept offline or immutable and restores are tested.", evidence: "Backup scope; restore test records"}
+        - key: program-management
+          name: Cybersecurity program management
+          practices:
+            - {key: pm-1, text: "Senior leadership has assigned accountability for cybersecurity and operational resilience.", evidence: "Named accountable executive; charter"}
+            - {key: pm-2, text: "A cybersecurity strategy and policies cover both IT and OT and are reviewed on a schedule.", evidence: "Current strategy and policy set with review dates"}
+            - {key: pm-3, text: "The programme has resources and is measured against defined objectives.", evidence: "Programme plan; metrics reporting"}
+            - {key: pm-4, text: "Lessons from incidents, exercises and assessments are tracked to closure.", evidence: "Improvement action tracker"}
+        - key: reliability-restoration
+          name: Grid reliability and restoration
+          practices:
+            - {key: rr-1, text: "Operators are trained and drilled to run critical functions manually or with degraded tools.", evidence: "Operating procedures; drill records"}
+            - {key: rr-2, text: "Restoration and black start plans exist, identify priorities and are exercised with neighbouring operators where relevant.", evidence: "Restoration plan; exercise reports"}
+            - {key: rr-3, text: "Extreme weather preparedness, including cold weather and heat, is planned and reviewed before each season.", evidence: "Seasonal readiness checklists"}
+            - {key: rr-4, text: "Mutual assistance arrangements and critical spare equipment strategies are in place.", evidence: "Mutual assistance agreements; spares strategy"}
+            - {key: rr-5, text: "Protection system settings and changes are controlled and verified.", evidence: "Protection settings change records"}
+        - key: physical-security
+          name: Physical security
+          practices:
+            - {key: ps-1, text: "Access to sites, control rooms and substations is controlled and reviewed.", evidence: "Access procedure; periodic review"}
+            - {key: ps-2, text: "Physical security measures are based on a documented risk assessment of each asset type.", evidence: "Risk assessment method; approval records"}
+            - {key: ps-3, text: "Physical and cyber security teams share information and plan jointly.", evidence: "Joint meeting notes; shared procedures"}
+            - {key: ps-4, text: "Relationships with local law enforcement and procedures for reporting suspicious activity are established.", evidence: "Contact list; reporting procedure"}

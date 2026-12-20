@@ -1,0 +1,384 @@
+# Educational profiles of generic energy facility TYPES. Nothing here describes a real site.
+# No locations, layouts, inventories, system details, network details or security postures are included
+# by design. Cybersecurity and safety entries are defensive, high-level practices only.
+table: facility_types
+items:
+  - slug: thermal-power-plant
+    name: Thermal power plant
+    category: Power generation
+    summary: Plants that burn coal, oil, natural gas or biomass to make steam or hot gas that drives turbine-generators. This is the general type; combined-cycle and nuclear plants are profiled separately.
+    details:
+      purpose: Convert the chemical energy of fuel into electricity on demand, providing dispatchable generation that operators can schedule and adjust.
+      economic_role: Thermal plants have long supplied a large part of the nation's electricity and many provide reserves and grid support services. Their fuel supply links the electricity subsector to the coal, gas and oil subsectors.
+      product_categories: [Electricity, Operating reserves and frequency support, Voltage support, Steam for combined heat and power in some plants]
+      resource_requirements: [Fuel delivered by pipeline, rail, barge or truck, Cooling water or air cooling, Water treatment for boiler feed, Transmission interconnection, Emissions control reagents]
+      workforce_roles: [Control room operators, Plant equipment operators, Mechanical and electrical maintenance technicians, Instrument and control technicians, Environmental compliance specialists, Plant engineers]
+      manufacturing_functions: [Fuel receipt and handling, Combustion and steam generation, Turbine-generator operation, Emissions control, Cooling and water management, Step-up transformation and grid connection]
+      environmental_considerations: Thermal plants emit carbon dioxide and, depending on fuel and controls, sulfur dioxide, nitrogen oxides, particulates and mercury. They use cooling water and produce ash or wastewater that must be managed under federal and state permits.
+      safety_practices: [Boiler and pressure equipment integrity programs, Electrical safety and lockout procedures, Combustible dust control where solid fuels are handled, Cold-weather preparedness and freeze protection, Fire protection, Management of change]
+      cybersecurity_requirements: [Separate the plant control system from business networks, Govern and log vendor remote access, Maintain an inventory of control system assets, Keep tested offline backups of control configurations, Apply NERC CIP requirements where the plant is a bulk electric system asset, Practice manual operation procedures]
+      regulations: [nerc-reliability-standards, nerc-cip, osha-1910-269, epa-ghgrp, nist-sp-800-82, isa-iec-62443]
+      sustainability_opportunities: [Efficiency upgrades and heat-rate improvement, Fuel switching to lower-emitting fuels, Carbon capture and storage, Combined heat and power, Water recycling and dry cooling]
+    sources: [eia-energy-explained, nerc-standards, osha-electric-power]
+    related: ["BELONGS_TO segment:electricity", "segment:coal", "category:power-generation", "industry:221112", "industry:221117", "material:coal", "material:natural-gas", "material:biomass-feedstocks", "technology:plant-distributed-control-system", "REGULATED_BY regulation:nerc-cip", "REGULATED_BY regulation:nerc-reliability-standards", "safety:cold-weather-preparedness", "facility:combined-cycle-plant"]
+    last_verified: 2026-12-19
+
+  - slug: combined-cycle-plant
+    name: Combined-cycle gas plant
+    category: Power generation
+    summary: Plants that burn natural gas in combustion turbines and use the hot exhaust to make steam for a second turbine, producing more electricity from the same fuel.
+    details:
+      purpose: Generate electricity efficiently from natural gas, with the flexibility to ramp output up and down to follow demand and balance variable renewables.
+      economic_role: Combined-cycle plants are a major part of the generating fleet in many regions and a key link between the gas and electric systems.
+      product_categories: [Electricity, Flexible ramping capability, Operating reserves, Voltage and frequency support]
+      resource_requirements: [Natural gas by pipeline, Backup fuel oil at some plants, Cooling water or air cooling, Demineralised water, Transmission interconnection]
+      workforce_roles: [Control room operators, Combustion turbine technicians, Instrument and control technicians, Electrical technicians, Performance engineers, Fuel schedulers]
+      manufacturing_functions: [Gas receipt and conditioning, Combustion turbine operation, Heat recovery steam generation, Steam turbine operation, Emissions control, Grid connection]
+      environmental_considerations: These plants emit carbon dioxide and nitrogen oxides, at lower rates per unit of electricity than older fossil units. Upstream methane leakage affects their total climate footprint. Water use depends on the cooling method.
+      safety_practices: [Gas system safety and purging procedures, Pressure equipment integrity, Electrical safety and arc flash protection, Cold-weather preparedness, Fire and gas detection, Management of change]
+      cybersecurity_requirements: [Segment turbine and plant controls from corporate networks, Manage original equipment manufacturer remote monitoring connections, Monitor industrial networks for unexpected activity, Keep offline backups of control logic, Coordinate fuel scheduling systems security with gas suppliers, Apply NERC CIP where applicable]
+      regulations: [nerc-reliability-standards, nerc-cip, osha-1910-269, epa-ghgrp, nist-sp-800-82]
+      sustainability_opportunities: [Hydrogen blending capability, Carbon capture retrofit, Efficiency upgrades, Dry cooling, Firming renewable generation]
+    sources: [eia-energy-explained, nerc-standards]
+    related: ["BELONGS_TO segment:electricity", "segment:natural-gas", "category:power-generation", "industry:221112", "material:natural-gas", "technology:combined-cycle-gas-turbine", "technology:plant-distributed-control-system", "REGULATED_BY regulation:nerc-cip", "safety:cold-weather-preparedness", "incident:winter-storm-uri-2021", "facility:compressor-station"]
+    last_verified: 2026-12-19
+
+  - slug: nuclear-power-plant
+    name: Nuclear power plant
+    category: Power generation
+    summary: Plants in which heat from controlled uranium fission produces steam to generate electricity continuously. They operate under detailed NRC licensing, safety and security requirements.
+    details:
+      purpose: Produce large amounts of carbon-free electricity around the clock.
+      economic_role: Nuclear plants provide firm, high-output generation and a large share of carbon-free electricity, and support local economies over operating lives that can span decades with licence renewal.
+      product_categories: [Electricity, Grid inertia and voltage support, Potential industrial heat and hydrogen]
+      resource_requirements: [Nuclear fuel assemblies, Large cooling water supply or cooling towers, Reliable offsite power for safety systems, Emergency backup power, Transmission interconnection, Licensed operators]
+      workforce_roles: [Licensed reactor operators, Senior reactor operators, Health physics technicians, Nuclear engineers, Maintenance technicians, Security officers, Emergency planners]
+      manufacturing_functions: [Reactor operation, Steam generation, Turbine-generator operation, Refuelling outages, Spent fuel storage, Radiation protection]
+      environmental_considerations: Operation emits no carbon dioxide, but plants withdraw large amounts of cooling water and generate spent fuel and low-level radioactive waste that require long-term management under federal regulation.
+      safety_practices: [Defense in depth with redundant and diverse safety systems, Nuclear safety culture, Operator training and simulator qualification, Emergency planning with offsite authorities, Radiation protection programs, Corrective action and operating experience programs]
+      cybersecurity_requirements: [Maintain an NRC-required cyber security program for critical digital assets, Isolate safety-related systems from external networks, Control portable media and maintenance devices, Screen and train personnel with access, Coordinate cyber and physical security, Plan for incident response with regulators]
+      regulations: [nrc-10-cfr-50, nrc-10-cfr-73-54, nerc-cip, nerc-reliability-standards, osha-1910-269]
+      sustainability_opportunities: [Licence extension and uprates, Hydrogen production pilots, Industrial heat partnerships, Advanced fuels, Water use efficiency]
+    sources: [nrc, nrc-cyber, doe-ne]
+    related: ["BELONGS_TO segment:nuclear-power", "sector:nuclear", "category:power-generation", "industry:221113", "material:uranium", "technology:light-water-reactor", "technology:safety-instrumented-systems", "REGULATED_BY regulation:nrc-10-cfr-50", "REGULATED_BY regulation:nrc-10-cfr-73-54", "safety:nuclear-safety-culture", "safety:defense-in-depth", "incident:three-mile-island-1979", "org:nrc"]
+    last_verified: 2026-12-19
+
+  - slug: hydroelectric-plant
+    name: Hydroelectric plant
+    category: Power generation
+    summary: Plants that use flowing or falling water to spin turbines, including dam-based, run-of-river and pumped storage facilities.
+    details:
+      purpose: Generate renewable electricity and provide fast-responding, flexible capacity; pumped storage plants also store energy.
+      economic_role: Hydropower is a long-lived renewable resource that supports grid flexibility and system restoration, and many projects serve flood control, irrigation, navigation and recreation as well.
+      product_categories: [Electricity, Flexible capacity and reserves, Black-start capability at some plants, Energy storage from pumped storage]
+      resource_requirements: [River flow or reservoir storage, Dam and water conveyance structures, Transmission interconnection, Coordination with water management authorities]
+      workforce_roles: [Plant operators, Remote operations staff, Mechanical and electrical technicians, Dam safety engineers, Environmental specialists]
+      manufacturing_functions: [Water intake and flow control, Turbine-generator operation, Pumping in pumped storage mode, Spillway and reservoir management, Grid connection]
+      environmental_considerations: Dams alter river ecosystems, fish passage, sediment and water temperature. Licensing conditions address fish passage, minimum flows and habitat. Drought reduces generation.
+      safety_practices: [Dam safety inspection and monitoring, Emergency action plans for downstream communities, Electrical safety, Confined space and water safety, Coordination with dam safety regulators]
+      cybersecurity_requirements: [Protect remote operation links used to run unstaffed plants, Separate gate and turbine controls from business networks, Govern vendor and remote access, Maintain manual control capability, Apply NERC CIP where applicable]
+      regulations: [nerc-reliability-standards, nerc-cip, osha-1910-269, nist-sp-800-82]
+      sustainability_opportunities: [Turbine upgrades and efficiency, Fish-friendly turbines and passage, Adding generation to non-powered dams, Pumped storage to support renewables]
+    sources: [eia-energy-explained, nerc-standards]
+    related: ["BELONGS_TO segment:renewable-energy", "segment:energy-storage", "sector:dams", "category:power-generation", "industry:221111", "material:hydropower-water", "technology:pumped-storage-hydro", "safety:system-restoration-and-black-start", "REGULATED_BY regulation:nerc-cip"]
+    last_verified: 2026-12-19
+
+  - slug: wind-farm
+    name: Wind farm
+    category: Power generation
+    summary: Groups of wind turbines on land or offshore, connected through a collector system and substation to the grid.
+    details:
+      purpose: Generate renewable electricity from wind with no fuel cost or direct emissions.
+      economic_role: Wind is a major source of new generation in many regions and provides lease income to landowners and tax revenue to rural communities.
+      product_categories: [Electricity, Reactive power and ride-through support, Renewable energy certificates]
+      resource_requirements: [Good wind resource, Land or offshore lease area, Transmission interconnection, Collector system and project substation, Remote monitoring and maintenance access]
+      workforce_roles: [Wind turbine technicians, Remote operations center staff, Electrical technicians, Site managers, Environmental and wildlife specialists]
+      manufacturing_functions: [Turbine operation and yaw and pitch control, Power conversion, Collection and step-up, Remote monitoring, Scheduled and corrective maintenance]
+      environmental_considerations: Wind farms produce no emissions during operation but can affect birds, bats, landscapes and, offshore, marine life and fishing. Siting studies and curtailment strategies reduce impacts. Blade recycling is an emerging issue.
+      safety_practices: [Work at height and rescue training, Electrical safety and lockout, Lightning and ice hazard management, Marine safety offshore, Emergency planning for remote sites]
+      cybersecurity_requirements: [Govern remote access used by operators and turbine vendors, Segment turbine networks from business systems, Manage firmware updates and integrity, Monitor communications to remote operations centers, Apply NERC CIP where applicable]
+      regulations: [nerc-reliability-standards, nerc-cip, ferc-order-2023, osha-1910-269, nist-sp-800-82]
+      sustainability_opportunities: [Repowering with newer turbines, Blade recycling, Wildlife-smart curtailment, Hybrid wind and storage, Co-use of land for agriculture]
+    sources: [eia-energy-explained, nerc-standards]
+    related: ["BELONGS_TO segment:renewable-energy", "category:power-generation", "industry:221115", "material:wind-resource", "technology:wind-turbine", "technology:inverter-based-resources", "threat:unauthorized-remote-access", "control:remote-access-control", "REGULATED_BY regulation:nerc-cip"]
+    last_verified: 2026-12-19
+
+  - slug: solar-farm
+    name: Solar farm
+    category: Power generation
+    summary: Utility-scale arrays of photovoltaic panels connected through inverters and a substation to the grid.
+    details:
+      purpose: Convert sunlight into renewable electricity at large scale.
+      economic_role: Solar is a large and fast-growing source of new generating capacity and is often paired with batteries to deliver power into the evening.
+      product_categories: [Electricity, Reactive power and grid support from inverters, Renewable energy certificates]
+      resource_requirements: [Good solar resource and suitable land, Transmission interconnection, Inverters and power conversion equipment, Remote monitoring systems, Vegetation and panel maintenance]
+      workforce_roles: [Solar technicians, Electricians, Remote operations staff, Site managers, Vegetation management crews]
+      manufacturing_functions: [Photovoltaic generation, DC-to-AC inversion, Collection and step-up, Tracking control, Remote monitoring]
+      environmental_considerations: Solar farms produce no emissions during operation but use significant land, can affect habitat and drainage, and generate end-of-life panels that require recycling.
+      safety_practices: [Electrical safety for high-voltage DC and AC, Arc flash protection, Vegetation and fire management, Heat stress prevention for workers, Emergency responder coordination]
+      cybersecurity_requirements: [Control and log remote access to inverters and plant controllers, Manage inverter firmware integrity, Segment plant controls from vendor cloud services, Monitor for unexpected setpoint changes, Apply NERC CIP and interconnection requirements where applicable]
+      regulations: [nerc-reliability-standards, nerc-cip, ferc-order-2023, ieee-1547, osha-1910-269]
+      sustainability_opportunities: [Agrivoltaics and pollinator habitat, Panel recycling, Pairing with storage, Siting on previously disturbed land]
+    sources: [eia-energy-explained, ieee-1547]
+    related: ["BELONGS_TO segment:renewable-energy", "category:power-generation", "industry:221114", "material:solar-resource", "technology:solar-photovoltaics", "technology:inverter-based-resources", "technology:grid-forming-inverter", "REGULATED_BY regulation:ieee-1547", "facility:battery-storage-facility"]
+    last_verified: 2026-12-19
+
+  - slug: battery-storage-facility
+    name: Battery storage facility
+    category: Energy storage
+    summary: Grid-connected battery systems that charge from and discharge to the grid, providing fast-responding capacity and energy shifting.
+    details:
+      purpose: Store electricity when it is abundant and deliver it when it is needed, and respond in fractions of a second to grid frequency changes.
+      economic_role: Battery storage helps meet peak demand, integrate wind and solar, provide ancillary services and defer some network upgrades.
+      product_categories: [Energy shifting and peak capacity, Frequency regulation and fast reserves, Voltage support, Backup and resilience services]
+      resource_requirements: [Battery modules and enclosures, Bidirectional inverters, Thermal management and fire protection systems, Transmission or distribution interconnection, Energy management software]
+      workforce_roles: [Battery technicians, Electricians, Remote operations staff, Fire protection specialists, Market and dispatch analysts]
+      manufacturing_functions: [Charging and discharging, Power conversion, Thermal management, State-of-charge management, Market bidding and dispatch]
+      environmental_considerations: Battery facilities have no direct emissions, but cell manufacturing relies on critical minerals and end-of-life batteries must be recycled or disposed of properly.
+      safety_practices: [Thermal runaway detection and suppression design following fire codes, Spacing and ventilation, Emergency responder pre-planning and training, Electrical safety, Battery management system monitoring]
+      cybersecurity_requirements: [Govern integrator and vendor remote access, Protect energy management and dispatch software, Validate firmware integrity, Segment control networks from market and business systems, Apply NERC CIP where applicable]
+      regulations: [nerc-reliability-standards, nerc-cip, ieee-1547, nist-sp-800-82, isa-iec-62443]
+      sustainability_opportunities: [Battery recycling and second life, Lower-impact chemistries, Co-location with renewables, Long-duration alternatives]
+    sources: [doe-storage, applied-insight-editorial]
+    related: ["BELONGS_TO segment:energy-storage", "category:power-generation", "material:critical-minerals", "technology:battery-energy-storage", "technology:long-duration-energy-storage", "REGULATED_BY regulation:nerc-cip", "facility:solar-farm"]
+    last_verified: 2026-12-19
+
+  - slug: transmission-substation
+    name: Transmission substation
+    category: Electric grid
+    summary: Substations on the high-voltage network that switch circuits, transform voltage and protect the grid. They are essential nodes of the bulk power system.
+    details:
+      purpose: Connect transmission lines, step voltage up or down between transmission levels, and isolate faults quickly to keep the wider grid stable.
+      economic_role: Transmission substations make bulk power transfer possible across regions. Large power transformers are custom-built with long lead times, which is why spare equipment programs matter.
+      product_categories: [Voltage transformation, Switching and routing of power flows, Fault protection, Reactive power support]
+      resource_requirements: [Power transformers and circuit breakers, Protective relays and control systems, Communications links to control centers, Station power and batteries, Physical perimeter protection]
+      workforce_roles: [Substation technicians, Protection and control engineers, Relay technicians, Transmission line workers, Physical security staff]
+      manufacturing_functions: [Switching, Voltage transformation, Protection and fault clearing, Monitoring and telemetry, Reactive compensation]
+      environmental_considerations: Some substation equipment contains insulating oil or sulfur hexafluoride, a potent greenhouse gas, that must be managed to prevent leaks and spills. Noise and visual impacts are considered in siting.
+      safety_practices: [Electrical safety work practices and minimum approach distances, Lockout and switching procedures, Protection system maintenance and testing, Oil spill prevention, Wildlife protection]
+      cybersecurity_requirements: [Categorise and protect BES Cyber Systems under NERC CIP, Control electronic access to relays and substation automation, Monitor substation communications, Manage transient devices and removable media, Protect time synchronisation sources, Integrate cyber and physical security]
+      regulations: [nerc-cip, nerc-cip-014, nerc-reliability-standards, osha-1910-269, iec-61850-62351, nist-ir-7628]
+      sustainability_opportunities: [Alternatives to sulfur hexafluoride, Dynamic line rating integration, Transformer efficiency, Grid-enhancing technologies]
+    sources: [nerc-cip, nerc-standards, osha-electric-power]
+    related: ["BELONGS_TO segment:electricity", "category:transmission-and-system-operation", "industry:221121", "technology:protective-relays", "technology:substation-automation", "technology:phasor-measurement-units", "REGULATED_BY regulation:nerc-cip", "REGULATED_BY regulation:nerc-cip-014", "PROTECTED_BY control:substation-physical-protection", "PROTECTED_BY control:protection-system-integrity", "threat:physical-attacks-on-grid-assets", "guidance:spare-transformer-strategies", "guidance:perimeter-and-substation-protection", "incident:metcalf-substation-attack-2013"]
+    last_verified: 2026-12-19
+
+  - slug: distribution-substation
+    name: Distribution substation
+    category: Electric grid
+    summary: Substations that step voltage down from the transmission or subtransmission system to feed local distribution circuits.
+    details:
+      purpose: Reduce voltage for local delivery, regulate voltage on feeders, and isolate faults so that outages affect as few customers as possible.
+      economic_role: Distribution substations are the link between the bulk grid and neighbourhoods, businesses and critical facilities such as hospitals and water plants.
+      product_categories: [Voltage transformation, Feeder supply and switching, Voltage regulation, Fault protection]
+      resource_requirements: [Distribution transformers and breakers, Protective relays and reclosers, Communications to distribution operations, Physical perimeter protection]
+      workforce_roles: [Distribution line workers, Substation technicians, Protection engineers, Distribution operators]
+      manufacturing_functions: [Voltage step-down, Feeder switching, Voltage regulation, Protection and reclosing, Telemetry]
+      environmental_considerations: Transformer oil must be contained and managed; equipment noise and appearance are siting considerations in neighbourhoods.
+      safety_practices: [Electrical safety work practices, Switching and tagging procedures, Public safety signage and fencing, Storm and wildfire preparedness]
+      cybersecurity_requirements: [Secure communications with distribution management systems, Control access to field devices and relays, Manage vendor and remote access, Monitor for anomalous commands, Follow state regulator and utility security programs]
+      regulations: [osha-1910-269, nist-ir-7628, iec-61850-62351, nist-csf-2]
+      sustainability_opportunities: [Hosting capacity upgrades for distributed energy, Advanced voltage optimisation, Efficient transformers, Microgrid enablement]
+    sources: [osha-electric-power, nist-ir-7628, applied-insight-editorial]
+    related: ["BELONGS_TO segment:electricity", "category:electric-distribution", "industry:221122", "technology:distribution-management-system", "technology:substation-automation", "technology:derms", "threat:physical-attacks-on-grid-assets", "guidance:perimeter-and-substation-protection", "incident:moore-county-substation-attacks-2022"]
+    last_verified: 2026-12-19
+
+  - slug: grid-control-center
+    name: Grid control center
+    category: Electric grid
+    summary: Control rooms where system operators monitor and direct the power system in real time, balancing supply and demand and responding to emergencies.
+    details:
+      purpose: Maintain reliable, real-time operation of transmission or distribution systems through monitoring, dispatch, switching and coordination with neighbouring operators.
+      economic_role: Control centers are the nerve centers of the grid. Balancing authorities, transmission operators, reliability coordinators and distribution utilities all rely on them, and ISO and RTO control centers also operate wholesale markets.
+      product_categories: [Real-time balancing and dispatch, Reliability coordination, Outage management and restoration, Market operation at ISOs and RTOs]
+      resource_requirements: [Energy management or distribution management systems, Reliable communications networks, Backup control center capability, Redundant power, Certified system operators]
+      workforce_roles: [NERC-certified system operators, Reliability coordinators, Operations engineers, EMS and SCADA support staff, Security operations analysts]
+      manufacturing_functions: [Monitoring and state estimation, Generation dispatch, Switching and outage coordination, Contingency analysis, Emergency operations and restoration]
+      environmental_considerations: Control centers have a small physical footprint; their main environmental relevance is enabling efficient dispatch and integration of clean resources.
+      safety_practices: [Operator training and certification, Clear switching and communication protocols, Emergency operating procedures, Fatigue management, Restoration drills]
+      cybersecurity_requirements: [Protect EMS and SCADA as high-impact BES Cyber Systems under NERC CIP, Separate control networks from enterprise IT, Use multifactor authentication and privileged access management, Maintain a backup control capability, Monitor continuously and share threat information through the E-ISAC, Exercise incident response and manual operations]
+      regulations: [nerc-cip, nerc-reliability-standards, federal-power-act-215, nist-csf-2, doe-c2m2]
+      sustainability_opportunities: [Advanced forecasting for renewables, Dynamic line ratings, Coordination of distributed energy resources, Energy-efficient facilities]
+    sources: [nerc-cip, nerc-standards, e-isac]
+    related: ["BELONGS_TO segment:electricity", "category:transmission-and-system-operation", "industry:221121", "technology:energy-management-system", "technology:scada", "technology:ai-for-grid-operations", "REGULATED_BY regulation:nerc-cip", "PROTECTED_BY control:electronic-security-perimeters", "PROTECTED_BY control:manual-operations-readiness", "control:information-sharing-e-isac", "threat:state-sponsored-prepositioning", "safety:control-room-management", "incident:northeast-blackout-2003", "incident:ukraine-grid-attacks-2015-2016"]
+    last_verified: 2026-12-19
+
+  - slug: oil-and-gas-production-site
+    name: Oil and gas production site
+    category: Oil and natural gas
+    summary: Well sites and production facilities, onshore or offshore, that bring crude oil and natural gas to the surface and separate them for transport.
+    details:
+      purpose: Produce crude oil, natural gas and associated liquids from underground reservoirs and prepare them for gathering and transport.
+      economic_role: Production sites are the start of the oil and gas supply chain, supplying refineries, processing plants, power plants and export markets, and supporting employment and royalty income in producing states.
+      product_categories: [Crude oil, Raw natural gas, Natural gas liquids, Produced water for treatment or disposal]
+      resource_requirements: [Drilling and completion services, Water and sand for completions, Power for pumps and compression, Gathering pipelines or trucking, Remote monitoring]
+      workforce_roles: [Production operators, Pumpers and lease operators, Drilling crews, Completion and well-service crews, Production engineers, Environmental technicians]
+      manufacturing_functions: [Drilling and completion, Artificial lift, Separation of oil gas and water, Measurement, Storage and loading, Produced water handling]
+      environmental_considerations: Methane leaks, venting and flaring, produced water management, spills and land disturbance are the main concerns. Leak detection and repair and reduced flaring are important practices.
+      safety_practices: [Well control and blowout prevention, Hydrogen sulfide awareness where present, Hazard analysis and permit-to-work, Process safety practices, Emergency response planning]
+      cybersecurity_requirements: [Secure remote telemetry and automation, Govern contractor and vendor access, Segment field networks from business systems, Maintain local manual control, Protect measurement and custody transfer data]
+      regulations: [epa-ghgrp, osha-psm, nist-csf-2, isa-iec-62443]
+      sustainability_opportunities: [Methane detection and repair, Electrification of field equipment, Reduced flaring, Produced water recycling]
+    sources: [eia-energy-explained, epa-ghgrp]
+    related: ["BELONGS_TO segment:petroleum", "segment:natural-gas", "category:oil-and-gas-production", "industry:211120", "industry:211130", "industry:213112", "material:crude-oil", "material:natural-gas", "technology:rtu-plc", "incident:deepwater-horizon-2010"]
+    last_verified: 2026-12-19
+
+  - slug: natural-gas-processing-plant
+    name: Natural gas processing plant
+    category: Oil and natural gas
+    summary: Plants that remove water, impurities and natural gas liquids from raw gas so that it meets pipeline quality specifications.
+    details:
+      purpose: Treat raw natural gas into pipeline-quality gas and recover natural gas liquids for separate sale.
+      economic_role: Processing plants connect production fields to transmission pipelines and supply NGLs to fractionators and petrochemical plants; an outage can strand gas production upstream.
+      product_categories: [Pipeline-quality natural gas, Mixed natural gas liquids, Recovered sulfur or other by-products]
+      resource_requirements: [Raw gas from gathering systems, Electricity and fuel gas, Compression, Outlet connections to pipelines and NGL lines]
+      workforce_roles: [Plant operators, Instrument and control technicians, Mechanical technicians, Process engineers, Safety and environmental staff]
+      manufacturing_functions: [Inlet separation, Dehydration, Acid gas removal, Cryogenic NGL recovery, Compression, Measurement]
+      environmental_considerations: Plants emit greenhouse gases and other air pollutants from compression and flaring, and manage hydrogen sulfide and other waste streams under air permits.
+      safety_practices: [Process safety management, Hydrogen sulfide safety where present, Fire and gas detection, Mechanical integrity, Management of change, Emergency shutdown systems]
+      cybersecurity_requirements: [Separate plant controls and safety systems from business networks, Keep safety instrumented systems independent, Govern remote access, Monitor industrial networks, Maintain offline backups]
+      regulations: [osha-psm, phmsa-pipeline-safety-regulations, epa-ghgrp, isa-iec-62443, nist-sp-800-82]
+      sustainability_opportunities: [Electrified compression, Flaring reduction, Methane leak detection, Carbon capture on acid gas streams]
+    sources: [eia-energy-explained, osha-psm]
+    related: ["BELONGS_TO segment:natural-gas", "category:pipelines-and-midstream", "industry:211130", "material:natural-gas", "material:natural-gas-liquids", "technology:safety-instrumented-systems", "technology:plant-distributed-control-system", "safety:process-safety-management", "control:safety-system-independence"]
+    last_verified: 2026-12-19
+
+  - slug: petroleum-refinery
+    name: Petroleum refinery
+    category: Oil and natural gas
+    summary: Large industrial plants that separate and convert crude oil into gasoline, diesel, jet fuel and other products.
+    details:
+      purpose: Transform crude oil into finished fuels and feedstocks that meet market and environmental specifications.
+      economic_role: Refineries supply most liquid transportation fuels; regional dependence on a small number of refineries means outages can quickly affect fuel availability and prices.
+      product_categories: [Gasoline, Diesel and heating oil, Jet fuel, Liquefied petroleum gases, Petrochemical feedstocks, Asphalt and coke]
+      resource_requirements: [Crude oil by pipeline, tanker or rail, Hydrogen, Electricity and steam, Cooling water, Catalysts and chemicals, Product outlet pipelines and terminals]
+      workforce_roles: [Process operators, Control room operators, Process and reliability engineers, Maintenance craft workers, Laboratory technicians, Process safety specialists]
+      manufacturing_functions: [Crude distillation, Catalytic cracking and hydrocracking, Reforming, Hydrotreating, Blending, Product storage and shipping]
+      environmental_considerations: Refineries are significant sources of greenhouse gases and air pollutants and manage wastewater and hazardous wastes under federal and state permits. Fenceline monitoring and flare management are focus areas.
+      safety_practices: [Process safety management including process hazard analysis, Mechanical integrity, Management of change, Safety instrumented systems, Facility siting, Learning from CSB investigations]
+      cybersecurity_requirements: [Separate distributed control and safety systems from business networks, Keep safety instrumented systems independent, Govern remote and vendor access, Monitor industrial networks, Maintain tested offline backups, Coordinate cyber incident response with process safety]
+      regulations: [osha-psm, epa-ghgrp, isa-iec-62443, nist-sp-800-82, cisa-cpg]
+      sustainability_opportunities: [Renewable diesel and sustainable aviation fuel, Low-carbon hydrogen, Carbon capture, Energy efficiency, Flare reduction]
+    sources: [eia-energy-explained, osha-psm, csb-bp-texas-city]
+    related: ["BELONGS_TO segment:petroleum", "category:refining-and-petroleum-products", "industry:324110", "material:crude-oil", "material:refined-products", "material:hydrogen", "technology:plant-distributed-control-system", "technology:safety-instrumented-systems", "REGULATED_BY regulation:osha-psm", "safety:process-safety-management", "safety:management-of-change", "incident:bp-texas-city-2005", "incident:philadelphia-refinery-fire-2019"]
+    last_verified: 2026-12-19
+
+  - slug: oil-pipeline-system
+    name: Oil and products pipeline system
+    category: Oil and natural gas
+    summary: Pipelines with pump stations, tank farms and control rooms that move crude oil and refined products over long distances.
+    details:
+      purpose: Transport crude oil to refineries and refined products to terminals efficiently and continuously.
+      economic_role: Pipelines move large volumes of liquids at low cost, and some regions depend heavily on one or two product pipelines for fuel supply.
+      product_categories: [Crude oil transportation, Refined products transportation, Batch scheduling services, Tank storage]
+      resource_requirements: [Pump stations and electric power, Pipeline control center, SCADA and leak detection, Right-of-way access, Tank storage at origins and destinations]
+      workforce_roles: [Pipeline controllers, Field technicians, Integrity engineers, Right-of-way and damage prevention staff, Schedulers]
+      manufacturing_functions: [Pumping, Batch scheduling, Pressure control, Leak detection, Integrity inspection, Measurement and custody transfer]
+      environmental_considerations: Spills can contaminate soil and water; integrity management, leak detection and spill response planning reduce risk.
+      safety_practices: [Pipeline integrity management, Control room management, Damage prevention and one-call programs, Emergency response planning with local responders]
+      cybersecurity_requirements: [Meet TSA security directive requirements where applicable, Segment pipeline SCADA from business networks, Plan and test manual operation and restart, Govern remote access, Maintain incident response and recovery plans]
+      regulations: [phmsa-pipeline-safety-regulations, phmsa-control-room-management, tsa-pipeline-security-directives, tsa-pipeline-security-guidelines, api-1164]
+      sustainability_opportunities: [Improved leak detection, Pump electrification and efficiency, Integrity technology, Transport of lower-carbon fuels]
+    sources: [phmsa, tsa-pipeline, cisa-colonial]
+    related: ["BELONGS_TO segment:petroleum", "category:pipelines-and-midstream", "industry:486110", "industry:486910", "material:crude-oil", "material:refined-products", "technology:pipeline-scada-and-leak-detection", "REGULATED_BY regulation:tsa-pipeline-security-directives", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "safety:pipeline-integrity-management", "safety:control-room-management", "control:manual-operations-readiness", "incident:colonial-pipeline-ransomware-2021"]
+    last_verified: 2026-12-19
+
+  - slug: compressor-station
+    name: Natural gas compressor station
+    category: Oil and natural gas
+    summary: Facilities along gas transmission pipelines that boost pressure to keep gas moving toward customers.
+    details:
+      purpose: Maintain pipeline pressure and flow over long distances using gas-fired or electric compressors.
+      economic_role: Compressor stations are essential to transmission pipeline capacity; their reliability directly affects deliveries to power plants and distribution systems.
+      product_categories: [Gas compression and transportation, Pressure management]
+      resource_requirements: [Fuel gas or electricity, Compressors and engines or motors, Remote monitoring and control, Station power and backup]
+      workforce_roles: [Compressor technicians, Gas controllers, Mechanical and electrical technicians, Environmental staff]
+      manufacturing_functions: [Gas compression, Cooling, Filtration and separation, Measurement, Emergency shutdown]
+      environmental_considerations: Gas-fired compressors emit greenhouse gases and nitrogen oxides, and stations can leak or vent methane. Noise is a community concern.
+      safety_practices: [Emergency shutdown systems, Fire and gas detection, Pipeline integrity and pressure control, Cold-weather preparedness]
+      cybersecurity_requirements: [Segment station controls from business networks, Secure remote telemetry to control centers, Govern vendor access, Maintain local manual operation capability, Follow TSA pipeline security requirements where applicable]
+      regulations: [phmsa-pipeline-safety-regulations, phmsa-control-room-management, tsa-pipeline-security-directives, epa-ghgrp]
+      sustainability_opportunities: [Electric-drive compression, Methane emission reduction, Waste heat recovery]
+    sources: [phmsa, eia-energy-explained]
+    related: ["BELONGS_TO segment:natural-gas", "category:pipelines-and-midstream", "industry:486210", "material:natural-gas", "technology:pipeline-scada-and-leak-detection", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "safety:cold-weather-preparedness"]
+    last_verified: 2026-12-19
+
+  - slug: underground-gas-storage
+    name: Underground natural gas storage
+    category: Oil and natural gas
+    summary: Depleted reservoirs, aquifers and salt caverns used to store natural gas for withdrawal during peak demand.
+    details:
+      purpose: Store gas during lower-demand periods and deliver it during winter peaks or supply disruptions.
+      economic_role: Storage balances seasonal and daily demand, supports pipeline reliability and price stability, and is a key resilience asset during cold weather.
+      product_categories: [Seasonal storage, Peak deliverability, Pipeline balancing services]
+      resource_requirements: [Suitable geologic formation, Injection and withdrawal wells, Compression, Pipeline connections]
+      workforce_roles: [Storage operators, Reservoir engineers, Well technicians, Integrity specialists]
+      manufacturing_functions: [Injection, Withdrawal, Well integrity monitoring, Compression, Dehydration]
+      environmental_considerations: Well integrity failures can release methane; well monitoring and integrity programs are central to environmental protection.
+      safety_practices: [Well integrity management, Monitoring and inspection, Emergency response planning, Management of change]
+      cybersecurity_requirements: [Segment storage controls from business systems, Secure remote monitoring, Govern remote access, Maintain manual operation readiness]
+      regulations: [phmsa-pipeline-safety-regulations, epa-ghgrp]
+      sustainability_opportunities: [Improved leak monitoring, Hydrogen storage research]
+    sources: [phmsa, doe-aliso-canyon]
+    related: ["BELONGS_TO segment:natural-gas", "segment:energy-storage", "category:pipelines-and-midstream", "industry:486210", "material:natural-gas", "incident:aliso-canyon-leak-2015", "safety:pipeline-integrity-management"]
+    last_verified: 2026-12-19
+
+  - slug: lng-terminal
+    name: LNG terminal
+    category: Oil and natural gas
+    summary: Facilities that cool natural gas into a liquid for shipment by tanker, or warm imported LNG back into gas for pipelines.
+    details:
+      purpose: Liquefy natural gas for export or regasify imported LNG, and store LNG in insulated tanks.
+      economic_role: LNG terminals connect domestic gas production to global markets; smaller LNG peak-shaving plants help local utilities meet winter peaks.
+      product_categories: [Liquefied natural gas, Regasified natural gas, LNG storage and ship loading]
+      resource_requirements: [Pipeline gas supply, Large electric or gas-driven compression, Cryogenic storage tanks, Marine berths]
+      workforce_roles: [Plant operators, Marine terminal staff, Cryogenic equipment technicians, Process safety engineers, Security staff]
+      manufacturing_functions: [Pretreatment, Liquefaction, Cryogenic storage, Ship loading or unloading, Regasification]
+      environmental_considerations: Liquefaction is energy intensive and emits greenhouse gases; terminals also affect coastal environments and must manage flaring and methane.
+      safety_practices: [Process safety management, Cryogenic hazard controls, Fire and gas detection, Marine safety coordination, Emergency planning with port authorities]
+      cybersecurity_requirements: [Separate process and safety systems from business networks, Coordinate with port and maritime security, Govern vendor access, Monitor industrial networks, Maintain offline backups]
+      regulations: [phmsa-pipeline-safety-regulations, osha-psm, epa-ghgrp, isa-iec-62443]
+      sustainability_opportunities: [Electrified liquefaction, Carbon capture, Methane leak reduction]
+    sources: [eia-energy-explained, phmsa]
+    related: ["BELONGS_TO segment:natural-gas", "category:pipelines-and-midstream", "material:natural-gas", "technology:safety-instrumented-systems", "sector:transportation-systems"]
+    last_verified: 2026-12-19
+
+  - slug: petroleum-terminal
+    name: Petroleum terminal
+    category: Oil and natural gas
+    summary: Bulk storage and loading facilities that receive fuels by pipeline or water and load them onto trucks, rail cars or vessels for local delivery.
+    details:
+      purpose: Store, blend and distribute refined products and crude oil.
+      economic_role: Terminals are the last bulk link in the fuel supply chain before retail stations, airports and end users; their inventories buffer disruptions.
+      product_categories: [Fuel storage, Truck rack loading, Additive injection and blending, Marine and rail loading]
+      resource_requirements: [Pipeline or marine receipts, Storage tanks, Loading racks, Terminal automation systems]
+      workforce_roles: [Terminal operators, Maintenance technicians, Schedulers, Truck drivers]
+      manufacturing_functions: [Receipt, Storage, Blending, Loading, Inventory accounting]
+      environmental_considerations: Vapour emissions and spills are the main concerns; vapour recovery and spill prevention control plans address them.
+      safety_practices: [Fire protection, Overfill prevention, Spill prevention and control, Hazard communication, Emergency planning]
+      cybersecurity_requirements: [Protect terminal automation and loading rack systems, Segment from corporate networks, Govern remote access, Plan for manual loading operations]
+      regulations: [cisa-cpg, nist-csf-2, epa-ghgrp]
+      sustainability_opportunities: [Vapour recovery, Renewable fuel blending, Tank emission controls]
+    sources: [eia-energy-explained, cisa-energy-sector]
+    related: ["BELONGS_TO segment:petroleum", "category:fuel-terminals-and-storage", "industry:424710", "material:refined-products", "guidance:fuel-supply-emergencies"]
+    last_verified: 2026-12-19
+
+  - slug: coal-mine
+    name: Coal mine
+    category: Coal
+    summary: Surface or underground operations that extract coal and prepare it for shipment to power plants, steel mills and export terminals.
+    details:
+      purpose: Extract and prepare coal for use as fuel or metallurgical feedstock.
+      economic_role: Mines supply fuel to coal-fired plants and steelmakers and support employment in coal regions, though production has declined as plants retire.
+      product_categories: [Thermal coal, Metallurgical coal, Prepared and blended coal]
+      resource_requirements: [Heavy mining equipment, Electricity, Water for preparation, Rail or barge loading]
+      workforce_roles: [Miners, Equipment operators, Preparation plant operators, Mine engineers, Safety inspectors]
+      manufacturing_functions: [Overburden removal or underground extraction, Haulage, Crushing and washing, Loading for shipment, Reclamation]
+      environmental_considerations: Mining disturbs land and can affect water quality; methane may be released from coal seams; reclamation is required after mining.
+      safety_practices: [Ground control, Ventilation and methane monitoring, Dust control, Equipment safety, Emergency response and mine rescue]
+      cybersecurity_requirements: [Protect ventilation and monitoring control systems, Segment operational networks, Govern vendor access to equipment telematics]
+      regulations: [epa-ghgrp, nist-csf-2]
+      sustainability_opportunities: [Mine methane capture, Reclamation and land reuse, Renewable energy on former mine land]
+    sources: [eia-energy-explained]
+    related: ["BELONGS_TO segment:coal", "category:power-generation", "industry:212114", "industry:212115", "material:coal", "facility:thermal-power-plant"]
+    last_verified: 2026-12-19

@@ -1,0 +1,477 @@
+table: incidents
+# Energy sector incidents summarized from official public investigations and advisories for lessons learned.
+# Facts reviewed on 2026-12-19 against the cited official sources; anything not established there is listed
+# under `unknowns`. No causes are stated beyond what investigators published. Facilities and organisations
+# are named only where the public investigation names them. Lessons are defensive; no attack methods,
+# exploit details or procedures that could cause harm are described.
+sources:
+  - {slug: cisa-crashoverride, name: "Alert TA17-163A: CrashOverride Malware", publisher: Cybersecurity and Infrastructure Security Agency, url: "https://www.cisa.gov/news-events/alerts/2017/06/12/crashoverride-malware", license: U.S. Government work (public domain), access_method: manual}
+items:
+  # ------------------------------------------------------------------ grid reliability events
+  - slug: northeast-blackout-2003
+    name: Northeast blackout (2003)
+    category: Grid reliability events
+    summary: On 14 August 2003 a cascading failure of the power grid cut electricity to about 50 million people in the northeastern and midwestern United States and Ontario, Canada. It led directly to mandatory, enforceable reliability standards.
+    date: "2003-08-14"
+    incident_category: Grid reliability event
+    investigation_status: "Complete. U.S.-Canada Power System Outage Task Force final report published April 2004."
+    official_url: "https://www.energy.gov/oe/downloads/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and"
+    details:
+      documented_facts:
+        - The blackout began on the afternoon of 14 August 2003 and spread across parts of eight U.S. states and the Canadian province of Ontario.
+        - The task force reported that about 50 million people lost power; restoration took up to several days in some areas.
+        - The sequence began in northern Ohio, where several high-voltage transmission lines sagged into trees and tripped, overloading other lines until the system cascaded.
+        - The task force identified FirstEnergy and the Midwest ISO (the reliability coordinator) among the entities whose actions and tools contributed.
+      consequences: Widespread loss of electricity, disruption of water systems, transport, communications and businesses, and large economic losses across the affected region.
+      findings:
+        - The task force grouped the causes into inadequate system understanding, inadequate situational awareness, inadequate tree trimming and inadequate diagnostic support from the reliability coordinator.
+        - A failure of the control room alarm and logging function left operators unaware that the system was degrading.
+        - The reliability coordinator's state estimator and real-time analysis tools were not providing effective information during the critical period.
+        - Voluntary reliability standards at the time were not consistently followed or enforced.
+      unknowns: []
+      remediation: The task force made recommendations, the first of which was to make reliability standards mandatory and enforceable with penalties. Congress did so through the Energy Policy Act of 2005, which created FPA section 215; NERC was certified as the Electric Reliability Organization and mandatory standards took effect in 2007, including vegetation management and operator tool requirements.
+    lessons:
+      - {lesson: "Operators need reliable alarms and real-time tools, and they need to know quickly when those tools themselves have failed.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Vegetation management along transmission corridors is a reliability control, not a cosmetic task.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Reliability coordinators and neighbouring operators need shared visibility and clear authority to act during emergencies.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Reliability practices work best when they are mandatory, audited and enforced.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [blackout-2003-report, nerc]
+    related: ["regulation:nerc-reliability-standards", "regulation:federal-power-act-215", "regulation:epact-2005", "safety:vegetation-management", "safety:system-restoration-and-black-start", "safety:control-room-management", "technology:energy-management-system", "org:nerc", "org:ferc", "org:miso", "org:doe", "segment:electricity", "facility:grid-control-center"]
+    last_verified: 2026-12-19
+
+  - slug: southwest-blackout-2011
+    name: Arizona-Southern California outages (2011)
+    category: Grid reliability events
+    summary: On 8 September 2011 the loss of a single high-voltage transmission line in Arizona set off a cascade that left about 2.7 million customers in Arizona, southern California and Baja California, Mexico without power.
+    date: "2011-09-08"
+    incident_category: Grid reliability event
+    investigation_status: "Complete. FERC and NERC staff joint report published April 2012."
+    official_url: "https://www.ferc.gov/sites/default/files/2020-05/04-27-2012-ferc-nerc-report.pdf"
+    details:
+      documented_facts:
+        - The event began in the afternoon of 8 September 2011 with the trip of a high-voltage transmission line in Arizona during switching work.
+        - The disturbance cascaded within minutes, causing outages in Arizona, southern California and Baja California.
+        - FERC and NERC reported that approximately 2.7 million customers lost power, some for up to about 12 hours.
+      consequences: Widespread customer outages, including in the San Diego area, with disruption to water, transport and other services.
+      findings:
+        - The report found that the system was not being operated in a secure state that could withstand the loss of a single element.
+        - Weaknesses in operations planning and next-day studies meant that entities did not anticipate the effect of the outage.
+        - Operators lacked adequate real-time situational awareness of conditions outside their own areas.
+        - The effects of lower-voltage facilities and of protection system settings and special protection schemes had not been adequately studied or coordinated.
+      unknowns: []
+      remediation: FERC and NERC issued recommendations on operations planning, real-time tools and data sharing, studying lower-voltage facilities, and reviewing protection systems and special protection schemes. Several entities faced enforcement actions.
+    lessons:
+      - {lesson: "Operations planning should study the impact of contingencies across neighbouring systems, not just one's own area.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Wide-area situational awareness and real-time data sharing between operators help prevent cascades.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Protection settings and special protection schemes should be reviewed together for unintended interactions.", kind: safety_lesson, evidence_status: verified}
+    sources: [ferc-nerc-2011-southwest, ferc, nerc]
+    related: ["regulation:nerc-reliability-standards", "safety:protection-and-control", "technology:protective-relays", "technology:energy-management-system", "technology:phasor-measurement-units", "control:protection-system-integrity", "org:ferc", "org:nerc", "org:wecc", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: winter-storm-uri-2021
+    name: Winter Storm Uri cold-weather outages (2021)
+    category: Grid reliability events
+    summary: In February 2021 extreme cold in Texas and the south-central United States caused widespread generator outages and natural gas supply shortfalls, leading to the largest controlled firm load shed event in U.S. history and loss of life.
+    date: "2021-02"
+    incident_category: Extreme weather event
+    investigation_status: "Complete. FERC-NERC-Regional Entity joint inquiry final report published November 2021."
+    official_url: "https://www.ferc.gov/media/february-2021-cold-weather-outages-texas-and-south-central-united-states-ferc-nerc-and"
+    details:
+      documented_facts:
+        - The event occurred in mid-February 2021 and affected the ERCOT, Southwest Power Pool and MISO South areas most severely.
+        - Grid operators ordered controlled firm load shed to prevent an uncontrolled system collapse; in ERCOT this lasted several days.
+        - The FERC-NERC report described it as the largest controlled firm load shed event in U.S. history.
+        - Freezing of generator components and natural gas fuel supply problems were the leading causes of unplanned generation outages.
+      consequences: Millions of people lost electricity and heat for extended periods during extreme cold, with loss of life, damage to homes and water system failures.
+      findings:
+        - Generating units were not adequately prepared for extreme cold; freeze-related failures were the largest single cause of outages.
+        - Natural gas production, gathering and processing declined sharply because of freezing and, in part, loss of power to gas facilities, reducing fuel supply to generators.
+        - Gas and electric interdependency was not adequately reflected in planning and load-shed procedures.
+        - Recommendations from earlier cold-weather events had not been fully implemented.
+      unknowns: []
+      remediation: The report made numerous recommendations, including mandatory cold-weather standards for generators, better gas-electric coordination, and protecting critical natural gas infrastructure from load shed. NERC developed cold-weather reliability standards in phases, and Texas enacted weatherization legislation in 2021.
+    lessons:
+      - {lesson: "Generators and fuel infrastructure should be winterized for local extreme conditions, with verified plans and inspections.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Load-shed plans should identify and protect facilities that the power system itself depends on, such as gas supply infrastructure.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Electricity and natural gas planning must account for their mutual dependence during extreme weather.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [ferc-nerc-uri-report, nerc]
+    related: ["safety:cold-weather-preparedness", "regulation:nerc-reliability-standards", "guidance:interdependency-planning", "guidance:natural-hazard-preparedness", "guidance:fuel-diversity-and-security", "org:ferc", "org:nerc", "org:ercot", "org:spp", "org:miso", "org:texas-re", "segment:electricity", "segment:natural-gas", "facility:natural-gas-processing-plant", "facility:thermal-power-plant"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ cyber incidents and advisories
+  - slug: colonial-pipeline-ransomware-2021
+    name: Colonial Pipeline ransomware attack (2021)
+    category: Cybersecurity incidents
+    summary: In May 2021 a ransomware attack on Colonial Pipeline's business IT systems led the company to shut down its fuel pipeline as a precaution, causing fuel supply disruptions across the southeastern United States.
+    date: "2021-05-07"
+    incident_category: Cybersecurity incident
+    investigation_status: "Attributed by the FBI to the DarkSide ransomware group. No full public technical investigation report has been released."
+    official_url: "https://www.cisa.gov/news-events/news/attack-colonial-pipeline-what-weve-learned-what-weve-done-over-past-two-years"
+    details:
+      documented_facts:
+        - On 7 May 2021 Colonial Pipeline discovered ransomware affecting its information technology systems and proactively halted pipeline operations.
+        - The FBI attributed the attack to the DarkSide ransomware group.
+        - The pipeline restarted operations on 12 May 2021, with normal service returning over the following days.
+        - The U.S. Department of Justice announced in June 2021 that it had seized a portion of the ransom payment.
+        - TSA issued its first pipeline cybersecurity security directive in late May 2021.
+      consequences: Fuel shortages and panic buying at retail stations in parts of the Southeast, airline fuel supply concerns and federal emergency actions to ease fuel transport.
+      findings:
+        - CISA has described the incident as showing how an attack on business IT systems can disrupt physical operations when operators lose confidence in their ability to operate safely or bill for product.
+        - The incident exposed the absence of mandatory cybersecurity requirements for pipelines at the time.
+      unknowns:
+        - Full technical details of the initial intrusion have not been published in an official investigation report. Company testimony to Congress indicated access through a legacy remote-access account that lacked multifactor authentication.
+      remediation: TSA issued mandatory security directives for designated pipeline operators, CISA and partners expanded ransomware guidance, and Congress passed the Cyber Incident Reporting for Critical Infrastructure Act in 2022.
+    lessons:
+      - {lesson: "Separate business IT from operational technology and plan how operations can continue safely if IT systems are lost.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Require multifactor authentication for all remote access and remove unused accounts.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Report incidents early to CISA and the FBI and keep offline backups and tested restoration plans.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-colonial, cisa-stopransomware, tsa-pipeline]
+    related: ["threat:ransomware", "threat:credential-compromise", "control:it-ot-segmentation", "control:multifactor-authentication", "control:offline-backups", "control:manual-operations-readiness", "regulation:tsa-pipeline-security-directives", "regulation:circia", "org:cisa", "org:tsa", "segment:petroleum", "facility:oil-pipeline-system", "guidance:fuel-supply-emergencies"]
+    last_verified: 2026-12-19
+
+  - slug: ukraine-grid-attacks-2015-2016
+    name: Cyber attacks on Ukraine's power grid (2015 and 2016)
+    category: Cybersecurity incidents
+    summary: In December 2015 coordinated cyber attacks on three Ukrainian electricity distribution companies caused power outages for about 225,000 customers; in December 2016 malware designed for grid control systems caused an outage at a transmission substation near Kyiv.
+    date: "2015-12-23"
+    incident_category: Cybersecurity incident
+    investigation_status: "Described in U.S. government alerts (ICS-CERT alert IR-ALERT-H-16-056-01, 2016; US-CERT alert TA17-163A, 2017). Publicly attributed by the United States and allies to Russian military intelligence in later statements."
+    official_url: "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01"
+    details:
+      documented_facts:
+        - On 23 December 2015 outages caused by external cyber intrusions affected three Ukrainian regional electricity distribution companies.
+        - ICS-CERT reported that about 225,000 customers lost power for several hours.
+        - The attackers operated breakers remotely, damaged field communication devices and wiped systems, and flooded customer call centres to hinder response.
+        - Utilities restored power by switching to manual operations.
+        - In December 2016 an attack using malware later named CrashOverride (also Industroyer) caused an outage at a transmission substation; US-CERT published an alert on the malware in June 2017.
+      consequences: Power outages for customers in winter, damaged control system equipment that took months to replace, and a global wake-up call about cyber-physical risk to grids.
+      findings:
+        - ICS-CERT reported that the 2015 attacks were well planned and coordinated across multiple companies.
+        - The ability of staff to operate the grid manually was critical to restoration.
+        - The 2016 malware showed that tools can be built to interact directly with grid control protocols.
+      unknowns:
+        - Some technical details remain classified or were reported only by private researchers.
+      remediation: Government alerts recommended application allowlisting, network segmentation, secure remote access, monitoring for malicious activity and incident response planning. The events informed grid cybersecurity planning and exercises internationally.
+    lessons:
+      - {lesson: "Keep staff trained and equipment ready to operate the grid manually when control systems cannot be trusted.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Restrict and monitor remote access to control systems, and segment them from business networks.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for attacks that combine control system disruption with communication and customer-service disruption.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-ukraine-2016, cisa-crashoverride, mitre-attack-ics]
+    related: ["threat:industrial-malware", "threat:cyber-physical", "threat:unauthorized-remote-access", "control:manual-operations-readiness", "control:remote-access-control", "control:network-segmentation", "control:application-allowlisting", "technology:scada", "technology:distribution-management-system", "technology:substation-automation", "org:cisa", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: volt-typhoon-advisory-2024
+    name: Volt Typhoon joint cybersecurity advisory (2024)
+    category: Cybersecurity advisories
+    summary: In February 2024 CISA, NSA, FBI and international partners warned that a People's Republic of China state-sponsored group, Volt Typhoon, had compromised IT environments of U.S. critical infrastructure organisations, including energy, apparently to pre-position for disruptive attacks.
+    date: "2024-02-07"
+    incident_category: Cybersecurity advisory
+    investigation_status: "Joint advisory AA24-038A issued 7 February 2024 by CISA, NSA, FBI and partner agencies; ongoing government response."
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a"
+    details:
+      documented_facts:
+        - The advisory stated that Volt Typhoon had compromised IT environments of critical infrastructure organisations in communications, energy, transportation systems and water and wastewater, in the continental United States and its territories.
+        - The authoring agencies assessed that the activity was intended to pre-position for disruptive or destructive cyber attacks in the event of a crisis or conflict, rather than for espionage alone.
+        - The group relied heavily on legitimate built-in tools and valid accounts ("living off the land") to avoid detection.
+        - In some cases the actors had maintained access for years.
+      consequences: No disruptive attack was reported in the advisory; the consequence was a heightened national-level risk that access could be used to disrupt critical services.
+      findings:
+        - The agencies urged organisations to apply mitigations and hunt for the activity, noting that it can be hard to distinguish from normal administration.
+        - Weaknesses exploited included internet-facing devices and weak credential practices.
+      unknowns:
+        - The full scope of affected organisations has not been made public.
+      remediation: The advisory and companion guidance recommended patching internet-facing systems, phishing-resistant multifactor authentication, centralized logging with long retention, behavioural detection of living-off-the-land techniques, segmentation of OT from IT and planning for compromise.
+    lessons:
+      - {lesson: "Collect and retain detailed logs centrally so that misuse of legitimate tools and accounts can be detected.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Prioritize patching and hardening of internet-facing devices and retire end-of-life equipment.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Assume an adversary may already be present and plan to detect, contain and operate through compromise.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-volt-typhoon, e-isac]
+    related: ["threat:state-sponsored-prepositioning", "threat:credential-compromise", "control:centralized-security-logging", "control:behavioral-analytics", "control:risk-based-patch-management", "control:it-ot-segmentation", "control:information-sharing-e-isac", "org:cisa", "org:e-isac", "sector:energy", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: pipedream-ics-tools-2022
+    name: ICS attack tools advisory (PIPEDREAM / INCONTROLLER, 2022)
+    category: Cybersecurity advisories
+    summary: In April 2022 DOE, CISA, NSA and FBI warned that an advanced threat actor had developed custom tools able to gain access to and manipulate certain industrial control devices, a capability relevant to energy and other sectors.
+    date: "2022-04-13"
+    incident_category: Cybersecurity advisory
+    investigation_status: "Joint advisory AA22-103A issued 13 April 2022 by DOE, CISA, NSA and FBI."
+    official_url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-103a"
+    details:
+      documented_facts:
+        - The advisory described custom-made tools for scanning, compromising and controlling certain programmable logic controllers and OPC UA servers once access to an OT network had been obtained.
+        - The tools were modular, allowing the actor to automate attacks against targeted devices.
+        - The advisory was issued before any publicly confirmed use of the tools against a victim; private researchers named the toolkit PIPEDREAM and INCONTROLLER.
+      consequences: No disruption was reported; the advisory signalled a significant capability that could cause loss of view or control in industrial processes.
+      findings:
+        - The agencies stressed that the affected devices were operating as designed, so defenses depend on architecture, access control and monitoring rather than a single patch.
+      unknowns:
+        - The advisory did not publicly attribute the tools to a specific actor.
+        - Whether the tools have been used against real targets has not been officially reported.
+      remediation: Recommended mitigations included isolating ICS networks, enforcing multifactor authentication for remote access, changing default passwords, restricting engineering workstations, monitoring OT traffic for unusual activity, keeping known-good backups of device configurations and maintaining tested incident response plans.
+    lessons:
+      - {lesson: "Isolate and segment OT networks and tightly control engineering workstations that can change device logic.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Monitor OT networks for unexpected device programming or configuration changes.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Keep offline, known-good copies of controller configurations to support safe recovery.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [cisa-pipedream, cisa-ics]
+    related: ["threat:industrial-malware", "threat:cyber-physical", "control:industrial-network-monitoring", "control:industrial-anomaly-detection", "control:it-ot-segmentation", "control:secure-backups", "technology:rtu-plc", "technology:ot-network-monitoring", "org:doe", "org:cisa", "sector:energy"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ physical attacks
+  - slug: metcalf-substation-attack-2013
+    name: Metcalf substation attack (2013)
+    category: Physical security incidents
+    summary: In April 2013 attackers fired on and damaged transformers at Pacific Gas and Electric's Metcalf transmission substation in California. Customer outages were avoided by rerouting power, but the attack prompted FERC to order a mandatory physical security standard.
+    date: "2013-04-16"
+    incident_category: Physical security incident
+    investigation_status: "Criminal investigation by law enforcement; no arrests were publicly reported as of the last check. FERC regulatory response complete."
+    official_url: "https://www.ferc.gov/industries-data/electric/industry-activities/physical-security"
+    details:
+      documented_facts:
+        - The attack occurred in the early morning of 16 April 2013 at a transmission substation in California.
+        - Gunfire damaged a number of transformers, and communication equipment in the area was also damaged.
+        - Grid operators rerouted power and customer outages were avoided; repairs took weeks.
+        - FERC directed NERC in March 2014 to develop physical security requirements, resulting in CIP-014.
+      consequences: Costly equipment damage and repair time, and national recognition that the physical security of critical substations is a reliability issue.
+      findings:
+        - FERC concluded that mandatory standards were needed so that owners of critical facilities identify them and protect them against physical attack.
+      unknowns:
+        - The perpetrators and their motive have not been publicly identified.
+      remediation: NERC CIP-014 Physical Security was approved in 2014; utilities invested in physical protection, monitoring and spare equipment programs.
+    lessons:
+      - {lesson: "Identify which substations are most critical to reliability and protect them in proportion to their importance.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Plan for long equipment replacement times through spare transformer programs and system redundancy.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Coordinate with law enforcement and report suspicious activity around grid facilities.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [ferc-metcalf]
+    related: ["threat:physical-attacks-on-grid-assets", "regulation:nerc-cip-014", "control:substation-physical-protection", "guidance:perimeter-and-substation-protection", "guidance:spare-transformer-strategies", "guidance:law-enforcement-coordination", "facility:transmission-substation", "org:ferc", "org:nerc", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  - slug: moore-county-substation-attacks-2022
+    name: Moore County substation attacks (2022)
+    category: Physical security incidents
+    summary: In December 2022 gunfire damaged two electric substations in Moore County, North Carolina, cutting power to tens of thousands of customers for several days and prompting FERC to order a review of the physical security standard.
+    date: "2022-12-03"
+    incident_category: Physical security incident
+    investigation_status: "Criminal investigation by law enforcement; no one had been publicly charged as of the last check (re-verify). FERC directed a NERC review in December 2022."
+    official_url: "https://www.ferc.gov/news-events/news/ferc-directs-nerc-evaluate-physical-security-standard"
+    details:
+      documented_facts:
+        - On the evening of 3 December 2022 two substations in Moore County, North Carolina were damaged by gunfire.
+        - Tens of thousands of customers lost power, and restoration took several days while damaged equipment was repaired or replaced.
+        - A state of emergency and curfew were declared locally during the outage.
+        - On 15 December 2022 FERC directed NERC to evaluate the adequacy of the CIP-014 physical security standard.
+      consequences: Multi-day outages in winter affecting homes, businesses and public services, and renewed national attention on substation security.
+      findings:
+        - FERC's order asked NERC to examine whether CIP-014's applicability criteria and required protections were sufficient, given that the attacked facilities were not necessarily within the standard's scope.
+      unknowns:
+        - The perpetrators and motive have not been officially established in public records as of the last check.
+      remediation: NERC reported to FERC in 2023 on the adequacy of CIP-014 and potential changes; utilities and federal agencies increased attention to physical protection, monitoring and rapid restoration.
+    lessons:
+      - {lesson: "Physical security planning should consider distribution-level and local impacts, not only bulk system criticality.", kind: defensive_recommendation, evidence_status: verified}
+      - {lesson: "Rapid restoration capability, including spare equipment and mobile substations, limits the consequences of physical attacks.", kind: defensive_recommendation, evidence_status: preliminary}
+      - {lesson: "Public communication during multi-day outages is part of the response.", kind: safety_lesson, evidence_status: preliminary}
+    sources: [doe-moore-county]
+    related: ["threat:physical-attacks-on-grid-assets", "regulation:nerc-cip-014", "control:substation-physical-protection", "guidance:perimeter-and-substation-protection", "guidance:public-communication-during-outages", "guidance:spare-equipment-security", "facility:distribution-substation", "org:ferc", "org:nerc", "segment:electricity"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ pipeline and gas incidents
+  - slug: san-bruno-pipeline-2010
+    name: San Bruno natural gas pipeline rupture (2010)
+    category: Pipeline incidents
+    summary: In September 2010 a Pacific Gas and Electric natural gas transmission pipeline ruptured and the escaping gas ignited in a residential neighbourhood of San Bruno, California, killing eight people and destroying dozens of homes.
+    date: "2010-09-09"
+    incident_category: Pipeline accident
+    investigation_status: "Complete. NTSB pipeline accident report PAR-11-01 adopted August 2011."
+    official_url: "https://www.ntsb.gov/investigations/AccidentReports/Pages/PAR1101.aspx"
+    details:
+      documented_facts:
+        - The rupture occurred on the evening of 9 September 2010 in a residential area of San Bruno, California.
+        - The NTSB reported eight fatalities, many injuries and the destruction of 38 homes.
+        - It took the operator well over an hour to stop the flow of gas to the rupture.
+      consequences: Loss of life, destruction of a neighbourhood and a major overhaul of pipeline safety oversight in California and nationally.
+      findings:
+        - The NTSB determined that the probable cause was the operator's inadequate quality assurance and control during a 1956 pipeline relocation project, which allowed installation of a substandard pipe section with a defective weld, and an inadequate integrity management program that failed to detect and repair it.
+        - Contributing factors included weak oversight by the state regulator and PHMSA, and the lack of automatic or remotely controlled shutoff valves.
+        - Poorly planned electrical work at a terminal led to a pressure increase in the line before the rupture.
+      unknowns: []
+      remediation: The NTSB issued recommendations on records verification, pressure testing of older pipe, automatic and remote shutoff valves and emergency response. Congress passed the Pipeline Safety, Regulatory Certainty, and Job Creation Act of 2011, and PHMSA later adopted new gas transmission requirements.
+    lessons:
+      - {lesson: "Accurate, traceable records of pipe materials and construction are a safety control; unverified records should trigger testing.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Integrity management programs must be driven by real risk data, not assumptions.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "The ability to isolate a ruptured line quickly limits harm; plan valve placement and control room response for it.", kind: safety_lesson, evidence_status: verified}
+    sources: [ntsb-san-bruno, phmsa]
+    related: ["safety:pipeline-integrity-management", "safety:control-room-management", "regulation:phmsa-pipeline-safety-regulations", "regulation:phmsa-control-room-management", "org:ntsb", "org:phmsa", "segment:natural-gas"]
+    last_verified: 2026-12-19
+
+  - slug: merrimack-valley-gas-2018
+    name: Merrimack Valley natural gas explosions and fires (2018)
+    category: Pipeline incidents
+    summary: In September 2018 over-pressurization of a low-pressure natural gas distribution system operated by Columbia Gas of Massachusetts caused a series of fires and explosions in Lawrence, Andover and North Andover, Massachusetts.
+    date: "2018-09-13"
+    incident_category: Pipeline accident
+    investigation_status: "Complete. NTSB pipeline accident report PAR-19-02 adopted September 2019."
+    official_url: "https://www.ntsb.gov/investigations/AccidentReports/Pages/PAR1902.aspx"
+    details:
+      documented_facts:
+        - On 13 September 2018 high-pressure gas entered a low-pressure distribution system, causing fires and explosions in many homes and buildings.
+        - One person was killed and others, including firefighters, were injured; many structures were damaged or destroyed.
+        - The over-pressurization occurred during a cast-iron main replacement project, when pressure-sensing lines were left connected to a main that had been taken out of service.
+        - Gas service to thousands of customers was shut off for an extended period while the system was rebuilt.
+      consequences: A fatality, injuries, property destruction and months of disrupted gas service for the affected communities.
+      findings:
+        - The NTSB determined that the probable cause was weak engineering management that did not adequately plan, review, sequence and oversee the construction project.
+        - The work package did not account for the location of the regulator sensing lines.
+        - The low-pressure system relied on regulators without adequate protection against over-pressurization.
+      unknowns: []
+      remediation: The NTSB recommended professional engineer review of gas infrastructure projects, better records, management of change and over-pressure protection. Massachusetts required professional engineer sign-off, and the PIPES Act of 2020 included provisions addressing distribution system safety.
+    lessons:
+      - {lesson: "Engineering changes to gas distribution systems need formal management of change with qualified engineering review.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Complete, accurate records of system components such as sensing lines are essential for safe construction.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Low-pressure systems should have protection against over-pressurization and rapid shutdown capability.", kind: safety_lesson, evidence_status: verified}
+    sources: [ntsb-merrimack, phmsa]
+    related: ["safety:management-of-change", "safety:pipeline-integrity-management", "control:engineering-change-management", "regulation:phmsa-pipeline-safety-regulations", "org:ntsb", "org:phmsa", "segment:natural-gas", "guidance:emergency-response-planning"]
+    last_verified: 2026-12-19
+
+  - slug: aliso-canyon-leak-2015
+    name: Aliso Canyon underground gas storage leak (2015-2016)
+    category: Pipeline incidents
+    summary: From October 2015 to February 2016 a well at the Aliso Canyon natural gas storage field near Los Angeles leaked large amounts of natural gas, displacing thousands of nearby residents and prompting new federal rules for underground storage.
+    date: "2015-10-23"
+    incident_category: Environmental incident
+    investigation_status: "Complete. Federal Interagency Task Force report issued October 2016; independent root cause analysis for California regulators published 2019."
+    official_url: "https://www.energy.gov/articles/report-ensuring-safe-and-reliable-underground-natural-gas-storage"
+    details:
+      documented_facts:
+        - The leak from a storage well operated by Southern California Gas Company was discovered on 23 October 2015.
+        - The well was sealed in February 2016 after a relief well intercepted it.
+        - Thousands of households in the nearby community were temporarily relocated.
+        - A federal interagency task force led by DOE and PHMSA reviewed underground storage safety and issued recommendations in October 2016.
+      consequences: A large release of methane, community health complaints and relocations, and constraints on regional gas and electric reliability while the field's use was restricted.
+      findings:
+        - The independent root cause analysis found that the well casing failed due to external corrosion and that the operator lacked a risk assessment and well integrity program that might have detected it.
+        - The interagency task force found that many storage wells nationally were old and relied on single points of failure.
+      unknowns: []
+      remediation: PHMSA issued minimum federal safety standards for underground natural gas storage (interim rule 2016, final rule 2020), and California adopted stricter storage regulations.
+    lessons:
+      - {lesson: "Wells and storage assets need risk-based integrity management, including monitoring and inspection of casings over their lifetime.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Avoid designs with single points of failure where a leak cannot be quickly controlled.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Gas storage outages can affect electricity reliability; plan for these interdependencies.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [doe-aliso-canyon, phmsa]
+    related: ["facility:underground-gas-storage", "safety:pipeline-integrity-management", "regulation:phmsa-pipeline-safety-regulations", "guidance:interdependency-planning", "org:doe", "org:phmsa", "segment:natural-gas", "material:natural-gas"]
+    last_verified: 2026-12-19
+
+  # ------------------------------------------------------------------ nuclear and oil
+  - slug: three-mile-island-1979
+    name: Three Mile Island Unit 2 accident (1979)
+    category: Nuclear incidents
+    summary: In March 1979 a combination of equipment failure, design problems and operator errors led to a partial meltdown of the Unit 2 reactor at Three Mile Island, Pennsylvania, the most serious accident in U.S. commercial nuclear power history.
+    date: "1979-03-28"
+    incident_category: Nuclear accident
+    investigation_status: "Complete. Investigated by the President's Commission (Kemeny Commission) and the NRC; summarized in the NRC backgrounder."
+    official_url: "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/3mile-isle.html"
+    details:
+      documented_facts:
+        - The accident began on 28 March 1979 at Unit 2 of the Three Mile Island plant near Middletown, Pennsylvania.
+        - A relief valve stuck open, allowing reactor coolant to escape, while instrumentation did not clearly show operators that it was open.
+        - Operators, misreading the situation, reduced emergency cooling water, and the reactor core was severely damaged.
+        - The NRC states that the small radioactive releases had no detectable health effects on plant workers or the public.
+      consequences: Permanent loss of the reactor, a lengthy and costly cleanup, public anxiety and evacuation advice for pregnant women and young children nearby, and sweeping changes to nuclear regulation.
+      findings:
+        - The NRC backgrounder attributes the accident to a combination of equipment malfunctions, design-related problems and worker errors.
+        - Weaknesses were identified in operator training, control room design, emergency planning and the NRC's own oversight.
+      unknowns: []
+      remediation: The NRC strengthened emergency planning, operator training and licensing, human factors in control rooms, plant design and equipment requirements, resident inspector programs and event analysis. The industry created the Institute of Nuclear Power Operations.
+    lessons:
+      - {lesson: "Control room displays must make the true plant state clear to operators, especially during abnormal events.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Operator training should cover diagnosing unexpected conditions, not just following routine procedures.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Offsite emergency planning and clear public communication are essential parts of nuclear safety.", kind: safety_lesson, evidence_status: verified}
+    sources: [nrc-backgrounder-tmi, nrc]
+    related: ["safety:nuclear-safety-culture", "safety:emergency-planning", "safety:control-room-management", "regulation:nrc-10-cfr-50", "control:human-oversight", "facility:nuclear-power-plant", "technology:light-water-reactor", "org:nrc", "segment:nuclear-power"]
+    last_verified: 2026-12-19
+
+  - slug: deepwater-horizon-2010
+    name: Deepwater Horizon explosion and oil spill (2010)
+    category: Oil and gas incidents
+    summary: In April 2010 a blowout of the Macondo well in the Gulf of Mexico caused an explosion and fire on the Deepwater Horizon drilling rig that killed 11 workers and led to the largest marine oil spill in U.S. history.
+    date: "2010-04-20"
+    incident_category: Industrial accident
+    investigation_status: "Complete. National Commission on the BP Deepwater Horizon Oil Spill and Offshore Drilling report published January 2011; other federal investigations also completed."
+    official_url: "https://www.govinfo.gov/app/details/GPO-OILCOMMISSION"
+    details:
+      documented_facts:
+        - The blowout and explosion occurred on 20 April 2010 on the Deepwater Horizon rig drilling the Macondo well.
+        - Eleven workers were killed.
+        - Oil flowed from the well until it was capped in July 2010 and later permanently sealed.
+        - The rig sank two days after the explosion.
+      consequences: Loss of life, extensive damage to marine and coastal environments, fisheries and tourism, and major changes to offshore regulation.
+      findings:
+        - The National Commission found that the blowout was the product of identifiable mistakes reflecting systemic failures of risk management by the companies involved.
+        - Failures included the cement barrier at the bottom of the well, misinterpretation of a key well integrity test and failure of the blowout preventer to seal the well.
+        - The Commission found that federal regulation and oversight of offshore drilling had been inadequate.
+      unknowns: []
+      remediation: The federal offshore regulator was reorganized into separate agencies for resource management, safety and environmental enforcement, and revenue collection; new rules on well control and safety and environmental management systems were adopted.
+    lessons:
+      - {lesson: "Decisions that trade schedule or cost against safety barriers need explicit risk review and clear authority to stop work.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Critical safety equipment must be tested and maintained so that it works under real emergency conditions.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Regulators need independence, expertise and resources to oversee high-hazard operations.", kind: safety_lesson, evidence_status: verified}
+    sources: [boem-deepwater]
+    related: ["safety:defense-in-depth", "safety:process-safety-management", "safety:incident-investigation", "facility:oil-and-gas-production-site", "material:crude-oil", "segment:petroleum"]
+    last_verified: 2026-12-19
+
+  - slug: bp-texas-city-2005
+    name: BP Texas City refinery explosion (2005)
+    category: Refinery incidents
+    summary: An explosion and fire during startup of a process unit at the BP Texas City refinery in Texas killed 15 people and injured 180. It became a defining case for process safety culture and corporate oversight.
+    date: "2005-03-23"
+    incident_category: Industrial accident
+    investigation_status: "Complete. CSB final report approved March 2007."
+    official_url: "https://www.csb.gov/bp-america-texas-city-refinery-explosion/"
+    details:
+      documented_facts:
+        - The incident occurred on 23 March 2005 during startup of an isomerization unit at the refinery.
+        - The CSB reported 15 deaths and 180 injuries.
+        - Many of those killed were in temporary trailers located near the unit.
+        - The CSB approved its final report in March 2007.
+      consequences: Loss of life, serious injuries, major facility damage and lasting changes in how industry and regulators view process safety leadership.
+      findings:
+        - The CSB concluded that organizational and safety deficiencies at all levels of the corporation contributed to the disaster.
+        - The CSB identified weaknesses in process safety culture, oversight, and the use of personal-injury rates as a measure of process safety.
+        - Siting of occupied temporary buildings near hazardous process areas was a key issue.
+      unknowns: []
+      remediation: The CSB issued recommendations to the company, industry bodies and regulators. Industry guidance on facility siting and process safety performance indicators was developed afterwards.
+    lessons:
+      - {lesson: "Process safety needs its own leading and lagging indicators; low personal-injury rates do not show that major-accident risks are controlled.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Occupied buildings should be sited with regard to the hazards of nearby process units, especially during startups and shutdowns.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Boards and senior leaders should receive and act on process safety information, including audit findings and near misses.", kind: defensive_recommendation, evidence_status: verified}
+    sources: [csb-bp-texas-city]
+    related: ["safety:process-safety-management", "safety:management-of-change", "regulation:osha-psm", "facility:petroleum-refinery", "org:csb", "org:osha", "segment:petroleum"]
+    last_verified: 2026-12-19
+
+  - slug: philadelphia-refinery-fire-2019
+    name: Philadelphia Energy Solutions refinery fire and explosions (2019)
+    category: Refinery incidents
+    summary: In June 2019 a corroded pipe elbow in the alkylation unit of the Philadelphia Energy Solutions refinery ruptured, releasing hydrocarbons and hydrofluoric acid that ignited and caused a series of explosions. The refinery never restarted.
+    date: "2019-06-21"
+    incident_category: Industrial accident
+    investigation_status: "Complete. CSB final report released October 2022."
+    official_url: "https://www.csb.gov/philadelphia-energy-solutions-pes-refinery-fire-and-explosions-/"
+    details:
+      documented_facts:
+        - The incident occurred in the early morning of 21 June 2019 in the refinery's hydrofluoric acid alkylation unit.
+        - A pipe elbow that had thinned from corrosion ruptured, releasing process fluid that formed a vapour cloud and ignited.
+        - Several explosions followed; the CSB reported a small number of minor worker injuries and no fatalities.
+        - The refinery shut down after the incident and the owner filed for bankruptcy.
+      consequences: Extensive damage to the refinery, permanent closure of a major East Coast refinery and community concern about hydrofluoric acid hazards.
+      findings:
+        - The CSB found that the elbow had corroded faster than nearby piping because of its material composition, and the refinery's inspection program had not identified the thinning.
+        - The CSB found weaknesses in safeguards to isolate the release and in the remote isolation capability of the unit.
+        - The CSB urged evaluation of inherently safer alternatives to hydrofluoric acid alkylation.
+      unknowns: []
+      remediation: The CSB recommended that EPA require refineries to evaluate safer alternatives to hydrofluoric acid alkylation and that industry improve guidance on corrosion inspection of components with variable composition.
+    lessons:
+      - {lesson: "Inspection programs should account for components that may corrode at different rates from the piping around them.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Remotely operated isolation valves help limit the size of a release.", kind: safety_lesson, evidence_status: verified}
+      - {lesson: "Periodically evaluate inherently safer technology alternatives for the most hazardous processes.", kind: safety_lesson, evidence_status: verified}
+    sources: [csb-philadelphia]
+    related: ["safety:process-safety-management", "safety:defense-in-depth", "regulation:osha-psm", "facility:petroleum-refinery", "org:csb", "segment:petroleum", "material:refined-products"]
+    last_verified: 2026-12-19

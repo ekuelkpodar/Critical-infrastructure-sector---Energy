@@ -1,0 +1,181 @@
+# Energy-sector ecosystem categories and their NAICS 2022 crosswalk.
+# Crosswalk codes and titles follow the official 2022 NAICS code file (https://www.census.gov/naics/).
+# A crosswalk entry means "businesses doing this activity are usually classified here". Several categories
+# map to industries that also serve non-energy customers, and different NAICS industries come from different
+# statistical programs - their figures must never be summed into a single energy total.
+# Examples are generic activities; no company names are used.
+table: industry_categories
+items:
+  - slug: power-generation
+    name: Power generation
+    category: Electricity
+    summary: Power plants that convert fuels, flowing water, wind, sunlight, nuclear fission and other energy sources into electricity.
+    details:
+      role: Generation supplies the energy the grid delivers. Plant owners include utilities, independent power producers, public power agencies and cooperatives, and they sell output under regulated rates, wholesale markets or long-term contracts.
+      examples: [Natural gas combined-cycle and peaking plants, Coal-fired steam plants, Nuclear plants, Hydroelectric and pumped storage plants, Wind and solar farms, Battery storage operating as a grid resource, Geothermal and biomass plants]
+      relationship_to_naics: Generation is classified in NAICS 22111 by energy source, from 221111 Hydroelectric to 221118 Other Electric Power Generation. Battery storage has no dedicated code. Generation owned by industrial facilities for their own use is counted with that facility's industry.
+    crosswalk:
+      - {system: NAICS2022, code: "22111", title: Electric Power Generation, note: Parent of the source-specific generation industries.}
+      - {system: NAICS2022, code: "221111", title: Hydroelectric Power Generation, note: Includes pumped storage.}
+      - {system: NAICS2022, code: "221112", title: Fossil Fuel Electric Power Generation, note: Coal, gas and oil-fired plants.}
+      - {system: NAICS2022, code: "221113", title: Nuclear Electric Power Generation, note: Commercial reactors.}
+      - {system: NAICS2022, code: "221114", title: Solar Electric Power Generation, note: Photovoltaic and solar thermal.}
+      - {system: NAICS2022, code: "221115", title: Wind Electric Power Generation, note: Onshore and offshore wind.}
+      - {system: NAICS2022, code: "221116", title: Geothermal Electric Power Generation, note: Geothermal steam and binary plants.}
+      - {system: NAICS2022, code: "221117", title: Biomass Electric Power Generation, note: Wood, waste and landfill gas.}
+      - {system: NAICS2022, code: "221118", title: Other Electric Power Generation, note: Tidal and other sources.}
+    sources: [census-naics, eia-electricity]
+    related: ["segment:electricity", "segment:renewable-energy", "segment:nuclear-power", "facility:thermal-power-plant", "facility:combined-cycle-plant", "facility:nuclear-power-plant", "facility:hydroelectric-plant", "facility:wind-farm", "facility:solar-farm", "facility:battery-storage-facility", "industry:22111", "category:transmission-and-system-operation"]
+    last_verified: 2026-12-19
+
+  - slug: transmission-and-system-operation
+    name: Transmission and system operation
+    category: Electricity
+    summary: The high-voltage network that moves power in bulk, and the operators who balance supply and demand and keep the grid stable in real time.
+    details:
+      role: Transmission links generation to load centers and neighbouring regions. System operators - balancing authorities, reliability coordinators, and independent system operators and regional transmission organisations - dispatch resources, manage congestion and respond to contingencies.
+      examples: [High-voltage AC and DC transmission lines, Transmission substations and transformers, Balancing and dispatch, Reliability coordination, Wholesale market operation, Transmission planning and interconnection studies]
+      relationship_to_naics: Transmission and control are classified in 221121 Electric Bulk Power Transmission and Control. Many vertically integrated utilities also generate and distribute, and are classified by their primary activity.
+    crosswalk:
+      - {system: NAICS2022, code: "22112", title: "Electric Power Transmission, Control, and Distribution", note: Parent of transmission and distribution.}
+      - {system: NAICS2022, code: "221121", title: Electric Bulk Power Transmission and Control, note: Transmission operation and dispatch.}
+    sources: [census-naics, ferc-rto, nerc]
+    related: ["segment:electricity", "facility:transmission-substation", "facility:grid-control-center", "technology:energy-management-system", "technology:hvdc-transmission", "industry:221121", "org:nerc", "org:ferc", "regulation:ferc-order-1920", "regulation:nerc-reliability-standards", "category:electric-distribution"]
+    last_verified: 2026-12-19
+
+  - slug: electric-distribution
+    name: Electric distribution
+    category: Electricity
+    summary: Local utilities that deliver electricity from the transmission system to homes and businesses over medium- and low-voltage networks.
+    details:
+      role: Distribution utilities build and maintain feeders, distribution substations, transformers and meters, restore service after storms, and connect rooftop solar, batteries and electric vehicle chargers. Most are regulated by state public utility commissions or governed by public or cooperative boards.
+      examples: [Investor-owned distribution utilities, Municipal utilities, Rural electric cooperatives, Distribution operations centers, Meter and customer service operations, Electricity brokers and retail suppliers]
+      relationship_to_naics: Distribution and electricity brokering are classified in 221122 Electric Power Distribution.
+    crosswalk:
+      - {system: NAICS2022, code: "221122", title: Electric Power Distribution, note: Distribution systems and power brokers.}
+    sources: [census-naics, eia-electricity]
+    related: ["segment:electricity", "facility:distribution-substation", "technology:distribution-management-system", "technology:advanced-metering-infrastructure", "technology:derms", "industry:221122", "regulation:ieee-1547", "org:naruc", "org:appa", "org:nreca", "org:eei"]
+    last_verified: 2026-12-19
+
+  - slug: oil-and-gas-production
+    name: Oil and gas production
+    category: Oil and natural gas
+    summary: Exploration, drilling and production of crude oil and natural gas from onshore and offshore wells, and the service companies that support them.
+    details:
+      role: Producers find and develop reservoirs and operate wells; contractors drill, complete and service those wells. Production feeds gathering systems, processing plants and pipelines.
+      examples: [Onshore oil and gas production, Offshore production, Contract drilling, Well completion and servicing, Field gathering and initial processing, Natural gas liquids recovery]
+      relationship_to_naics: Producers are classified in NAICS 211 (211120 Crude Petroleum Extraction, 211130 Natural Gas Extraction); contract drilling and field services are in 213111 and 213112.
+    crosswalk:
+      - {system: NAICS2022, code: "2111", title: Oil and Gas Extraction, note: Producers of crude oil and natural gas.}
+      - {system: NAICS2022, code: "211120", title: Crude Petroleum Extraction, note: Oil-weighted production.}
+      - {system: NAICS2022, code: "211130", title: Natural Gas Extraction, note: Gas production and field NGL recovery.}
+      - {system: NAICS2022, code: "213111", title: Drilling Oil and Gas Wells, note: Contract drillers.}
+      - {system: NAICS2022, code: "213112", title: Support Activities for Oil and Gas Operations, note: Completion, servicing and other field services.}
+    sources: [census-naics, eia-energy-explained]
+    related: ["segment:petroleum", "segment:natural-gas", "material:crude-oil", "material:natural-gas", "material:natural-gas-liquids", "facility:oil-and-gas-production-site", "industry:211", "industry:213111", "industry:213112", "category:pipelines-and-midstream", "org:api"]
+    last_verified: 2026-12-19
+
+  - slug: refining-and-petroleum-products
+    name: Refining and petroleum products
+    category: Oil and natural gas
+    summary: Refineries that turn crude oil into gasoline, diesel, jet fuel and other products, including plants converted to make renewable fuels.
+    details:
+      role: Refining converts crude oil into fuels that meet regional and seasonal specifications. Refinery output, location and outages strongly influence regional fuel supply and prices.
+      examples: [Crude distillation, Catalytic cracking and hydrocracking, Reforming and treating, Fuel blending, Renewable diesel production at converted refineries, Asphalt and lubricant production]
+      relationship_to_naics: Petroleum refineries are classified in 324110. Other parts of NAICS 324, such as asphalt paving products and lubricants, are related but not fuel refining.
+    crosswalk:
+      - {system: NAICS2022, code: "3241", title: Petroleum and Coal Products Manufacturing, note: Includes refineries and other petroleum product makers.}
+      - {system: NAICS2022, code: "324110", title: Petroleum Refineries, note: Fuel refining.}
+    sources: [census-naics, eia-energy-explained]
+    related: ["segment:petroleum", "segment:hydrogen-and-emerging-fuels", "material:crude-oil", "material:refined-products", "facility:petroleum-refinery", "industry:324110", "regulation:osha-psm", "safety:process-safety-management", "incident:bp-texas-city-2005", "incident:philadelphia-refinery-fire-2019", "category:fuel-terminals-and-storage"]
+    last_verified: 2026-12-19
+
+  - slug: pipelines-and-midstream
+    name: Pipelines and midstream
+    category: Oil and natural gas
+    summary: The gathering lines, processing plants, transmission pipelines, compressor and pump stations and storage that move oil, gas and liquids from production to markets.
+    details:
+      role: Midstream operators connect producing regions to refineries, power plants, distribution systems and export terminals. Pipelines are monitored and controlled from control rooms and regulated for safety by PHMSA and for security by TSA; interstate gas pipeline rates and siting are regulated by FERC.
+      examples: [Crude oil trunk pipelines, Natural gas transmission pipelines and compressor stations, Refined products pipelines, Natural gas liquids pipelines, Gas processing and fractionation, Underground natural gas storage, LNG liquefaction and regasification]
+      relationship_to_naics: Pipeline transportation is classified in NAICS 486 by product. Gas processing in the field is often counted in 211130; storage incidental to gas transmission is included in 486210.
+    crosswalk:
+      - {system: NAICS2022, code: "486110", title: Pipeline Transportation of Crude Oil, note: Crude pipelines.}
+      - {system: NAICS2022, code: "486210", title: Pipeline Transportation of Natural Gas, note: Gas transmission and incidental storage.}
+      - {system: NAICS2022, code: "486910", title: Pipeline Transportation of Refined Petroleum Products, note: Gasoline, diesel and jet fuel pipelines.}
+      - {system: NAICS2022, code: "486990", title: All Other Pipeline Transportation, note: Includes NGL and other product pipelines.}
+    sources: [census-naics, phmsa, tsa-pipeline]
+    related: ["segment:natural-gas", "segment:petroleum", "facility:oil-pipeline-system", "facility:compressor-station", "facility:natural-gas-processing-plant", "facility:underground-gas-storage", "facility:lng-terminal", "technology:pipeline-scada-and-leak-detection", "industry:486", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "REGULATED_BY regulation:tsa-pipeline-security-directives", "org:phmsa", "org:tsa", "org:ingaa"]
+    last_verified: 2026-12-19
+
+  - slug: natural-gas-distribution
+    name: Natural gas distribution
+    category: Oil and natural gas
+    summary: Local gas utilities that deliver natural gas through mains and service lines to homes, businesses and industrial customers.
+    details:
+      role: Distribution companies take gas from transmission pipelines at city gates, reduce pressure, add odorant and deliver it to customers. They maintain mains, service lines, regulators and meters, respond to leaks and emergencies, and replace older pipe.
+      examples: [Local distribution companies, Municipal gas systems, Leak survey and repair, Pressure regulation, Meter and service operations, Gas marketing and brokering]
+      relationship_to_naics: Classified in 221210 Natural Gas Distribution, which also includes gas brokers and marketers.
+    crosswalk:
+      - {system: NAICS2022, code: "221210", title: Natural Gas Distribution, note: Local distribution and gas marketing.}
+    sources: [census-naics, phmsa]
+    related: ["segment:natural-gas", "material:natural-gas", "industry:221210", "REGULATED_BY regulation:phmsa-pipeline-safety-regulations", "safety:damage-prevention", "incident:merrimack-valley-gas-2018", "org:aga", "org:naruc"]
+    last_verified: 2026-12-19
+
+  - slug: fuel-terminals-and-storage
+    name: Fuel terminals and storage
+    category: Oil and natural gas
+    summary: Bulk terminals, tank farms and marine facilities that store crude oil and refined products and load them onto trucks, rail cars, barges and ships.
+    details:
+      role: Terminals receive products by pipeline or water, store and blend them, and load them for local delivery. Their inventories buffer supply disruptions and seasonal demand, and the Strategic Petroleum Reserve holds federal crude oil stocks for emergencies.
+      examples: [Bulk fuel terminals, Marine petroleum terminals, Rail loading terminals, Propane bulk storage, Blending and additive injection, Federal emergency crude oil storage]
+      relationship_to_naics: Merchant bulk stations and terminals are classified in 424710. Terminals owned by pipeline companies or refiners may be counted with those industries, and federal reserve storage is a government activity.
+    crosswalk:
+      - {system: NAICS2022, code: "42471", title: Petroleum Bulk Stations and Terminals, note: Parent of 424710.}
+      - {system: NAICS2022, code: "424710", title: Petroleum Bulk Stations and Terminals, note: Merchant wholesale with bulk storage.}
+    sources: [census-naics, doe-spr]
+    related: ["segment:petroleum", "material:refined-products", "facility:petroleum-terminal", "industry:424710", "regulation:strategic-petroleum-reserve", "guidance:fuel-supply-emergencies", "category:refining-and-petroleum-products"]
+    last_verified: 2026-12-19
+
+  - slug: energy-services-and-equipment
+    name: Energy services and equipment
+    category: Supporting industries
+    summary: Contractors, equipment makers and service providers that build, maintain and supply the energy system, from line crews to turbine and transformer manufacturers.
+    details:
+      role: Energy companies rely on a large supply chain for construction, maintenance, equipment, software and specialised services. Long lead times for items such as large power transformers make this supply chain important for resilience.
+      examples: [Power line and substation construction, Turbine transformer and switchgear manufacturing, Inverter and battery system integration, Engineering and design services, Vegetation management, Control system and software vendors, Oilfield services]
+      relationship_to_naics: These activities are spread across construction, manufacturing and professional services industries outside the core energy codes; only oilfield support (213111, 213112) is listed in this atlas's taxonomy. Their statistics include non-energy customers and must not be added to energy totals.
+    crosswalk:
+      - {system: NAICS2022, code: "213111", title: Drilling Oil and Gas Wells, note: Oilfield contract drilling.}
+      - {system: NAICS2022, code: "213112", title: Support Activities for Oil and Gas Operations, note: Oilfield services.}
+    sources: [census-naics, doe-energy-sector-ssp]
+    related: ["sector:critical-manufacturing", "guidance:spare-transformer-strategies", "guidance:contractor-management", "threat:third-party-compromise", "control:supplier-governance", "material:critical-minerals", "category:power-generation"]
+    last_verified: 2026-12-19
+
+  - slug: energy-markets-and-trading
+    name: Energy markets and trading
+    category: Supporting industries
+    summary: Wholesale electricity and gas markets, marketers, brokers and trading activities that set prices and allocate energy supply.
+    details:
+      role: Organised wholesale electricity markets run by ISOs and RTOs, bilateral contracts, gas trading hubs and futures markets coordinate supply and demand and signal where investment is needed. FERC oversees wholesale markets and interstate transmission and gas pipelines.
+      examples: [Day-ahead and real-time electricity markets, Capacity and ancillary-service markets, Natural gas marketing, Power purchase agreements, Retail electricity suppliers, Demand response aggregation]
+      relationship_to_naics: Electricity brokers are included in 221122 and gas marketers in 221210. Commodity trading on exchanges is classified in finance industries outside this atlas's taxonomy, and ISO/RTO system and market operation is generally associated with 221121.
+    crosswalk:
+      - {system: NAICS2022, code: "221121", title: Electric Bulk Power Transmission and Control, note: Includes system and market operation.}
+      - {system: NAICS2022, code: "221122", title: Electric Power Distribution, note: Includes electric power brokers and agents.}
+      - {system: NAICS2022, code: "221210", title: Natural Gas Distribution, note: Includes gas marketers and brokers.}
+    sources: [census-naics, ferc-rto, ferc]
+    related: ["segment:electricity", "segment:natural-gas", "org:ferc", "org:pjm", "org:ercot", "org:caiso", "org:miso", "course:electricity-markets-and-economics", "sector:financial-services"]
+    last_verified: 2026-12-19
+
+  - slug: energy-research-and-standards
+    name: Energy research and standards
+    category: Supporting industries
+    summary: National laboratories, universities, research institutes and standards bodies that develop energy technology, security practices and the technical standards the sector relies on.
+    details:
+      role: Research organisations test new technologies, model grid behaviour, study threats and develop tools; standards bodies publish consensus requirements for equipment, interoperability, safety and cybersecurity that regulators and operators adopt.
+      examples: [Federal national laboratory research, Utility-funded research collaboratives, University energy programs, Grid and industrial cybersecurity testing, Interconnection and equipment standards development, Workforce training programs]
+      relationship_to_naics: Research and standards development are classified in professional, scientific and educational services industries outside this atlas's taxonomy; there is no energy-specific NAICS code for them.
+    crosswalk: []
+    sources: [doe-ceser, nist-csf-2, applied-insight-editorial]
+    related: ["org:inl", "org:pnnl", "org:ornl", "org:nlr", "org:sandia", "org:epri", "org:ieee", "org:nist", "regulation:ieee-1547", "regulation:isa-iec-62443", "technology:digital-twins", "technology:ai-for-grid-operations", "segment:hydrogen-and-emerging-fuels"]
+    last_verified: 2026-12-19

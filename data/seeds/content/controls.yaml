@@ -1,0 +1,2273 @@
+table: security_controls
+# Energy-sector cybersecurity controls (Sector 08). Educational and defensive only: these summaries do not
+# reproduce or replace NERC CIP, TSA security directives, ISA/IEC 62443, NIST or DOE publications, and they are
+# not a compliance determination. Standards references are summaries; consult the official text.
+sources:
+  - {slug: iso-27001, name: "ISO/IEC 27001 Information security management systems", publisher: "International Organization for Standardization", url: "https://www.iso.org/standard/27001", license: "Proprietary standard (summary only)", access_method: manual}
+  - {slug: nist-sp-800-40r4, name: "NIST SP 800-40 Rev. 4 Guide to Enterprise Patch Management Planning", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/40/r4/final", license: "US Government work", access_method: manual}
+  - {slug: nist-sp-800-161r1, name: "NIST SP 800-161 Rev. 1 Cybersecurity Supply Chain Risk Management Practices", publisher: "National Institute of Standards and Technology", url: "https://csrc.nist.gov/pubs/sp/800/161/r1/final", license: "US Government work", access_method: manual}
+items:
+  # ---------------------------------------------------------------- Governance
+  - slug: security-policies
+    name: Security policies
+    category: Governance
+    summary: Written, approved policies that state how an energy organisation protects its business systems and its operational technology (OT), from control centers and substations to generation plants and pipeline systems, and what is expected of everyone who uses them.
+    details:
+      csf_function: Govern
+      objective: Give the whole organisation a clear, consistent and enforceable statement of cybersecurity expectations that covers enterprise IT and operational systems alike.
+      threats_addressed: [misconfiguration, insider-threats, ai-social-engineering, phishing]
+      description: A policy set typically covers acceptable use, access control, remote access, change management, removable media, supplier access, incident reporting and the handling of sensitive system information. Policies for operational systems recognise that safety and reliable delivery of energy come first, and they reference the organisation's operating, protection and engineering procedures. Utilities subject to NERC CIP keep documented cyber security policies under CIP-003, and pipeline operators covered by TSA security directives maintain a cybersecurity implementation plan; a single coherent policy framework makes those obligations easier to meet.
+      implementation_considerations:
+        - Keep policies short and readable, with detailed procedures and standards beneath them
+        - Write OT requirements together with operations, protection, engineering and control room staff
+        - Map each policy to the regulatory obligations it supports (for example NERC CIP or TSA directives) without letting compliance define the whole programme
+        - Define an exception process with risk acceptance by a named owner
+        - Review policies on a set schedule and after significant incidents or changes
+      roles:
+        - Executive sponsor
+        - Chief information security officer or equivalent
+        - Operations, transmission and generation management
+        - CIP senior manager where NERC CIP applies
+        - Human resources and legal
+      evidence:
+        - Approved, dated policy documents with named owners
+        - Records of staff acknowledgement
+        - Exception register with risk acceptance decisions
+      verification:
+        - Check that policies have been reviewed within their stated interval
+        - Sample whether practices at control centers, substations and plants match the written policy
+        - Confirm that OT and field assets are explicitly in scope
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - NERC CIP-003 (security management controls)
+        - TSA pipeline security directives (cybersecurity implementation plan)
+        - ISA/IEC 62443-2-1 (security programme requirements for asset owners)
+        - DOE C2M2 (Cybersecurity Program Management domain)
+        - ISO/IEC 27001
+      limitations: A policy changes nothing by itself. It needs procedures, training, resources and follow-up to have effect.
+      ot_safety_note: Policy requirements that affect OT must be evaluated for safety and reliability consequences and approved by qualified operations and engineering personnel before they are applied to grid, plant or pipeline systems.
+    sources: [nist-csf-2, nerc-cip, tsa-pipeline, isa-62443, doe-c2m2, iso-27001]
+    related:
+      - control:executive-accountability
+      - control:security-training
+      - control:cyber-risk-management
+      - threat:misconfiguration
+      - threat:insider-threats
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: executive-accountability
+    name: Executive accountability
+    category: Governance
+    summary: A named senior leader is responsible for cybersecurity, including the security of grid, generation and pipeline control systems, and the leadership team reviews cyber risk alongside safety and reliability risk.
+    details:
+      csf_function: Govern
+      objective: Ensure cybersecurity has authority, resources and visibility at the level where operational, safety and investment decisions are made.
+      threats_addressed: [ransomware, cyber-physical, third-party-compromise, state-sponsored-prepositioning]
+      description: Leadership assigns a single accountable executive, defines who is responsible for OT security in each business unit (transmission, distribution, generation, pipelines), sets risk appetite, approves the programme and budget, and receives regular reporting. NERC CIP-003 requires registered entities to identify a CIP senior manager with overall authority for CIP compliance; good practice extends that clarity beyond compliance to the whole programme. Responsibilities between corporate IT, control center operations, field engineering and plant management are written down so nothing falls between them.
+      implementation_considerations:
+        - Name a role responsible for OT cybersecurity, not only IT security
+        - Report cyber risk to leadership in reliability, safety and business terms
+        - Align cyber objectives with existing reliability and safety governance
+        - Include cybersecurity in capital project and interconnection decisions
+      roles:
+        - Chief executive and board or equivalent governing body
+        - Accountable executive for cybersecurity
+        - CIP senior manager where NERC CIP applies
+        - Heads of transmission, generation, pipeline or distribution operations
+        - OT security lead
+      evidence:
+        - Documented roles, responsibilities and delegations
+        - Leadership meeting records showing cyber risk review
+        - Approved programme plan and budget
+      verification:
+        - Confirm the accountable roles are filled and known to staff
+        - Review the frequency and content of leadership reporting
+        - Check that decisions and actions from reviews are tracked to completion
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern)
+        - NERC CIP-003 (CIP senior manager and delegations)
+        - DOE C2M2 (Cybersecurity Program Management domain)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Accountability on paper needs to be matched by competence, time and budget, particularly at smaller utilities, cooperatives and municipal systems.
+      ot_safety_note: Leadership decisions that change how OT is secured or operated must be evaluated for safety and reliability consequences and approved by qualified personnel.
+    sources: [nist-csf-2, nerc-cip, doe-c2m2, cisa-cpg]
+    related:
+      - control:security-policies
+      - control:cyber-risk-management
+      - control:incident-response-ownership
+      - threat:ransomware
+      - threat:state-sponsored-prepositioning
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:cisa-cpg"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: cyber-risk-management
+    name: Cybersecurity risk management
+    category: Governance
+    summary: A repeatable process for identifying, assessing, prioritising and treating cyber risks, integrated with the organisation's reliability planning, operational safety and enterprise risk management.
+    details:
+      csf_function: Govern
+      objective: Direct limited resources to the risks that matter most to public safety, reliable energy delivery, the environment and the business.
+      threats_addressed: [cyber-physical, ransomware, industrial-malware, third-party-compromise, state-sponsored-prepositioning]
+      description: The organisation identifies its critical functions (for example balancing, transmission switching, generation dispatch, pipeline flow control), considers how they could be affected by cyber events, evaluates likelihood and consequence, and decides whether to reduce, transfer, avoid or accept each risk. Consequence assessment draws on reliability studies, protection engineering and safety analyses so that cyber risk is expressed in the same terms as other operational risks. Consequence-driven approaches promoted by DOE and the national laboratories ask which outcomes must never happen and work backwards to the systems that could cause them.
+      implementation_considerations:
+        - Use consequence categories already used for reliability, safety and business risk
+        - Involve operations, protection and safety engineers when assessing OT scenarios
+        - Consider dependencies on telecommunications, timing, fuel supply and vendors
+        - Keep a risk register with owners and review dates
+        - Reassess after significant changes, incidents or new threat information from the E-ISAC or government partners
+      roles:
+        - Risk owner for each business unit or asset class
+        - Cybersecurity team
+        - Operations, protection and reliability engineering
+        - Enterprise risk management
+      evidence:
+        - Documented risk assessment method
+        - Current risk register with treatment plans
+        - Records of risk acceptance decisions
+      verification:
+        - Confirm assessments cover OT and field assets as well as IT
+        - Check that high risks have funded treatment plans
+        - Review whether assessments were updated after major changes
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Govern, Identify)
+        - NIST SP 800-82 Rev. 3 (OT risk management)
+        - DOE C2M2 (Risk Management domain)
+        - ISA/IEC 62443-3-2 (security risk assessment for system design)
+        - NERC CIP-002 (impact categorization as an input)
+      limitations: Risk estimates are uncertain, particularly for rare, high-consequence events. They inform judgment and do not replace it.
+      ot_safety_note: Risk treatments that change OT systems must be evaluated for safety and reliability consequences and approved by qualified personnel through management of change.
+    sources: [nist-csf-2, nist-sp-800-82r3, doe-c2m2, isa-62443, doe-ceser]
+    related:
+      - control:executive-accountability
+      - control:asset-inventory
+      - control:bes-cyber-system-categorization
+      - control:cyber-process-safety-coordination
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-csf-2"
+      - "GUIDED_BY regulation:doe-c2m2"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: supplier-governance
+    name: Supplier governance
+    category: Governance
+    summary: Security requirements and oversight applied to equipment vendors, integrators, contractors and service providers whose products, services or access could affect grid, generation or pipeline systems.
+    details:
+      csf_function: Govern
+      objective: Reduce the risk that a supplier's product, update, service or remote access becomes a path to compromise or disruption.
+      threats_addressed: [third-party-compromise, software-supply-chain, unauthorized-remote-access, state-sponsored-prepositioning]
+      description: Energy operators depend on a small number of specialist vendors for control systems, protective relays, inverters, metering and engineering services. Supplier governance sets security expectations in procurement, evaluates supplier practices, controls supplier access and monitors performance. NERC CIP-013 requires registered entities to have supply chain cyber security risk management plans for high and medium impact BES Cyber Systems, covering items such as vendor incident notification, coordination of vendor remote access and verification of software integrity.
+      implementation_considerations:
+        - Include security requirements, incident notification and vulnerability disclosure terms in contracts
+        - Ask suppliers for a software bill of materials and evidence of secure development where available
+        - Require vendors to notify the organisation when their staff with access leave or change roles
+        - Verify the integrity and authenticity of firmware and software before installation
+        - Track which suppliers have remote or physical access and to which systems
+      roles:
+        - Procurement and contracts
+        - Cybersecurity and OT engineering
+        - System owners
+        - Legal
+      evidence:
+        - Supply chain risk management plan
+        - Contract clauses and supplier security assessments
+        - Register of suppliers with access and their permitted scope
+      verification:
+        - Sample recent procurements for security requirements
+        - Confirm supplier access matches current contracts
+        - Check that supplier notifications are received and acted on
+      standards:
+        - NERC CIP-013 (supply chain risk management)
+        - NIST SP 800-161 Rev. 1
+        - ISA/IEC 62443-2-4 (requirements for service providers)
+        - DOE C2M2 (Third-Party Risk Management domain)
+        - NIST Cybersecurity Framework 2.0 (Govern, supply chain risk management)
+      limitations: Organisations have limited visibility into suppliers' own suppliers, and a small market may leave few alternatives when a vendor falls short.
+      ot_safety_note: Changes to supplier-provided OT equipment or software, including security updates, must go through engineering review and management of change before installation.
+    sources: [nerc-cip, nist-sp-800-161r1, isa-62443, doe-c2m2, nist-csf-2]
+    related:
+      - control:remote-access-governance
+      - control:approved-software-management
+      - control:tested-software-updates
+      - threat:third-party-compromise
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:doe-c2m2"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: regulatory-awareness
+    name: Regulatory awareness
+    category: Governance
+    summary: Knowing which cybersecurity and physical security requirements apply to each part of the business, from NERC CIP for the bulk electric system to TSA directives for pipelines and NRC rules for nuclear plants, and keeping track as they change.
+    details:
+      csf_function: Govern
+      objective: Ensure the organisation knows and meets its legal and regulatory obligations and does not mistake compliance for adequate security.
+      threats_addressed: [misconfiguration, service-disruption, state-sponsored-prepositioning]
+      description: Energy cybersecurity regulation is split across agencies. FERC approves mandatory NERC Reliability Standards, including the CIP standards, for the bulk electric system under section 215 of the Federal Power Act. TSA has issued security directives to designated pipeline owners and operators since 2021. The NRC regulates cyber security at commercial nuclear power plants under 10 CFR 73.54. Distribution systems are largely overseen by state regulators, and incident reporting obligations continue to evolve (including CISA's rulemaking under CIRCIA). The organisation maintains a register of applicable requirements and their current status.
+      implementation_considerations:
+        - Maintain an obligations register by asset type and jurisdiction, with a verification date for each entry
+        - Monitor FERC, NERC, TSA, NRC, CISA and state regulator announcements
+        - Treat TSA directives as time-limited instruments that are reissued and revised, and re-verify the current version
+        - Use compliance work to build lasting capability, not one-off evidence
+      roles:
+        - Compliance and regulatory affairs
+        - Legal
+        - Cybersecurity leadership
+        - Business unit owners
+      evidence:
+        - Obligations register with owners and verification dates
+        - Records of regulatory change reviews
+        - Audit and self-assessment reports
+      verification:
+        - Check that recently changed requirements are reflected in the register
+        - Confirm that each obligation has an owner and supporting procedure
+        - Review audit findings for repeat issues
+      standards:
+        - NERC CIP standards family (CIP-002 through CIP-014)
+        - TSA pipeline security directives
+        - NRC 10 CFR 73.54
+        - NIST Cybersecurity Framework 2.0 (Govern, legal and regulatory requirements)
+      limitations: Requirements set a minimum and cover only part of the energy system; much of the distribution grid and many smaller facilities fall outside federal cybersecurity rules.
+      ot_safety_note: Measures taken to satisfy a new requirement must still be evaluated for safety and reliability consequences before they are applied to operational systems.
+    sources: [nerc-cip, ferc, tsa-pipeline, nrc-cyber, cisa-circia, nist-csf-2]
+    related:
+      - control:security-policies
+      - control:bes-cyber-system-categorization
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:nrc-10-cfr-73-54"
+      - "GUIDED_BY regulation:federal-power-act-215"
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-19
+
+  - slug: security-training
+    name: Security training
+    category: Governance
+    summary: Role-appropriate cybersecurity awareness and skills training for everyone, with specialised training for system operators, field technicians, protection engineers and others who work on operational systems.
+    details:
+      csf_function: Protect
+      objective: Give people the knowledge to recognise and report threats and to work securely within their role.
+      threats_addressed: [phishing, ai-social-engineering, credential-compromise, insider-threats]
+      description: All staff receive awareness training on phishing, social engineering, password and device hygiene, and reporting. People with access to OT receive additional training on removable media, remote access, recognising abnormal system behaviour and the link between cyber events and reliability or safety. NERC CIP-004 requires security awareness and role-based cyber security training for personnel with authorised access to BES Cyber Systems. Exercises such as NERC's GridEx help operators and responders practise together.
+      implementation_considerations:
+        - Tailor content to control room operators, substation and field technicians, plant staff and contractors
+        - Include deepfake voice and AI-generated message scenarios in social engineering training
+        - Make reporting easy and free of blame
+        - Track completion and refresh training at defined intervals
+      roles:
+        - Cybersecurity awareness lead
+        - Operations and field supervisors
+        - Human resources
+        - Contractors and vendors with access
+      evidence:
+        - Training materials by role
+        - Completion records
+        - Phishing exercise and reporting metrics
+      verification:
+        - Confirm everyone with OT access has completed role-based training
+        - Review whether reporting rates improve over time
+        - Test understanding through exercises and observation
+      standards:
+        - NERC CIP-004 (personnel and training)
+        - NIST Cybersecurity Framework 2.0 (Protect, awareness and training)
+        - DOE C2M2 (Workforce Management domain)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Training reduces but does not eliminate human error; technical controls are still needed to catch what people miss.
+      ot_safety_note: Training must reinforce that operators should never take unsafe actions in response to a suspected cyber event and should follow established operating and emergency procedures.
+    sources: [nerc-cip, nist-csf-2, doe-c2m2, cisa-cpg]
+    related:
+      - control:security-policies
+      - control:incident-escalation
+      - threat:phishing
+      - threat:ai-social-engineering
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: incident-response-ownership
+    name: Incident response ownership
+    category: Governance
+    summary: Clear, pre-agreed ownership of cyber incident response, including who can make decisions that affect grid, plant or pipeline operations.
+    details:
+      csf_function: Govern
+      objective: Ensure that when an incident occurs, people know who leads, who decides and who must be informed.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, service-disruption]
+      description: The organisation names an incident commander role, defines decision rights (for example who may isolate a network, transfer control to a backup control center or move to manual operations) and assigns responsibilities to IT, OT, operations, legal, communications and leadership. Decisions that affect energy delivery remain with qualified operators and their management. NERC CIP-008 requires registered entities to have cyber security incident response plans that define roles and responsibilities.
+      implementation_considerations:
+        - Write decision rights into the incident response plan and rehearse them
+        - Assign deputies for every key role and keep contact lists current
+        - Define in advance when operations, regulators, reliability coordinators and law enforcement must be involved
+      roles:
+        - Incident commander
+        - System operations and control room leadership
+        - OT and IT security teams
+        - Legal, compliance and communications
+      evidence:
+        - Incident response plan with roles and decision rights
+        - Current contact lists
+        - Exercise reports
+      verification:
+        - Check that named roles are current
+        - Confirm decision rights were exercised in recent tests
+        - Review after-action findings for confusion over ownership
+      standards:
+        - NERC CIP-008 (incident reporting and response planning)
+        - NIST SP 800-61 (incident response)
+        - NIST Cybersecurity Framework 2.0 (Govern, Respond)
+        - DOE C2M2 (Event and Incident Response domain)
+      limitations: Ownership must be tested under realistic pressure; plans that are never exercised tend to fail at the first decision point.
+      ot_safety_note: Containment decisions affecting operational systems must be made with control room and operations leadership so that isolation does not itself create an unsafe or unstable condition.
+    sources: [nerc-cip, nist-sp-800-61, nist-csf-2, doe-c2m2]
+    related:
+      - control:incident-response-plans
+      - control:incident-escalation
+      - control:coordination-with-safety-and-authorities
+      - threat:ransomware
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: information-sharing-e-isac
+    name: Threat information sharing (E-ISAC and partners)
+    category: Governance
+    summary: Participating in trusted information sharing with the Electricity Information Sharing and Analysis Center (E-ISAC), government partners and peers, so threat warnings reach the people who can act on them and the organisation contributes what it learns.
+    details:
+      csf_function: Identify
+      objective: Receive timely, actionable threat and vulnerability information and share observations that help the wider sector defend itself.
+      threats_addressed: [state-sponsored-prepositioning, industrial-malware, ransomware, physical-attacks-on-grid-assets, software-supply-chain]
+      description: The E-ISAC, operated by NERC, shares security information with electricity asset owners and operators across North America; other energy subsectors work with their own sharing bodies and with CISA, DOE and TSA. Programmes such as DOE's cyber risk information sharing efforts and joint government advisories (for example on Volt Typhoon and on tools targeting industrial control systems) depend on operators turning shared information into defensive action. Good practice is to define who receives information, how it is triaged, how indicators are used in monitoring, and what the organisation reports back.
+      implementation_considerations:
+        - Designate members and backups who receive and triage sharing-community alerts
+        - Route relevant indicators into monitoring and hunting promptly
+        - Agree internally what may be shared externally and how sensitive information is protected
+        - Report physical security and cyber incidents through the appropriate channels, including mandatory reporting where it applies
+        - Join exercises such as GridEx where eligible
+      roles:
+        - Threat intelligence or security operations lead
+        - Physical security lead
+        - Compliance and legal
+        - Operations leadership
+      evidence:
+        - Membership and contact records
+        - Triage records showing actions taken on shared alerts
+        - Records of information contributed to sharing partners
+      verification:
+        - Sample recent advisories and confirm they were assessed and acted on
+        - Check that contact details with sharing partners are current
+        - Review whether lessons from shared information reached defenders and operators
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Identify, threat intelligence)
+        - DOE C2M2 (Threat and Vulnerability Management and Situational Awareness domains)
+        - NERC CIP-008 (reporting of cyber security incidents)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Shared information is only as useful as the organisation's ability to act on it, and some intelligence arrives with limited context or classification constraints.
+      ot_safety_note: Indicators and recommended mitigations from shared advisories must be assessed by OT engineers before any change is made to operational systems.
+    sources: [e-isac, cisa-volt-typhoon, cisa-pipedream, doe-c2m2, nist-csf-2]
+    related:
+      - control:defensive-monitoring
+      - control:security-operations
+      - control:incident-escalation
+      - threat:state-sponsored-prepositioning
+      - threat:physical-attacks-on-grid-assets
+      - incident:volt-typhoon-advisory-2024
+      - incident:pipedream-ics-tools-2022
+      - "GUIDED_BY regulation:doe-c2m2"
+      - "GUIDED_BY regulation:circia"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Asset management
+  - slug: asset-inventory
+    name: Authorized internal asset inventories
+    category: Asset management
+    summary: An accurate, maintained inventory of hardware, software, firmware and communications links across enterprise IT and operational systems, including control center, substation, plant and pipeline assets.
+    details:
+      csf_function: Identify
+      objective: Know what exists so it can be protected, monitored, patched and recovered.
+      threats_addressed: [misconfiguration, industrial-malware, unauthorized-remote-access, software-supply-chain]
+      description: The inventory records each asset's function, location at the level the organisation needs internally, owner, network connections, software and firmware versions, and criticality. In OT it includes energy management and SCADA servers, RTUs and PLCs, protective relays, engineering workstations, historians, communications equipment and remote access paths. Passive discovery tools can help build OT inventories without disturbing sensitive devices. NERC CIP-002 identification and CIP-010 baseline configuration requirements depend on an accurate inventory.
+      implementation_considerations:
+        - Combine engineering documentation, configuration files and passive network discovery
+        - Avoid active scanning of sensitive field devices unless engineering has approved the method
+        - Record communications paths, including cellular, radio and vendor links
+        - Keep the inventory itself protected; it is sensitive information
+      roles:
+        - Asset owners
+        - OT engineering
+        - IT asset management
+        - Cybersecurity team
+      evidence:
+        - Current asset inventory with owners and criticality
+        - Network diagrams reconciled with the inventory
+        - Records of inventory reviews
+      verification:
+        - Compare inventory against network observations and site walkdowns
+        - Sample assets for correct firmware and ownership data
+        - Check that new and decommissioned assets are reflected promptly
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Identify, asset management)
+        - NIST SP 800-82 Rev. 3
+        - NERC CIP-002 and CIP-010
+        - DOE C2M2 (Asset, Change, and Configuration Management domain)
+        - CISA Cross-Sector Cybersecurity Performance Goals (asset inventory)
+      limitations: Inventories drift quickly unless updated through change management; legacy and vendor-managed devices are often missed.
+      ot_safety_note: Discovery methods used on OT networks must be approved by engineering, as some field devices can malfunction when probed.
+    sources: [nist-csf-2, nist-sp-800-82r3, nerc-cip, doe-c2m2, cisa-cpg]
+    related:
+      - control:asset-ownership
+      - control:configuration-management
+      - control:bes-cyber-system-categorization
+      - technology:rtu-plc
+      - technology:protective-relays
+      - technology:ot-network-monitoring
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: asset-ownership
+    name: Asset ownership
+    category: Asset management
+    summary: Every important system and device has a named owner responsible for its security, maintenance and lifecycle decisions.
+    details:
+      csf_function: Identify
+      objective: Make sure someone is accountable for each asset's risk, configuration and recovery.
+      threats_addressed: [misconfiguration, insider-threats, third-party-compromise]
+      description: Owners approve access, accept or treat risks, plan replacement and make sure backups and recovery procedures exist. In energy companies ownership is often split between corporate IT, control center support, protection and control engineering, telecommunications, plant engineering and vendors, so it must be explicit for shared or vendor-managed equipment.
+      implementation_considerations:
+        - Record owners in the asset inventory
+        - Assign ownership for communications networks and shared infrastructure, not only end devices
+        - Clarify ownership for vendor-managed and jointly owned assets
+      roles:
+        - Asset owners
+        - System administrators
+        - OT engineering and telecommunications
+      evidence:
+        - Inventory with named owners
+        - Records of owner approvals for access and change
+      verification:
+        - Check for assets with no owner or with departed owners
+        - Confirm owners understand their responsibilities
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Identify)
+        - DOE C2M2 (Asset, Change, and Configuration Management domain)
+        - ISA/IEC 62443-2-1
+      limitations: Owners need the time and authority to act; nominal ownership without resources achieves little.
+      ot_safety_note: Owners of OT assets must coordinate security decisions with operations and engineering so that reliability and safety are not affected.
+    sources: [nist-csf-2, doe-c2m2, isa-62443]
+    related:
+      - control:asset-inventory
+      - control:periodic-access-reviews
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: technology-lifecycle-management
+    name: Technology lifecycle management
+    category: Asset management
+    summary: Planning for the whole life of operational technology, from secure procurement to support, replacement and decommissioning, recognising that grid and plant equipment often stays in service for decades.
+    details:
+      csf_function: Identify
+      objective: Avoid unmanaged risk from unsupported systems and plan replacements before they become urgent.
+      threats_addressed: [industrial-malware, misconfiguration, software-supply-chain]
+      description: Control systems, relays and RTUs commonly outlive their vendor support. Lifecycle management tracks support status, plans compensating controls for legacy equipment and builds security into replacement projects, including substation modernisation and new inverter-based resources. Decommissioning includes secure disposal of devices and media; NERC CIP-011 addresses the reuse and disposal of BES Cyber System information storage media.
+      implementation_considerations:
+        - Track end-of-support dates in the asset inventory
+        - Apply compensating controls such as segmentation and monitoring to unsupported systems
+        - Specify security requirements in new projects from the design stage
+        - Sanitise or destroy storage media before reuse or disposal
+      roles:
+        - Asset owners
+        - Engineering and capital planning
+        - Procurement
+        - Cybersecurity team
+      evidence:
+        - Lifecycle status in the inventory
+        - Replacement roadmap
+        - Disposal and sanitisation records
+      verification:
+        - Review unsupported assets and their compensating controls
+        - Confirm recent projects included security requirements
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - NERC CIP-011 (information protection, media reuse and disposal)
+        - ISA/IEC 62443-2-1 and 62443-3-3
+        - DOE C2M2 (Asset, Change, and Configuration Management domain)
+      limitations: Replacement is expensive and often requires outages, so legacy systems may stay in service longer than ideal.
+      ot_safety_note: Replacement and decommissioning of OT equipment must be planned with operations and protection engineering so that outages and cutovers do not compromise reliability or safety.
+    sources: [nist-sp-800-82r3, nerc-cip, isa-62443, doe-c2m2]
+    related:
+      - control:asset-inventory
+      - control:risk-based-patch-management
+      - technology:substation-automation
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: configuration-management
+    name: Configuration management
+    category: Asset management
+    summary: Recording and controlling the approved configuration of systems, including software versions, firmware, settings, logic and open ports, so unauthorised or accidental changes can be detected.
+    details:
+      csf_function: Identify
+      objective: Maintain known, approved baselines and detect deviation from them.
+      threats_addressed: [misconfiguration, industrial-malware, insider-threats]
+      description: Baselines describe the approved state of each system. In energy OT they include controller logic, relay settings, RTU points, firewall rules and operating system configuration. NERC CIP-010 requires baseline configurations, change authorisation, and monitoring for unauthorised changes for applicable BES Cyber Systems. Relay settings are also managed under protection engineering processes.
+      implementation_considerations:
+        - Store approved baselines securely and under version control
+        - Compare running configurations to baselines at defined intervals
+        - Link configuration records to the change management process
+      roles:
+        - OT engineering and protection engineering
+        - System administrators
+        - Cybersecurity team
+      evidence:
+        - Approved baselines
+        - Records of baseline comparisons and investigations of differences
+      verification:
+        - Compare a sample of running configurations with baselines
+        - Confirm deviations were investigated and resolved
+      standards:
+        - NERC CIP-010 (configuration change management and vulnerability assessments)
+        - NIST SP 800-82 Rev. 3
+        - DOE C2M2 (Asset, Change, and Configuration Management domain)
+        - ISA/IEC 62443-3-3
+      limitations: Some legacy devices cannot easily report their configuration, which makes automated comparison difficult.
+      ot_safety_note: Reading or restoring configurations on field devices must use methods approved by engineering, and restorations must be verified before returning equipment to service.
+    sources: [nerc-cip, nist-sp-800-82r3, doe-c2m2, isa-62443]
+    related:
+      - control:secure-configuration-management
+      - control:engineering-change-management
+      - control:protection-system-integrity
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: approved-software-management
+    name: Approved software management
+    category: Asset management
+    summary: Only software and firmware that has been approved, obtained from verified sources and checked for integrity is installed on operational and business systems.
+    details:
+      csf_function: Identify
+      objective: Prevent unapproved, tampered or vulnerable software from reaching critical systems.
+      threats_addressed: [software-supply-chain, industrial-malware, third-party-compromise]
+      description: The organisation maintains a list of approved software and versions, obtains software only from verified sources, and checks integrity (for example by verifying vendor-provided hashes or signatures) before installation. NERC CIP-010 includes verifying the identity of the software source and the integrity of software obtained from it where the method is available.
+      implementation_considerations:
+        - Maintain an approved software list per system type
+        - Verify vendor signatures or hashes before installation
+        - Restrict who can install software on OT systems
+      roles:
+        - OT engineering
+        - System administrators
+        - Procurement and vendor management
+      evidence:
+        - Approved software list
+        - Integrity verification records
+      verification:
+        - Compare installed software against the approved list
+        - Check that integrity was verified for recent installations
+      standards:
+        - NERC CIP-010 and CIP-013
+        - NIST SP 800-161 Rev. 1
+        - ISA/IEC 62443-4-1 and 62443-3-3
+      limitations: Integrity checks confirm the file is what the vendor shipped; they cannot prove the vendor's own build was uncompromised.
+      ot_safety_note: Installing even approved software on OT systems requires engineering review, testing and management of change.
+    sources: [nerc-cip, nist-sp-800-161r1, isa-62443]
+    related:
+      - control:application-allowlisting
+      - control:supplier-governance
+      - control:tested-software-updates
+      - threat:software-supply-chain
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: bes-cyber-system-categorization
+    name: BES Cyber System categorization
+    category: Asset management
+    summary: Identifying the cyber systems that support the bulk electric system and categorising them by the impact their loss or misuse could have on reliable operation, as NERC CIP-002 requires.
+    details:
+      csf_function: Identify
+      objective: Focus protection where the consequences for grid reliability would be greatest, and determine which NERC CIP requirements apply to which systems.
+      threats_addressed: [state-sponsored-prepositioning, cyber-physical, service-disruption, misconfiguration]
+      description: Under NERC CIP-002, registered entities identify BES Cyber Systems and categorise them as high, medium or low impact using criteria tied to the functions and facilities they support, such as large control centers, certain transmission substations and generation above defined thresholds. The categorisation determines which requirements of the other CIP standards apply. Entities outside the bulk electric system, and other energy subsectors, can use the same consequence-based logic to prioritise their own systems.
+      implementation_considerations:
+        - Review categorisation whenever facilities, functions or ratings change
+        - Keep the reasoning for each categorisation documented and approved by the CIP senior manager or delegate
+        - Use categorisation as a floor; consider protecting important low impact assets beyond the minimum
+        - Reflect new resource types such as inverter-based resources in categorisation reviews
+      roles:
+        - CIP senior manager or delegate
+        - Compliance
+        - Transmission, generation and control center engineering
+        - Cybersecurity team
+      evidence:
+        - Documented identification and categorisation with approval records
+        - Periodic review records
+      verification:
+        - Confirm the categorisation was reviewed and approved within the required interval
+        - Check that recent facility changes were reflected
+      standards:
+        - NERC CIP-002 (BES Cyber System categorization)
+        - NIST Cybersecurity Framework 2.0 (Identify)
+        - ISA/IEC 62443-3-2 (zones and risk assessment)
+      limitations: Categorisation follows regulatory criteria and may not capture every consequence that matters to the organisation, such as distribution impacts or safety at generation sites.
+      ot_safety_note: Categorisation is an analytical activity; any resulting changes to operational systems must be engineered and approved through management of change.
+    sources: [nerc-cip, nerc-standards, nist-csf-2]
+    related:
+      - control:asset-inventory
+      - control:electronic-security-perimeters
+      - control:cyber-risk-management
+      - technology:energy-management-system
+      - facility:grid-control-center
+      - facility:transmission-substation
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:federal-power-act-215"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Identity and access security
+  - slug: multifactor-authentication
+    name: Multifactor authentication
+    category: Identity and access security
+    summary: Requiring more than a password, such as a hardware token or authenticator app, for remote access, privileged accounts and access to critical systems.
+    details:
+      csf_function: Protect
+      objective: Prevent stolen or guessed passwords alone from giving access to energy business and operational systems.
+      threats_addressed: [credential-compromise, phishing, unauthorized-remote-access, ransomware]
+      description: Multifactor authentication (MFA) is a high-value control for remote access, email, cloud services and privileged accounts. NERC CIP-005 requires multi-factor authentication for interactive remote access to applicable BES Cyber Systems, and TSA pipeline directives address strong authentication for critical cyber systems. Phishing-resistant methods are preferred where they can be deployed.
+      implementation_considerations:
+        - Prioritise remote access, vendor access, email and privileged accounts
+        - Prefer phishing-resistant methods such as hardware security keys where practical
+        - Plan for control room and field situations where tokens could delay urgent operational action
+        - Monitor for repeated prompts that may indicate push-fatigue attempts
+      roles:
+        - Identity and access management team
+        - OT engineering
+        - Control room operations
+      evidence:
+        - MFA coverage reports by system and user type
+        - Exception register with compensating controls
+      verification:
+        - Test that remote and privileged access cannot proceed without a second factor
+        - Review exceptions periodically
+      standards:
+        - NERC CIP-005 (interactive remote access)
+        - TSA pipeline security directives (access control measures)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (Protect, identity management and access control)
+      limitations: MFA can be bypassed by session theft or social engineering of help desks, and some legacy OT systems cannot support it directly.
+      ot_safety_note: Authentication on operator consoles must not prevent operators from taking time-critical actions; local console access is usually protected by physical security and procedures instead.
+    sources: [nerc-cip, tsa-pipeline, cisa-cpg, nist-csf-2]
+    related:
+      - control:remote-access-control
+      - control:privileged-access-management
+      - threat:credential-compromise
+      - threat:phishing
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: least-privilege
+    name: Least privilege
+    category: Identity and access security
+    summary: Giving each person, service and system only the access needed for its role, and no more.
+    details:
+      csf_function: Protect
+      objective: Limit the damage a compromised account or mistaken action can cause.
+      threats_addressed: [insider-threats, credential-compromise, misconfiguration, ransomware]
+      description: Roles are defined so that operators, engineers, technicians, vendors and administrators have access matching their duties. Engineering rights to change control logic or relay settings are kept separate from operator rights, and service accounts are limited to the functions they need. NERC CIP-004 requires access to be authorised based on need.
+      implementation_considerations:
+        - Define role-based access profiles with operations and engineering
+        - Separate read-only and change rights for OT systems
+        - Remove shared accounts where possible, or control and log their use
+      roles:
+        - System and asset owners
+        - Identity and access management team
+        - OT engineering
+      evidence:
+        - Documented access profiles
+        - Access authorisation records
+      verification:
+        - Sample accounts for rights beyond their role
+        - Check for unused or excessive service account permissions
+      standards:
+        - NERC CIP-004 (access management)
+        - ISA/IEC 62443-3-3
+        - NIST Cybersecurity Framework 2.0 (Protect)
+      limitations: Overly tight access can push people toward workarounds; profiles must reflect how work is really done.
+      ot_safety_note: Removing access in OT must not leave operators unable to perform required safety or reliability actions; changes are reviewed with operations first.
+    sources: [nerc-cip, isa-62443, nist-csf-2]
+    related:
+      - control:privileged-access-management
+      - control:periodic-access-reviews
+      - threat:insider-threats
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: privileged-access-management
+    name: Privileged access management
+    category: Identity and access security
+    summary: Strict control, monitoring and protection of administrator, engineering and other powerful accounts that can change systems.
+    details:
+      csf_function: Protect
+      objective: Reduce the chance that powerful accounts are stolen or misused, and make their use visible.
+      threats_addressed: [credential-compromise, insider-threats, ransomware, state-sponsored-prepositioning]
+      description: Privileged accounts include domain administrators, energy management and SCADA system administrators, engineering accounts that change logic or settings, and default or shared device accounts. Good practice uses separate privileged accounts, vaulted credentials, time-limited elevation and session recording. NERC CIP-007 addresses enforcement of authentication, management of shared and default accounts, and password controls for applicable systems. Recent joint advisories describe adversaries seeking privileged credentials to maintain long-term access to infrastructure networks.
+      implementation_considerations:
+        - Use separate accounts for administrative work
+        - Vault and rotate privileged and shared credentials
+        - Change default passwords on field devices where the device allows
+        - Record and review privileged sessions to critical systems
+      roles:
+        - Identity and access management team
+        - System administrators
+        - OT engineering
+      evidence:
+        - Privileged account inventory
+        - Vault and session records
+        - Default credential change records
+      verification:
+        - Reconcile privileged accounts against authorised users
+        - Review privileged session logs for unexpected activity
+      standards:
+        - NERC CIP-007 (system access controls)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443-3-3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Some field devices support only a single shared account; compensating controls such as access through managed jump hosts are then needed.
+      ot_safety_note: Credential rotation on OT systems must be coordinated so that operators and automated processes do not lose access unexpectedly.
+    sources: [nerc-cip, nist-sp-800-82r3, isa-62443, cisa-cpg, cisa-volt-typhoon]
+    related:
+      - control:least-privilege
+      - control:multifactor-authentication
+      - threat:credential-compromise
+      - threat:state-sponsored-prepositioning
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: account-lifecycle-management
+    name: Secure account lifecycle management
+    category: Identity and access security
+    summary: Creating, changing and removing accounts promptly as people join, move roles or leave, including contractors and vendor staff.
+    details:
+      csf_function: Protect
+      objective: Ensure access always reflects current need and that departed or reassigned users cannot keep access.
+      threats_addressed: [insider-threats, credential-compromise, third-party-compromise]
+      description: Joiner, mover and leaver processes link human resources and contract records to account changes in IT and OT systems. NERC CIP-004 sets timelines for removing access after termination and for reviewing access when people transfer. Vendor accounts need particular attention because the organisation may not learn promptly when vendor staff change.
+      implementation_considerations:
+        - Trigger account changes from HR and contract systems where possible
+        - Include OT, physical access and remote access in leaver processes
+        - Require vendors to notify departures
+      roles:
+        - Human resources
+        - Identity and access management team
+        - Contract and vendor managers
+        - Physical security
+      evidence:
+        - Joiner, mover and leaver records
+        - Timestamps for access removal
+      verification:
+        - Sample leavers and confirm all access was removed on time
+        - Check for orphaned accounts
+      standards:
+        - NERC CIP-004 (access revocation)
+        - NIST Cybersecurity Framework 2.0 (Protect)
+        - DOE C2M2 (Identity and Access Management domain)
+      limitations: Local accounts on field devices are easy to miss in centralised processes.
+      ot_safety_note: Removing accounts used by automated OT processes requires engineering review so that operations are not disrupted.
+    sources: [nerc-cip, nist-csf-2, doe-c2m2]
+    related:
+      - control:periodic-access-reviews
+      - control:least-privilege
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: remote-access-governance
+    name: Remote access governance
+    category: Identity and access security
+    summary: Policies and approvals that decide who may access operational systems remotely, for what purpose and under what conditions.
+    details:
+      csf_function: Protect
+      objective: Keep remote access to grid, plant and pipeline systems to the minimum necessary and under deliberate control.
+      threats_addressed: [unauthorized-remote-access, third-party-compromise, credential-compromise, ransomware]
+      description: Remote access is a common route into operational environments. Governance defines which roles and vendors may connect, approval steps, permitted hours, and the systems reachable. NERC CIP-005 covers interactive remote access and vendor remote access to applicable systems, and TSA directives require pipeline operators to manage access to critical cyber systems. CISA advisories repeatedly cite exposed or poorly controlled remote access as a factor in OT incidents.
+      implementation_considerations:
+        - Maintain a register of approved remote access paths and users
+        - Require business justification and owner approval for each path
+        - Prohibit unmanaged remote access tools on OT systems
+        - Review remote access paths at defined intervals and remove unused ones
+      roles:
+        - System owners
+        - OT security lead
+        - Vendor managers
+      evidence:
+        - Remote access policy and approved path register
+        - Approval and review records
+      verification:
+        - Search for undocumented remote access tools and connections
+        - Confirm each path has a current approval
+      standards:
+        - NERC CIP-005 (remote access management)
+        - TSA pipeline security directives
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Governance cannot prevent misuse of an approved path; technical controls and monitoring are also needed.
+      ot_safety_note: Remote actions on operational systems must be coordinated with the control room or site so that local staff know what is happening.
+    sources: [nerc-cip, tsa-pipeline, nist-sp-800-82r3, cisa-cpg]
+    related:
+      - control:remote-access-control
+      - control:secure-remote-access-architecture
+      - control:supplier-governance
+      - threat:unauthorized-remote-access
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+    last_verified: 2026-12-19
+
+  - slug: periodic-access-reviews
+    name: Periodic access reviews
+    category: Identity and access security
+    summary: Regular checks by system owners that every account and access right is still needed and correctly scoped.
+    details:
+      csf_function: Protect
+      objective: Catch access that should have been removed or reduced.
+      threats_addressed: [insider-threats, credential-compromise, third-party-compromise]
+      description: Owners review user lists, roles and remote access paths at set intervals. NERC CIP-004 requires periodic verification that individuals with authorised electronic or physical access still need it and that privileges are appropriate.
+      implementation_considerations:
+        - Provide owners with clear, readable access reports
+        - Include physical access to control centers and substations alongside electronic access
+        - Track removals that result from reviews
+      roles:
+        - System and asset owners
+        - Identity and access management team
+        - Compliance
+      evidence:
+        - Signed review records
+        - Lists of access removed after review
+      verification:
+        - Confirm reviews happened on schedule
+        - Re-check a sample of reviewed access
+      standards:
+        - NERC CIP-004 (access reviews)
+        - NIST Cybersecurity Framework 2.0 (Protect)
+      limitations: Reviews become rubber stamps if reports are hard to read or too long.
+      ot_safety_note: Access removals identified in reviews should be scheduled with operations to avoid disrupting critical work.
+    sources: [nerc-cip, nist-csf-2]
+    related:
+      - control:account-lifecycle-management
+      - control:asset-ownership
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: remote-access-control
+    name: Remote access session control
+    category: Identity and access security
+    summary: Technical controls that enable remote sessions to operational systems only when approved, monitor them while they run and end them quickly when needed, especially for vendor access.
+    details:
+      csf_function: Protect
+      objective: Ensure each remote session to an operational system is authorised, visible, time-limited and can be terminated.
+      threats_addressed: [unauthorized-remote-access, third-party-compromise, credential-compromise, ransomware, state-sponsored-prepositioning]
+      description: Where governance decides who may connect, session control enforces it. Common measures are on-demand enablement of vendor connections, connection through an intermediate system, session recording, alerts when sessions start, and the ability to disable active vendor remote access. NERC CIP-005 includes methods to determine and to disable active vendor remote access sessions for applicable systems. TSA pipeline security directives require measures to control access to critical cyber systems. Joint government advisories on state-sponsored activity recommend tight control of remote access into OT.
+      implementation_considerations:
+        - Keep vendor connections disabled by default and enable them per approved task
+        - Route sessions through a monitored intermediate system rather than directly to devices
+        - Notify the control room or site when sessions to their systems begin
+        - Test the procedure for terminating all remote sessions quickly
+      roles:
+        - OT security lead
+        - Control room and site operations
+        - Vendor managers
+      evidence:
+        - Session logs and recordings
+        - Enablement and termination records
+        - Results of termination tests
+      verification:
+        - Confirm that vendor sessions outside approved windows are blocked
+        - Exercise the ability to disable all active remote sessions
+      standards:
+        - NERC CIP-005 (interactive and vendor remote access)
+        - TSA pipeline security directives
+        - ISA/IEC 62443-3-3
+        - NIST SP 800-82 Rev. 3
+      limitations: Session controls depend on accurate knowledge of every remote path; an undocumented connection bypasses them.
+      ot_safety_note: Terminating a remote session mid-task can leave equipment in an intermediate state; procedures should define how operations confirms a safe state after termination.
+    sources: [nerc-cip, tsa-pipeline, isa-62443, nist-sp-800-82r3, cisa-volt-typhoon]
+    related:
+      - control:remote-access-governance
+      - control:secure-remote-access-architecture
+      - control:multifactor-authentication
+      - threat:unauthorized-remote-access
+      - threat:third-party-compromise
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Network security
+  - slug: it-ot-separation
+    name: IT and OT separation
+    category: Network security
+    summary: Designing operational systems so that they do not depend on corporate IT services and can keep running, safely and reliably, if the business network is compromised or shut down.
+    details:
+      csf_function: Protect
+      objective: Prevent a compromise or outage in enterprise IT from becoming a loss of control over energy delivery.
+      threats_addressed: [ransomware, service-disruption, credential-compromise, state-sponsored-prepositioning]
+      description: Separation is about dependencies as well as network paths. OT should not rely on corporate directory services, email, DNS, file shares or cloud identity to operate. The 2021 Colonial Pipeline incident, in which the operator halted pipeline operations after ransomware affected business systems, showed how IT impacts can lead to operational shutdowns even when control systems are not directly reached. TSA directives issued afterwards require covered pipeline operators to be able to operate if IT is compromised.
+      implementation_considerations:
+        - Identify every OT dependency on IT services, including billing and scheduling systems that operations rely on
+        - Provide OT with its own identity, name resolution and time services where needed
+        - Plan how operations would continue if corporate IT were isolated
+        - Test the ability to run with the IT connection disconnected
+      roles:
+        - OT architecture and engineering
+        - Operations leadership
+        - IT infrastructure
+      evidence:
+        - Dependency analysis of OT on IT services
+        - Architecture documents
+        - Test records of operation with IT disconnected
+      verification:
+        - Exercise isolation of IT and observe operational impact
+        - Review new projects for hidden IT dependencies
+      standards:
+        - TSA pipeline security directives (operating if IT is compromised)
+        - NIST SP 800-82 Rev. 3
+        - ISA/IEC 62443-3-2 (zones and conduits)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Business functions such as scheduling, nominations, metering and billing link IT and operations; complete independence is rarely possible, so the goal is managed, understood dependencies.
+      ot_safety_note: Isolating IT from OT during an incident must follow a pre-planned procedure so that operators do not lose information they need for safe operation.
+    sources: [tsa-pipeline, cisa-colonial, nist-sp-800-82r3, isa-62443, cisa-cpg]
+    related:
+      - control:it-ot-segmentation
+      - control:network-segmentation
+      - control:manual-operations-readiness
+      - threat:ransomware
+      - incident:colonial-pipeline-ransomware-2021
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: it-ot-segmentation
+    name: IT/OT boundary segmentation
+    category: Network security
+    summary: The engineered boundary between business networks and operational networks, typically a demilitarised zone with tightly controlled, preferably one-directional data flows.
+    details:
+      csf_function: Protect
+      objective: Allow only the specific, justified data flows between IT and OT and block everything else.
+      threats_addressed: [ransomware, unauthorized-remote-access, industrial-malware, state-sponsored-prepositioning]
+      description: Most energy operators need some data to cross between OT and IT, for example historian data for planning or market systems. A boundary with an intermediate zone (often called an OT DMZ) means no direct connections cross from IT to OT; data is brokered through servers in the intermediate zone, and one-way gateways can be used where only outbound data is needed. TSA pipeline directives require network segmentation policies and controls so OT can continue to operate if IT is compromised, and NERC CIP-005 requires electronic access points to be defined and controlled for applicable systems.
+      implementation_considerations:
+        - Deny by default and document each permitted flow with an owner and justification
+        - Avoid any direct path from the internet or corporate network to control systems
+        - Consider one-way transfer for data that only needs to leave OT
+        - Review boundary rules regularly and remove unused rules
+      roles:
+        - OT network architecture
+        - Firewall administrators
+        - Cybersecurity team
+      evidence:
+        - Boundary architecture diagram
+        - Approved flow register and rule reviews
+      verification:
+        - Test that disallowed traffic is blocked
+        - Compare firewall rules with the approved flow register
+      standards:
+        - TSA pipeline security directives (network segmentation)
+        - NERC CIP-005 (electronic security perimeters)
+        - ISA/IEC 62443-3-2 and 62443-3-3
+        - NIST SP 800-82 Rev. 3
+      limitations: Boundaries can be undermined by undocumented links, dual-homed devices or removable media.
+      ot_safety_note: Changes to boundary rules can interrupt data that operators rely on; they must be tested and scheduled through change management.
+    sources: [tsa-pipeline, nerc-cip, isa-62443, nist-sp-800-82r3]
+    related:
+      - control:it-ot-separation
+      - control:electronic-security-perimeters
+      - control:controlled-communication
+      - technology:process-historian
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: network-segmentation
+    name: Network segmentation
+    category: Network security
+    summary: Dividing operational networks into zones, for example control center, substation, generation unit and pipeline field networks, so a problem in one zone cannot easily spread to others.
+    details:
+      csf_function: Protect
+      objective: Contain compromise and limit the reach of any single failure or intrusion.
+      threats_addressed: [industrial-malware, ransomware, misconfiguration, state-sponsored-prepositioning]
+      description: Zones group assets with similar function and criticality; conduits control communication between them. Within OT, segmentation keeps safety instrumented systems, protection systems and engineering workstations in their own zones and limits communication between sites. ISA/IEC 62443 provides the zone and conduit model widely used in energy.
+      implementation_considerations:
+        - Base zones on function, criticality and consequence
+        - Separate safety and protection systems from general control networks
+        - Limit site-to-site and substation-to-substation communication to what is required
+      roles:
+        - OT network architecture
+        - Protection and control engineering
+        - Cybersecurity team
+      evidence:
+        - Zone and conduit diagrams
+        - Rules enforcing each conduit
+      verification:
+        - Test inter-zone traffic against the design
+        - Review for flat networks spanning multiple sites
+      standards:
+        - ISA/IEC 62443-3-2 (zones and conduits)
+        - NIST SP 800-82 Rev. 3
+        - DOE C2M2 (Architecture domain)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: Segmentation is weakened by shared services and by wide-area networks that connect many sites.
+      ot_safety_note: Segmentation projects must be designed and tested so that required control, protection and telemetry traffic is never blocked.
+    sources: [isa-62443, nist-sp-800-82r3, doe-c2m2, cisa-cpg]
+    related:
+      - control:it-ot-segmentation
+      - control:electronic-security-perimeters
+      - control:safety-system-independence
+      - technology:utility-communications-networks
+      - "GUIDED_BY regulation:isa-iec-62443"
+      - "GUIDED_BY regulation:doe-c2m2"
+    last_verified: 2026-12-19
+
+  - slug: controlled-communication
+    name: Controlled communication
+    category: Network security
+    summary: Allowing only known, necessary protocols and connections between systems, including on wide-area utility communications networks.
+    details:
+      csf_function: Protect
+      objective: Reduce attack surface by blocking communication that is not needed for operations.
+      threats_addressed: [industrial-malware, unauthorized-remote-access, misconfiguration]
+      description: Energy OT uses industrial protocols such as DNP3, IEC 61850, IEC 60870-5-104 and Modbus, many designed without built-in security. Controlled communication restricts which hosts may use which protocols and functions, and protects links that cross shared or public networks. IEC 62351 defines security for several power system communication protocols. NERC CIP-007 requires enabling only needed ports and services, and CIP-012 addresses protection of real-time assessment and monitoring data transmitted between control centers.
+      implementation_considerations:
+        - Document required protocols and endpoints for each conduit
+        - Disable unused ports and services
+        - Protect control center to control center data links
+        - Use protocol-aware firewalls where appropriate
+      roles:
+        - OT network engineering
+        - Telecommunications
+        - Cybersecurity team
+      evidence:
+        - Approved communications matrix
+        - Port and service configuration records
+      verification:
+        - Compare observed traffic with the approved matrix
+        - Check that unused services remain disabled after changes
+      standards:
+        - NERC CIP-007 (ports and services) and CIP-012 (communications between control centers)
+        - IEC 62351 (security for power system communications)
+        - ISA/IEC 62443-3-3
+      limitations: Many field devices cannot encrypt or authenticate traffic, so compensating controls are often necessary.
+      ot_safety_note: Blocking or encrypting OT traffic can add delay or break functions; changes must be tested against operational and protection timing requirements.
+    sources: [nerc-cip, iec-62351, iec-61850, isa-62443]
+    related:
+      - control:network-segmentation
+      - control:industrial-network-monitoring
+      - technology:utility-communications-networks
+      - "GUIDED_BY regulation:iec-61850-62351"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: secure-remote-access-architecture
+    name: Secure remote access architecture
+    category: Network security
+    summary: A designed path for remote access that passes through hardened, monitored intermediate systems instead of connecting directly to operational devices.
+    details:
+      csf_function: Protect
+      objective: Make sure remote users never connect directly from untrusted networks to control systems.
+      threats_addressed: [unauthorized-remote-access, third-party-compromise, credential-compromise]
+      description: A typical design places an intermediate system (jump host) in a boundary zone, requires encrypted connections and multifactor authentication to reach it, and allows onward connections only to approved targets. NERC CIP-005 requires interactive remote access to applicable systems to pass through an intermediate system with encryption and multi-factor authentication.
+      implementation_considerations:
+        - Harden and monitor intermediate systems as critical assets
+        - Avoid file transfer and clipboard functions unless needed
+        - Remove direct internet-facing access to OT devices
+      roles:
+        - OT network architecture
+        - Cybersecurity team
+      evidence:
+        - Remote access architecture documents
+        - Intermediate system hardening records
+      verification:
+        - Test that remote access cannot bypass the intermediate system
+        - Scan for internet-exposed OT services from an external view
+      standards:
+        - NERC CIP-005 (intermediate systems)
+        - NIST SP 800-82 Rev. 3
+        - CISA Cross-Sector Cybersecurity Performance Goals
+      limitations: A compromised intermediate system becomes a powerful foothold, so it needs strong protection and monitoring.
+      ot_safety_note: Remote access designs must preserve the ability of local operators to override or take control at any time.
+    sources: [nerc-cip, nist-sp-800-82r3, cisa-cpg]
+    related:
+      - control:remote-access-control
+      - control:remote-access-governance
+      - threat:unauthorized-remote-access
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: electronic-security-perimeters
+    name: Electronic security perimeters
+    category: Network security
+    summary: A defined logical border around networks that contain high and medium impact BES Cyber Systems, with every route in or out passing through a controlled electronic access point, as NERC CIP-005 requires.
+    details:
+      csf_function: Protect
+      objective: Ensure every network path to critical grid cyber systems is known, justified and controlled.
+      threats_addressed: [unauthorized-remote-access, industrial-malware, state-sponsored-prepositioning, ransomware]
+      description: Under NERC CIP-005, routable connectivity to applicable BES Cyber Systems must sit within an electronic security perimeter (ESP), and all external routable communication must pass through an identified electronic access point that permits only necessary traffic with documented reasons. The ESP concept is a compliance expression of zone-and-conduit design and is useful well beyond the minimum, for example around distribution control systems or generation control networks.
+      implementation_considerations:
+        - Identify all electronic access points and document the reason for each permitted flow
+        - Detect known or suspected malicious communications at access points
+        - Include serial-to-routable converters and cellular links in perimeter reviews
+        - Keep ESP diagrams current through change management
+      roles:
+        - Compliance and CIP programme staff
+        - OT network engineering
+        - Cybersecurity team
+      evidence:
+        - ESP diagrams and access point inventory
+        - Rule sets with documented reasons
+        - Inbound and outbound access permission reviews
+      verification:
+        - Test that only documented traffic passes each access point
+        - Look for undocumented connectivity crossing the perimeter
+      standards:
+        - NERC CIP-005 (electronic security perimeters)
+        - NERC CIP-002 (as the source of system categorisation)
+        - ISA/IEC 62443-3-2
+      limitations: A perimeter does not stop threats that arrive through approved paths, removable media or compromised insiders; internal monitoring is still needed.
+      ot_safety_note: Changes at electronic access points can interrupt telemetry and control; they must be tested and scheduled with system operations.
+    sources: [nerc-cip, nerc-standards, isa-62443]
+    related:
+      - control:bes-cyber-system-categorization
+      - control:it-ot-segmentation
+      - control:network-segmentation
+      - facility:grid-control-center
+      - facility:transmission-substation
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: industrial-network-monitoring
+    name: Industrial network monitoring
+    category: Network security
+    summary: Passive monitoring of OT network traffic to understand normal behaviour and detect unexpected devices, connections and commands.
+    details:
+      csf_function: Detect
+      objective: Give defenders visibility inside operational networks, not just at the boundary.
+      threats_addressed: [industrial-malware, unauthorized-remote-access, state-sponsored-prepositioning, cyber-physical]
+      description: Sensors connected to network mirror ports decode industrial protocols and alert on new devices, new connections, firmware changes and unusual commands. FERC directed NERC to develop requirements for internal network security monitoring inside electronic security perimeters, and DOE and CISA programmes promote OT monitoring for utilities. The 2022 joint advisory on PIPEDREAM tools emphasised monitoring for unusual activity on OT networks.
+      implementation_considerations:
+        - Use passive methods that do not inject traffic into OT networks
+        - Prioritise control centers, critical substations and plant control networks
+        - Integrate alerts with security operations and give operators context
+      roles:
+        - OT security analysts
+        - OT engineering
+        - Security operations
+      evidence:
+        - Sensor coverage map
+        - Alert triage records
+      verification:
+        - Confirm sensors see traffic from critical zones
+        - Test detection with planned, safe changes
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - DOE C2M2 (Situational Awareness domain)
+        - NERC CIP-007 (security event monitoring) and internal network security monitoring requirements as adopted
+      limitations: Monitoring cannot see encrypted or serial communications without additional tools, and alerts need skilled analysts.
+      ot_safety_note: Installing sensors or mirror ports must be approved by OT engineering so that network performance is not affected.
+    sources: [nist-sp-800-82r3, doe-c2m2, nerc-cip, cisa-pipedream, ferc]
+    related:
+      - control:industrial-anomaly-detection
+      - control:security-operations
+      - technology:ot-network-monitoring
+      - threat:industrial-malware
+      - incident:pipedream-ics-tools-2022
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- System protection
+  - slug: secure-configuration-management
+    name: Secure configuration management
+    category: System protection
+    summary: Hardening systems by removing unnecessary functions, changing defaults and applying secure settings, then keeping them that way.
+    details:
+      csf_function: Protect
+      objective: Reduce weaknesses that attackers or mistakes can exploit.
+      threats_addressed: [misconfiguration, industrial-malware, credential-compromise]
+      description: Hardening covers operating systems, applications, network devices and field equipment. Examples include disabling unused services, changing default passwords, disabling unused physical ports and restricting removable media. NERC CIP-007 requires management of ports and services and protection against malicious code for applicable systems; vendor hardening guides help with energy-specific products.
+      implementation_considerations:
+        - Use vendor hardening guidance validated for OT products
+        - Disable or physically block unused ports and media interfaces
+        - Track hardening status as part of baselines
+      roles:
+        - System administrators
+        - OT engineering
+      evidence:
+        - Hardening standards
+        - Configuration compliance reports
+      verification:
+        - Audit a sample of systems against hardening standards
+      standards:
+        - NERC CIP-007 (system security management)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - ISA/IEC 62443-3-3
+      limitations: Vendor support terms sometimes restrict changes to certified configurations.
+      ot_safety_note: Hardening changes to OT systems must be tested and approved through management of change, as some settings can affect real-time performance.
+    sources: [nerc-cip, cisa-cpg, isa-62443]
+    related:
+      - control:configuration-management
+      - control:engineering-change-management
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: risk-based-patch-management
+    name: Risk-based patch management
+    category: System protection
+    summary: Assessing security updates by the risk they address and the operational impact of installing them, then applying, scheduling or compensating accordingly.
+    details:
+      csf_function: Protect
+      objective: Close the most important vulnerabilities without creating operational risk.
+      threats_addressed: [industrial-malware, ransomware, software-supply-chain]
+      description: Not every patch can be installed immediately in OT, where outages must be planned and vendors must qualify updates. A risk-based process tracks applicable patches, evaluates exploitability and exposure (for example using CISA's Known Exploited Vulnerabilities catalogue), and decides whether to apply, schedule or mitigate. NERC CIP-007 requires evaluating security patches for applicability at defined intervals and applying them or documenting a mitigation plan.
+      implementation_considerations:
+        - Track patch sources for every OT product
+        - Prioritise internet-facing and boundary systems
+        - Document mitigation plans where patching must wait
+      roles:
+        - OT engineering
+        - System administrators
+        - Cybersecurity team
+      evidence:
+        - Patch evaluation records
+        - Mitigation plans with dates
+      verification:
+        - Check that evaluations happen on schedule
+        - Confirm mitigation plans are implemented and closed
+      standards:
+        - NERC CIP-007 (security patch management)
+        - NIST SP 800-40 Rev. 4
+        - NIST SP 800-82 Rev. 3
+      limitations: Some legacy systems will never receive patches, requiring long-term compensating controls.
+      ot_safety_note: Patches must be tested before installation on OT systems, and installation must be scheduled with operations.
+    sources: [nerc-cip, nist-sp-800-40r4, nist-sp-800-82r3]
+    related:
+      - control:tested-software-updates
+      - control:technology-lifecycle-management
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: tested-software-updates
+    name: Tested software updates
+    category: System protection
+    summary: Testing updates in a representative environment before applying them to operational systems.
+    details:
+      csf_function: Protect
+      objective: Avoid outages or malfunctions caused by untested changes.
+      threats_addressed: [software-supply-chain, misconfiguration, service-disruption]
+      description: Test environments for energy management systems, SCADA, distributed control systems and protection schemes allow updates to be checked for compatibility and performance. NERC CIP-010 includes testing changes in a test environment for high impact systems where practical. Vendors may also provide qualification of updates for their products.
+      implementation_considerations:
+        - Maintain a test environment representative of production
+        - Define acceptance criteria with operations and engineering
+        - Verify update integrity before testing
+      roles:
+        - OT engineering
+        - Vendors
+        - Operations
+      evidence:
+        - Test plans and results
+        - Rollback plans
+      verification:
+        - Confirm that updates were tested before production installation
+      standards:
+        - NERC CIP-010 (test environment)
+        - ISA/IEC 62443-2-3 (patch management in IACS)
+        - NIST SP 800-82 Rev. 3
+      limitations: Test environments rarely replicate every field device or real system conditions.
+      ot_safety_note: Updates to systems that affect protection or safety functions require additional verification before returning to service.
+    sources: [nerc-cip, isa-62443, nist-sp-800-82r3]
+    related:
+      - control:risk-based-patch-management
+      - control:engineering-change-management
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: endpoint-protection
+    name: Endpoint protection where operationally suitable
+    category: System protection
+    summary: Malware protection on servers and workstations, deployed in OT only where vendors support it and it will not disrupt operations.
+    details:
+      csf_function: Protect
+      objective: Detect and stop malicious code on computers without affecting critical operations.
+      threats_addressed: [ransomware, industrial-malware, phishing]
+      description: Endpoint protection ranges from traditional antivirus to endpoint detection and response. In OT, operating system workstations and servers such as HMIs, historians and engineering workstations can often run vendor-approved protection; embedded field devices cannot. NERC CIP-007 requires methods to deter, detect or prevent malicious code for applicable systems, without prescribing a specific tool.
+      implementation_considerations:
+        - Use products and configurations approved by the OT vendor
+        - Plan signature updates through controlled channels
+        - Tune for low resource use on real-time systems
+      roles:
+        - System administrators
+        - OT engineering
+        - Security operations
+      evidence:
+        - Coverage reports
+        - Vendor approval records
+      verification:
+        - Confirm protection is active and updated where deployed
+      standards:
+        - NERC CIP-007 (malicious code prevention)
+        - NIST SP 800-82 Rev. 3
+      limitations: Some OT systems cannot run endpoint software at all; allowlisting or network controls are used instead.
+      ot_safety_note: Endpoint tools must never quarantine or block critical operational files automatically without engineering approval.
+    sources: [nerc-cip, nist-sp-800-82r3]
+    related:
+      - control:application-allowlisting
+      - threat:ransomware
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: application-allowlisting
+    name: Application allowlisting
+    category: System protection
+    summary: Permitting only approved programs to run on a system, which suits the stable, single-purpose computers common in OT.
+    details:
+      csf_function: Protect
+      objective: Prevent unapproved or malicious code from executing.
+      threats_addressed: [industrial-malware, ransomware, software-supply-chain]
+      description: Operator consoles, engineering workstations and historians typically run a small, stable set of applications, making allowlisting practical. It can satisfy malicious code prevention requirements where traditional antivirus is unsuitable.
+      implementation_considerations:
+        - Build allowlists from approved software baselines
+        - Start in audit mode before enforcement
+        - Plan for updates to the allowlist during patching
+      roles:
+        - OT engineering
+        - System administrators
+      evidence:
+        - Allowlist policies
+        - Block and audit logs
+      verification:
+        - Test that unapproved programs are blocked
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - NERC CIP-007 (malicious code prevention)
+        - ISA/IEC 62443-3-3
+      limitations: Allowlisting needs maintenance whenever software changes, and it does not stop misuse of approved tools.
+      ot_safety_note: Enforcement must be tested so that legitimate operational programs are not blocked.
+    sources: [nist-sp-800-82r3, nerc-cip, isa-62443]
+    related:
+      - control:approved-software-management
+      - control:endpoint-protection
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: secure-backups
+    name: Secure backups
+    category: System protection
+    summary: Regular, protected backups of system images, configurations, control logic, relay settings and data needed to restore operations.
+    details:
+      csf_function: Protect
+      objective: Make sure operational systems can be rebuilt after failure or attack.
+      threats_addressed: [ransomware, industrial-malware, service-disruption]
+      description: Backups for energy OT include energy management system databases and displays, SCADA configurations, controller and RTU programs, relay setting files and network device configurations. NERC CIP-009 requires recovery plans and backup and storage of information required to recover BES Cyber System functionality.
+      implementation_considerations:
+        - Identify everything needed to restore each critical system
+        - Protect backups from modification and unauthorised access
+        - Store copies at more than one location
+      roles:
+        - System administrators
+        - OT and protection engineering
+      evidence:
+        - Backup schedules and logs
+        - Backup inventory
+      verification:
+        - Check that backups complete and are current
+        - Test restorations periodically
+      standards:
+        - NERC CIP-009 (recovery plans)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (Protect, Recover)
+      limitations: Backups connected to the same network can be encrypted or deleted in a ransomware attack.
+      ot_safety_note: Restored configurations must be verified by engineering before equipment is returned to service.
+    sources: [nerc-cip, cisa-cpg, nist-csf-2]
+    related:
+      - control:offline-backups
+      - control:restoration-testing
+      - threat:ransomware
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: time-source-resilience
+    name: Time source resilience
+    category: System protection
+    summary: Ensuring that the precise time used by protection systems, phasor measurement units, event recorders and control systems stays accurate and trustworthy if satellite timing signals are lost or disrupted.
+    details:
+      csf_function: Protect
+      objective: Keep time-dependent grid and pipeline functions working correctly during GPS outages, interference or spoofing.
+      threats_addressed: [gps-and-timing-disruption, cyber-physical, service-disruption]
+      description: Many power system functions rely on accurate time, commonly from GPS receivers at substations and control centers. Phasor measurement units, some protection schemes, sequence-of-events recording and log correlation all depend on it. Federal guidance, including Executive Order 13905 on responsible use of positioning, navigation and timing services and related DHS and NIST work, encourages critical infrastructure operators to understand their dependence on GPS and to build resilience. Measures include holdover oscillators, multiple independent time sources, monitoring for timing anomalies and designing systems to fail safely if time is lost.
+      implementation_considerations:
+        - Identify which functions depend on external time and how they behave when it is lost
+        - Provide holdover capability and alternative time sources where justified
+        - Monitor time sources for jumps, drift and disagreement
+        - Protect time distribution networks as part of the OT architecture
+      roles:
+        - Protection and control engineering
+        - Telecommunications
+        - OT security
+      evidence:
+        - Timing dependency analysis
+        - Time source architecture and monitoring records
+      verification:
+        - Test system behaviour during simulated loss of external time in a test environment
+        - Review timing alarms and their handling
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Protect)
+        - NIST SP 800-82 Rev. 3
+        - IEC 61850 (time synchronisation in substation automation)
+      limitations: Alternative time sources add cost and complexity, and holdover lasts only for a limited period depending on the equipment.
+      ot_safety_note: Changes to timing architecture can affect protection performance and must be engineered, tested and approved by protection engineers.
+    sources: [nist-csf-2, nist-sp-800-82r3, iec-61850]
+    related:
+      - control:protection-system-integrity
+      - threat:gps-and-timing-disruption
+      - technology:phasor-measurement-units
+      - technology:protective-relays
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Monitoring and detection
+  - slug: centralized-security-logging
+    name: Centralized security logging
+    category: Monitoring and detection
+    summary: Collecting security-relevant logs from IT and OT systems into a protected central store where they can be searched, correlated and retained.
+    details:
+      csf_function: Detect
+      objective: Make sure evidence of suspicious activity is captured and available for detection and investigation.
+      threats_addressed: [credential-compromise, unauthorized-remote-access, insider-threats, state-sponsored-prepositioning]
+      description: Logs from authentication systems, remote access gateways, firewalls, energy management and SCADA servers, and engineering workstations are forwarded to a central platform. NERC CIP-007 requires logging of security events, alerting on specified events and log retention for applicable systems. Joint advisories on long-term intrusions into infrastructure networks note that adversaries try to blend in with legitimate administrative activity, so sufficient retention and coverage matter.
+      implementation_considerations:
+        - Prioritise logs from boundary, remote access and identity systems
+        - Keep accurate time across sources so events can be correlated
+        - Protect logs from tampering and set retention to support investigations
+      roles:
+        - Security operations
+        - System administrators
+        - OT engineering
+      evidence:
+        - Log source inventory
+        - Retention settings
+      verification:
+        - Confirm critical sources are sending logs
+        - Test searches for known events
+      standards:
+        - NERC CIP-007 (security event monitoring)
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NIST Cybersecurity Framework 2.0 (Detect)
+      limitations: Many field devices produce little or no security logging.
+      ot_safety_note: Log collection from OT devices must be configured so that it does not consume resources needed for real-time operation.
+    sources: [nerc-cip, cisa-cpg, nist-csf-2, cisa-volt-typhoon]
+    related:
+      - control:security-operations
+      - control:time-source-resilience
+      - threat:state-sponsored-prepositioning
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: industrial-anomaly-detection
+    name: Industrial anomaly detection
+    category: Monitoring and detection
+    summary: Detecting unusual operational behaviour, such as unexpected setpoint changes, control commands or logic downloads, that may indicate a cyber event.
+    details:
+      csf_function: Detect
+      objective: Recognise when operational systems behave in ways that do not match approved operation.
+      threats_addressed: [industrial-malware, cyber-physical, insider-threats, state-sponsored-prepositioning]
+      description: Anomaly detection combines network observations with process and grid data. Examples include unscheduled controller programming, breaker commands at unusual times, or measurements that disagree with physical expectations. Operators' knowledge of normal system behaviour is an essential part of detection.
+      implementation_considerations:
+        - Define what normal looks like with operations staff
+        - Alert on configuration downloads and firmware changes
+        - Give operators a clear route to report suspected abnormal behaviour
+      roles:
+        - OT security analysts
+        - Control room operators
+        - OT engineering
+      evidence:
+        - Detection rules and tuning records
+        - Alert investigations
+      verification:
+        - Test detection using planned, safe engineering activities
+      standards:
+        - NIST SP 800-82 Rev. 3
+        - DOE C2M2 (Situational Awareness domain)
+        - MITRE ATT&CK for ICS (as a reference for defensive coverage)
+      limitations: Distinguishing cyber events from equipment faults, weather or operator error can be hard.
+      ot_safety_note: Anomaly alerts must not trigger automatic control actions; responses are decided by qualified operators.
+    sources: [nist-sp-800-82r3, doe-c2m2, mitre-attack-ics]
+    related:
+      - control:industrial-network-monitoring
+      - control:human-oversight
+      - threat:cyber-physical
+      - "GUIDED_BY regulation:nist-sp-800-82"
+    last_verified: 2026-12-19
+
+  - slug: security-operations
+    name: Security operations
+    category: Monitoring and detection
+    summary: A function, in-house or outsourced, that watches for, triages and investigates security alerts across IT and OT.
+    details:
+      csf_function: Detect
+      objective: Turn alerts and intelligence into timely, informed action.
+      threats_addressed: [ransomware, credential-compromise, industrial-malware, state-sponsored-prepositioning]
+      description: Security operations staff monitor alerts, investigate suspicious activity and coordinate with operations when OT may be affected. Effective OT security operations require analysts who understand grid, plant or pipeline operations, and clear handoffs with control rooms.
+      implementation_considerations:
+        - Provide analysts with OT context and playbooks
+        - Agree how and when analysts contact the control room
+        - Integrate threat intelligence from the E-ISAC and government partners
+      roles:
+        - Security operations analysts
+        - OT security lead
+        - Control room supervisors
+      evidence:
+        - Playbooks and runbooks
+        - Case records and metrics
+      verification:
+        - Review a sample of cases for timeliness and quality
+        - Exercise escalation to operations
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect, Respond)
+        - DOE C2M2 (Situational Awareness domain)
+      limitations: Outsourced providers may lack knowledge of the organisation's OT and need structured context.
+      ot_safety_note: Analysts must not take containment actions on OT systems without operations approval.
+    sources: [nist-csf-2, doe-c2m2, e-isac]
+    related:
+      - control:centralized-security-logging
+      - control:incident-escalation
+      - control:information-sharing-e-isac
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: defensive-monitoring
+    name: Defensive monitoring and threat hunting
+    category: Monitoring and detection
+    summary: Proactively searching for signs of intrusion that automated alerts may have missed, guided by threat intelligence.
+    details:
+      csf_function: Detect
+      objective: Find stealthy adversaries before they can cause harm.
+      threats_addressed: [state-sponsored-prepositioning, credential-compromise, industrial-malware]
+      description: Hunting uses hypotheses drawn from intelligence, such as joint advisories describing techniques that rely on legitimate system tools, to search logs and network data. In 2024 US and allied agencies warned that state-sponsored actors had pre-positioned in US critical infrastructure IT environments, including energy, and recommended hunting for the described behaviours.
+      implementation_considerations:
+        - Use published advisories to plan hunts
+        - Focus on identity systems, remote access and IT/OT boundary systems
+        - Record results and turn findings into detections
+      roles:
+        - Threat hunters or senior analysts
+        - OT security lead
+      evidence:
+        - Hunt plans and reports
+        - New detections created from hunts
+      verification:
+        - Review whether hunts covered the latest relevant advisories
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect)
+        - MITRE ATT&CK for ICS and Enterprise
+        - DOE C2M2 (Threat and Vulnerability Management domain)
+      limitations: Hunting requires skilled staff and good data; it is limited where logging is sparse.
+      ot_safety_note: Hunting in OT should be passive; any active collection on OT devices needs engineering approval.
+    sources: [cisa-volt-typhoon, mitre-attack-ics, nist-csf-2, doe-c2m2]
+    related:
+      - control:information-sharing-e-isac
+      - control:behavioral-analytics
+      - threat:state-sponsored-prepositioning
+      - incident:volt-typhoon-advisory-2024
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: incident-escalation
+    name: Incident escalation
+    category: Monitoring and detection
+    summary: Clear criteria and channels for escalating suspected incidents to the right people, including system operators, reliability partners and authorities.
+    details:
+      csf_function: Respond
+      objective: Make sure significant events reach decision-makers quickly.
+      threats_addressed: [ransomware, cyber-physical, physical-attacks-on-grid-assets, service-disruption]
+      description: Escalation criteria define when an alert becomes an incident and who must be told. In the electricity subsector, entities may need to notify their reliability coordinator, report under NERC CIP-008 and EOP-004, and file DOE Form OE-417 for qualifying events. TSA directives require covered pipeline operators to report cybersecurity incidents to CISA within set timeframes.
+      implementation_considerations:
+        - Define escalation thresholds and contacts in advance
+        - Include physical security events such as intrusion or damage at substations
+        - Keep regulatory reporting timelines in a quick reference
+      roles:
+        - Security operations
+        - Control room supervisors
+        - Compliance
+      evidence:
+        - Escalation procedures
+        - Records of escalations and notification times
+      verification:
+        - Test escalation paths in exercises
+      standards:
+        - NERC CIP-008 and EOP-004 (event reporting)
+        - DOE Form OE-417 (electric emergency incident and disturbance reporting)
+        - TSA pipeline security directives (incident reporting)
+      limitations: Over-escalation can cause alert fatigue; criteria need periodic tuning.
+      ot_safety_note: Escalation must reach control room operators promptly whenever operations could be affected.
+    sources: [nerc-cip, nerc-standards, doe-oe-417, tsa-pipeline]
+    related:
+      - control:incident-classification
+      - control:incident-response-ownership
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+    last_verified: 2026-12-19
+
+  - slug: behavioral-analytics
+    name: Behavioral analytics
+    category: Monitoring and detection
+    summary: Analysing user and system behaviour over time to spot activity that deviates from normal patterns.
+    details:
+      csf_function: Detect
+      objective: Detect misuse of valid accounts and subtle intrusions.
+      threats_addressed: [credential-compromise, insider-threats, ai-social-engineering, state-sponsored-prepositioning]
+      description: Analytics compare logins, access patterns and data movement with historical baselines, for example an engineering account connecting at an unusual time or from an unusual place. This is particularly relevant where adversaries use stolen credentials and built-in tools rather than malware.
+      implementation_considerations:
+        - Start with high-value accounts and remote access
+        - Combine analytics with human review
+        - Protect privacy and follow employment law
+      roles:
+        - Security operations
+        - Human resources and legal
+      evidence:
+        - Analytics rules
+        - Investigation records
+      verification:
+        - Review detection quality and false positive rates
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Detect)
+      limitations: Baselines take time to build, and shift work and emergencies can look abnormal.
+      ot_safety_note: Analytics must not automatically lock out operators during critical operations.
+    sources: [nist-csf-2, cisa-volt-typhoon]
+    related:
+      - control:defensive-monitoring
+      - control:privileged-access-management
+      - threat:insider-threats
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Incident response and recovery
+  - slug: incident-response-plans
+    name: Documented incident response plans
+    category: Incident response and recovery
+    summary: Written, tested plans for responding to cyber incidents that affect business or operational systems, aligned with operating and emergency procedures.
+    details:
+      csf_function: Respond
+      objective: Respond in an organised way that protects safety, limits impact on energy delivery and preserves evidence.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, service-disruption]
+      description: Plans describe identification, containment, eradication and recovery, with OT-specific playbooks for scenarios such as loss of SCADA visibility, compromised engineering workstations or ransomware on business systems that operations depend on. NERC CIP-008 requires cyber security incident response plans for applicable systems and testing at defined intervals. Plans connect with emergency operations plans required under NERC EOP standards.
+      implementation_considerations:
+        - Include OT scenarios and decisions such as moving to backup control centers or manual operation
+        - Link to operating procedures, emergency plans and black start plans
+        - Define evidence handling that does not interfere with restoration
+      roles:
+        - Incident commander
+        - OT and IT security
+        - System operations
+        - Legal and communications
+      evidence:
+        - Approved plans and playbooks
+        - Test and exercise reports
+      verification:
+        - Test plans at the required interval and after major changes
+        - Track lessons learned to completion
+      standards:
+        - NERC CIP-008 (incident response)
+        - NIST SP 800-61 (incident response)
+        - DOE C2M2 (Event and Incident Response domain)
+        - TSA pipeline security directives (cybersecurity incident response plan)
+      limitations: Real incidents rarely match playbooks exactly; plans should support judgment rather than script every step.
+      ot_safety_note: Response actions in OT must be decided with operations and must never compromise safety or protection systems.
+    sources: [nerc-cip, nist-sp-800-61, doe-c2m2, tsa-pipeline]
+    related:
+      - control:incident-response-ownership
+      - control:manual-operations-readiness
+      - safety:system-restoration-and-black-start
+      - safety:emergency-planning
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+    last_verified: 2026-12-19
+
+  - slug: incident-classification
+    name: Incident classification
+    category: Incident response and recovery
+    summary: A consistent scheme for categorising incidents by type and severity so response and reporting match the situation.
+    details:
+      csf_function: Respond
+      objective: Ensure response effort and notifications fit the seriousness of each event.
+      threats_addressed: [ransomware, cyber-physical, service-disruption]
+      description: Severity levels consider effects on safety, reliability, customers, regulatory reporting and the business. Classification determines who leads, who is notified and which reporting obligations apply, such as NERC CIP-008 reportable incidents and DOE OE-417 criteria.
+      implementation_considerations:
+        - Align severity levels with reliability and safety consequence categories
+        - Map classes to reporting obligations and timelines
+      roles:
+        - Incident commander
+        - Compliance
+      evidence:
+        - Classification scheme
+        - Incident records with classification
+      verification:
+        - Review classified incidents for consistency
+      standards:
+        - NIST SP 800-61
+        - NERC CIP-008
+        - DOE Form OE-417 criteria
+      limitations: Early classification is often uncertain and should be revisited as facts emerge.
+      ot_safety_note: Any incident with possible effects on operations should be treated as potentially safety-relevant until operations confirm otherwise.
+    sources: [nist-sp-800-61, nerc-cip, doe-oe-417]
+    related:
+      - control:incident-escalation
+      - control:incident-response-plans
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: communications-planning
+    name: Communications planning
+    category: Incident response and recovery
+    summary: Prepared plans and channels for communicating with staff, customers, regulators, reliability partners, mutual assistance partners and the public during a cyber or physical incident.
+    details:
+      csf_function: Respond
+      objective: Communicate accurately and in time, even if normal systems are unavailable.
+      threats_addressed: [ransomware, service-disruption, ai-social-engineering]
+      description: Communication plans include out-of-band methods if email or phones are compromised, pre-approved holding statements, and coordination with state energy offices, emergency management and federal partners such as DOE under Emergency Support Function 12. Clear public communication matters when outages or fuel supply disruptions affect customers.
+      implementation_considerations:
+        - Maintain out-of-band contact methods and printed contact lists
+        - Pre-agree roles with communications and legal staff
+        - Verify unusual instructions through a second channel to resist impersonation
+      roles:
+        - Communications team
+        - Incident commander
+        - Legal and regulatory affairs
+      evidence:
+        - Communication plan and templates
+        - Contact lists and out-of-band tools
+      verification:
+        - Test out-of-band communication in exercises
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Respond, Recover)
+        - FEMA ESF-12 (energy)
+      limitations: Information in the early hours of an incident is incomplete; statements should say what is known and what is not.
+      ot_safety_note: Operational instructions during incidents must come through established operating channels, not ad hoc messages.
+    sources: [nist-csf-2, fema-esf12]
+    related:
+      - control:incident-response-plans
+      - guidance:public-communication-during-outages
+      - guidance:crisis-communications
+      - "GUIDED_BY regulation:nist-csf-2"
+    last_verified: 2026-12-19
+
+  - slug: business-continuity
+    name: Business continuity
+    category: Incident response and recovery
+    summary: Planning to keep essential energy delivery and business functions going during and after disruption, including cyber incidents.
+    details:
+      csf_function: Recover
+      objective: Maintain critical services at an acceptable level while systems are restored.
+      threats_addressed: [ransomware, service-disruption, cyber-physical, physical-attacks-on-grid-assets]
+      description: Continuity planning identifies critical functions, their dependencies and acceptable downtime, and sets out alternatives such as backup control centers, manual processes and alternative communications. NERC EOP-008 requires certain entities to plan for loss of control center functionality, including backup capability.
+      implementation_considerations:
+        - Base plans on a business impact analysis that includes OT
+        - Include backup control centers and manual operation procedures
+        - Consider supplier, telecommunications and fuel dependencies
+      roles:
+        - Business continuity manager
+        - Operations leadership
+        - IT and OT recovery teams
+      evidence:
+        - Business impact analysis
+        - Continuity plans and test reports
+      verification:
+        - Exercise transfer to backup facilities
+      standards:
+        - ISO 22301 (business continuity management)
+        - NERC EOP-008 (loss of control center functionality)
+        - NIST Cybersecurity Framework 2.0 (Recover)
+      limitations: Continuity plans that assume IT is available may fail during a cyber incident.
+      ot_safety_note: Continuity actions in operations must follow established operating procedures and be directed by qualified operators.
+    sources: [iso-22301, nerc-standards, nist-csf-2]
+    related:
+      - control:manual-operations-readiness
+      - control:recovery-exercises
+      - guidance:continuity-of-operations
+      - guidance:business-impact-analysis
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: offline-backups
+    name: Offline backups
+    category: Incident response and recovery
+    summary: Backup copies kept disconnected or immutable so they cannot be encrypted or deleted in an attack.
+    details:
+      csf_function: Recover
+      objective: Guarantee a clean copy is available for restoration.
+      threats_addressed: [ransomware, industrial-malware, insider-threats]
+      description: Offline or immutable copies of system images, configurations and logic files allow rebuilding after destructive malware. CISA's StopRansomware guidance recommends maintaining offline, encrypted backups and testing them.
+      implementation_considerations:
+        - Keep at least one copy offline or immutable
+        - Include OT configurations and engineering files
+        - Protect access to offline media
+      roles:
+        - System administrators
+        - OT engineering
+      evidence:
+        - Offline backup inventory and logs
+      verification:
+        - Confirm offline copies are current and restorable
+      standards:
+        - CISA StopRansomware guidance
+        - CISA Cross-Sector Cybersecurity Performance Goals
+        - NERC CIP-009 (recovery plans)
+      limitations: Offline copies can become stale if the process is manual and infrequent.
+      ot_safety_note: Restorations from offline media must be verified before equipment is returned to service.
+    sources: [cisa-stopransomware, cisa-cpg, nerc-cip]
+    related:
+      - control:secure-backups
+      - control:restoration-testing
+      - threat:ransomware
+      - "GUIDED_BY regulation:cisa-cpg"
+    last_verified: 2026-12-19
+
+  - slug: restoration-testing
+    name: Restoration testing
+    category: Incident response and recovery
+    summary: Regularly proving that systems can actually be rebuilt from backups within the time needed.
+    details:
+      csf_function: Recover
+      objective: Find gaps in recovery capability before an incident does.
+      threats_addressed: [ransomware, industrial-malware, service-disruption]
+      description: Tests restore representative systems, such as an operator console, historian or relay settings, in a test environment and measure time and completeness. NERC CIP-009 requires testing of recovery plans and of backup media for applicable systems.
+      implementation_considerations:
+        - Rotate tests across system types
+        - Record restoration times against recovery objectives
+      roles:
+        - System administrators
+        - OT engineering
+      evidence:
+        - Test records and timings
+      verification:
+        - Check that failed tests led to corrective actions
+      standards:
+        - NERC CIP-009 (recovery plan testing)
+        - NIST Cybersecurity Framework 2.0 (Recover)
+      limitations: Tests in isolation may miss dependencies that appear only during full recovery.
+      ot_safety_note: Restoration tests must not be carried out on live operational systems without approved procedures.
+    sources: [nerc-cip, nist-csf-2]
+    related:
+      - control:secure-backups
+      - control:recovery-exercises
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: recovery-exercises
+    name: Recovery exercises
+    category: Incident response and recovery
+    summary: Exercises that practise recovering from serious cyber or physical incidents, involving operations, IT, OT, leadership and external partners.
+    details:
+      csf_function: Recover
+      objective: Build the skills and relationships needed for real recovery.
+      threats_addressed: [ransomware, cyber-physical, physical-attacks-on-grid-assets, state-sponsored-prepositioning]
+      description: Exercises range from tabletop discussions to full operational drills. NERC's biennial GridEx exercise brings utilities, government agencies and partners together to practise responding to combined cyber and physical attacks on the grid. Black start and system restoration drills under NERC EOP standards provide a natural link between cyber recovery and grid restoration.
+      implementation_considerations:
+        - Use realistic scenarios drawn from public advisories and incident reports
+        - Include loss of IT, loss of SCADA visibility and manual operation
+        - Track and close lessons learned
+      roles:
+        - Exercise planners
+        - Operations, IT and OT staff
+        - Leadership and communications
+      evidence:
+        - Exercise plans and after-action reports
+      verification:
+        - Confirm corrective actions from exercises were completed
+      standards:
+        - NIST Cybersecurity Framework 2.0 (Recover)
+        - NERC EOP-005 (system restoration from black start resources)
+        - FEMA exercise guidance
+      limitations: Exercises are artificial; they reveal gaps but cannot reproduce full real-world stress.
+      ot_safety_note: Operational drills must be planned so that exercise actions never affect live operations unexpectedly.
+    sources: [nist-csf-2, nerc-standards, fema-preparedness, e-isac]
+    related:
+      - control:restoration-testing
+      - control:manual-operations-readiness
+      - safety:system-restoration-and-black-start
+      - guidance:drills-and-exercises
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: coordination-with-safety-and-authorities
+    name: Coordination with safety professionals and authorities
+    category: Incident response and recovery
+    summary: Working with operations safety staff, reliability coordinators, regulators, emergency management and law enforcement before and during incidents.
+    details:
+      csf_function: Respond
+      objective: Ensure incidents are handled with the right expertise and that obligations to external parties are met.
+      threats_addressed: [cyber-physical, physical-attacks-on-grid-assets, ransomware, state-sponsored-prepositioning]
+      description: Relationships with reliability coordinators, the E-ISAC, CISA, the FBI, DOE, TSA, state energy offices and local emergency services should exist before an incident. Physical attacks on substations, such as those publicly reported in 2013 and 2022, show the value of established relationships with law enforcement and partners.
+      implementation_considerations:
+        - Maintain contacts with federal, state and local partners
+        - Agree how safety staff and responders are engaged in cyber incidents
+        - Understand mandatory reporting requirements and timelines
+      roles:
+        - Incident commander
+        - Physical security lead
+        - Compliance and legal
+        - Operations safety lead
+      evidence:
+        - Partner contact lists
+        - Records of joint exercises
+      verification:
+        - Confirm contacts are current and partners were included in exercises
+      standards:
+        - NERC CIP-008 and EOP-004
+        - NIST Cybersecurity Framework 2.0 (Respond)
+        - FEMA ESF-12
+      limitations: External partners have their own priorities and may not be immediately available in widespread events.
+      ot_safety_note: Responders entering energy facilities must be briefed on electrical, pressure and other hazards by qualified site staff.
+    sources: [nerc-cip, nist-csf-2, fema-esf12, ferc-metcalf, doe-moore-county]
+    related:
+      - control:incident-escalation
+      - control:information-sharing-e-isac
+      - guidance:law-enforcement-coordination
+      - incident:metcalf-substation-attack-2013
+      - incident:moore-county-substation-attacks-2022
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  # ---------------------------------------------------------------- Operational safety integration
+  - slug: engineering-change-management
+    name: Engineering change management
+    category: Operational safety integration
+    summary: Making sure changes to control systems, protection settings and networks are reviewed for security, reliability and safety before they are made.
+    details:
+      csf_function: Protect
+      objective: Prevent changes, including security changes, from introducing hazards, outages or vulnerabilities.
+      threats_addressed: [misconfiguration, insider-threats, cyber-physical]
+      description: Engineering change management connects cybersecurity with the wider management-of-change practice used in plants and pipelines and with protection settings control in utilities. NERC CIP-010 requires authorisation and documentation of baseline changes for applicable systems, and pipeline control room management rules require operators to manage changes that affect controllers.
+      implementation_considerations:
+        - Include a security review step in management of change
+        - Include protection, operations and safety reviewers for OT changes
+        - Update baselines, drawings and inventories after each change
+      roles:
+        - Engineering
+        - Operations
+        - Cybersecurity team
+      evidence:
+        - Change records with approvals
+        - Updated baselines and drawings
+      verification:
+        - Sample changes and confirm reviews and updates were completed
+      standards:
+        - NERC CIP-010 (configuration change management)
+        - PHMSA control room management (49 CFR 192.631 and 195.446)
+        - ISA/IEC 62443-2-1
+      limitations: Emergency changes may bypass normal review and need prompt retrospective review.
+      ot_safety_note: No change to an operational system should be made without qualified engineering and operations approval.
+    sources: [nerc-cip, phmsa, isa-62443]
+    related:
+      - control:configuration-management
+      - safety:management-of-change
+      - safety:control-room-management
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:phmsa-control-room-management"
+    last_verified: 2026-12-19
+
+  - slug: safety-system-independence
+    name: Safety system independence
+    category: Operational safety integration
+    summary: Keeping safety instrumented systems, protection systems and other safeguards independent from basic control so a single cyber event cannot disable both.
+    details:
+      csf_function: Protect
+      objective: Preserve the last lines of defence against hazardous conditions.
+      threats_addressed: [industrial-malware, cyber-physical, state-sponsored-prepositioning]
+      description: In generation plants, refineries, gas processing and compressor stations, safety instrumented systems bring processes to a safe state; in the grid, protective relays isolate faults. Independence means separate networks, controllers and engineering access, plus non-programmable safeguards such as pressure relief and mechanical trips. The TRITON/TRISIS malware publicly reported in 2017 targeted a safety instrumented system in a petrochemical facility, showing why independence matters.
+      implementation_considerations:
+        - Place safety and protection systems in dedicated zones
+        - Restrict and monitor engineering access to safety controllers
+        - Keep key-switch or physical protections for programming modes where available
+      roles:
+        - Safety and protection engineering
+        - OT security
+      evidence:
+        - Safety system architecture documents
+        - Access records for safety controllers
+      verification:
+        - Confirm there are no unnecessary connections between control and safety networks
+      standards:
+        - IEC 61511 (functional safety for the process industries)
+        - ISA/IEC 62443-3-3
+        - NIST SP 800-82 Rev. 3
+      limitations: Integrated control and safety platforms make independence harder to achieve and verify.
+      ot_safety_note: Safety systems must never be bypassed or modified for convenience or as part of a security response without formal safety review.
+    sources: [isa-62443, nist-sp-800-82r3, cisa-ics]
+    related:
+      - control:network-segmentation
+      - control:protection-system-integrity
+      - safety:defense-in-depth
+      - technology:safety-instrumented-systems
+      - "GUIDED_BY regulation:isa-iec-62443"
+    last_verified: 2026-12-19
+
+  - slug: human-oversight
+    name: Human oversight
+    category: Operational safety integration
+    summary: Keeping qualified people in control of decisions that affect energy delivery and safety, including when automation or AI tools assist them.
+    details:
+      csf_function: Govern
+      objective: Ensure automated tools support, rather than replace, operator judgment.
+      threats_addressed: [cyber-physical, ai-social-engineering, misconfiguration]
+      description: System operators hold responsibility for reliable operation. Automation, analytics and AI tools for grid operations should present information and recommendations clearly, allow operators to verify and override, and fail safely. NERC standards require system operators to be trained and certified for certain functions.
+      implementation_considerations:
+        - Require operator confirmation for significant automated actions
+        - Make tool limitations and data quality visible to operators
+        - Train operators to recognise misleading or manipulated information
+      roles:
+        - System operators
+        - Operations management
+        - Automation and analytics teams
+      evidence:
+        - Design reviews of operator interfaces
+        - Training records
+      verification:
+        - Review incidents and exercises for automation-related errors
+      standards:
+        - NERC PER standards (personnel performance, training and qualifications)
+        - NIST AI Risk Management Framework (for AI tools)
+        - NIST Cybersecurity Framework 2.0 (Govern)
+      limitations: Operators can over-trust or under-trust automation; both need managing through design and training.
+      ot_safety_note: Operators must always retain the ability to take manual control.
+    sources: [nerc-standards, nist-csf-2]
+    related:
+      - control:manual-operations-readiness
+      - technology:ai-for-grid-operations
+      - safety:control-room-management
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+    last_verified: 2026-12-19
+
+  - slug: approved-maintenance-procedures
+    name: Approved maintenance procedures
+    category: Operational safety integration
+    summary: Written procedures for maintaining and testing operational equipment that include security steps, such as using clean, approved laptops and media.
+    details:
+      csf_function: Protect
+      objective: Prevent maintenance activities from introducing malware or unsafe conditions.
+      threats_addressed: [industrial-malware, third-party-compromise, misconfiguration]
+      description: Technicians and vendors connecting laptops or media to substations, plants or pipeline equipment are a known route for malware. NERC CIP-010 requires methods to mitigate the introduction of malicious code from transient cyber assets and removable media. Maintenance procedures also follow electrical safety and lockout/tagout rules.
+      implementation_considerations:
+        - Provide dedicated, managed maintenance laptops
+        - Scan removable media before use
+        - Combine security steps with existing work procedures and permits
+      roles:
+        - Field technicians and plant maintenance
+        - Vendors
+        - OT engineering
+      evidence:
+        - Maintenance procedures
+        - Transient device and media records
+      verification:
+        - Observe maintenance work for adherence
+      standards:
+        - NERC CIP-010 (transient cyber assets and removable media)
+        - OSHA 29 CFR 1910.269 (electric power work)
+        - NIST SP 800-82 Rev. 3
+      limitations: Procedures depend on discipline in the field, especially during urgent repairs.
+      ot_safety_note: Security steps must never conflict with lockout/tagout or other worker safety requirements.
+    sources: [nerc-cip, osha-electric-power, nist-sp-800-82r3]
+    related:
+      - control:supplier-governance
+      - safety:electrical-safety-work-practices
+      - "GUIDED_BY regulation:nerc-cip"
+      - "GUIDED_BY regulation:osha-1910-269"
+    last_verified: 2026-12-19
+
+  - slug: safe-operational-recovery
+    name: Safe operational recovery
+    category: Operational safety integration
+    summary: Returning systems to service after a cyber incident only when they are verified clean, correctly configured and safe to operate.
+    details:
+      csf_function: Recover
+      objective: Avoid re-infection, misoperation or unsafe conditions during restart.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical]
+      description: Recovery steps include confirming systems are clean, verifying logic and settings against trusted baselines, testing protection functions and restarting in a controlled sequence. For the grid this may link with system restoration plans; for pipelines and plants it follows established startup procedures and pre-startup safety checks.
+      implementation_considerations:
+        - Define criteria for declaring systems clean
+        - Verify settings and logic before returning to service
+        - Restart in stages with operations oversight
+      roles:
+        - Operations
+        - OT and protection engineering
+        - Incident commander
+      evidence:
+        - Recovery checklists
+        - Verification records
+      verification:
+        - Review recoveries for adherence to criteria
+      standards:
+        - NERC CIP-009 (recovery plans)
+        - NERC EOP-005 (system restoration)
+        - NIST SP 800-82 Rev. 3
+      limitations: Pressure to restore service quickly can lead to shortcuts.
+      ot_safety_note: Startup after an incident must follow established startup and safety procedures under qualified supervision.
+    sources: [nerc-cip, nerc-standards, nist-sp-800-82r3]
+    related:
+      - control:restoration-testing
+      - safety:system-restoration-and-black-start
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: cyber-process-safety-coordination
+    name: Coordination between cybersecurity and operational safety teams
+    category: Operational safety integration
+    summary: Cybersecurity, reliability, protection and safety professionals working together so cyber risks are considered in hazard analyses and reliability studies, and safety considerations shape security decisions.
+    details:
+      csf_function: Govern
+      objective: Treat cyber events as a possible cause of operational and safety consequences.
+      threats_addressed: [cyber-physical, industrial-malware, state-sponsored-prepositioning]
+      description: In plants, refineries and pipeline facilities, process hazard analyses can include cyber-initiated scenarios. In utilities, protection and reliability engineers help identify consequences of cyber events on grid stability. Joint working ensures defensive measures do not create new hazards.
+      implementation_considerations:
+        - Include cyber specialists in hazard analyses and reliability studies
+        - Include safety and protection engineers in cyber risk assessments
+        - Use a shared vocabulary for consequences
+      roles:
+        - Safety and reliability engineering
+        - Cybersecurity team
+        - Operations
+      evidence:
+        - Hazard analyses including cyber scenarios
+        - Joint meeting records
+      verification:
+        - Review whether recent analyses considered cyber causes
+      standards:
+        - ISA/IEC 62443-3-2
+        - NIST SP 800-82 Rev. 3
+        - OSHA process safety management (29 CFR 1910.119) where it applies
+      limitations: Different professional cultures and terminology take time to bridge.
+      ot_safety_note: Safety professionals have the final say on whether a measure is safe to apply to an operational system.
+    sources: [isa-62443, nist-sp-800-82r3, osha-psm]
+    related:
+      - control:cyber-risk-management
+      - safety:process-safety-management
+      - safety:defense-in-depth
+      - "GUIDED_BY regulation:osha-psm"
+    last_verified: 2026-12-19
+
+  - slug: protection-system-integrity
+    name: Protection system integrity
+    category: Operational safety integration
+    summary: Keeping protective relays and protection schemes correctly set, maintained and secured so they isolate faults as designed and cannot be altered without authorisation.
+    details:
+      csf_function: Protect
+      objective: Ensure protection systems operate correctly when needed and do not misoperate.
+      threats_addressed: [cyber-physical, misconfiguration, industrial-malware, gps-and-timing-disruption]
+      description: Protective relays detect faults and trip breakers to isolate them, protecting equipment and preventing cascading outages. NERC PRC standards address protection system maintenance, coordination and misoperation analysis; NERC CIP applies to relays that are part of applicable BES Cyber Systems. Security measures include controlling settings changes, protecting engineering access, verifying settings against approved files and monitoring for unexpected changes.
+      implementation_considerations:
+        - Maintain approved settings files under version control
+        - Restrict and log remote and local engineering access to relays
+        - Compare in-service settings with approved files after maintenance
+        - Investigate misoperations for possible cyber causes as well as technical ones
+      roles:
+        - Protection and control engineering
+        - Field technicians
+        - OT security
+      evidence:
+        - Settings records and comparison results
+        - Maintenance and testing records
+        - Misoperation analyses
+      verification:
+        - Sample relays and verify in-service settings against approved files
+      standards:
+        - NERC PRC standards (protection and control)
+        - NERC CIP-010 (configuration change management)
+        - IEC 61850 and IEC 62351
+      limitations: Older electromechanical and early digital relays may not support modern security features.
+      ot_safety_note: Changes to protection settings must be engineered, peer reviewed and tested; errors can cause equipment damage or outages.
+    sources: [nerc-standards, nerc-cip, iec-61850, iec-62351]
+    related:
+      - control:configuration-management
+      - control:time-source-resilience
+      - safety:protection-and-control
+      - technology:protective-relays
+      - technology:substation-automation
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:nerc-cip"
+    last_verified: 2026-12-19
+
+  - slug: manual-operations-readiness
+    name: Manual operations readiness
+    category: Operational safety integration
+    summary: Being prepared to operate grid, plant or pipeline systems safely with reduced automation or without SCADA visibility if control systems are lost or untrustworthy.
+    details:
+      csf_function: Recover
+      objective: Maintain safe, reliable operation during loss of control systems.
+      threats_addressed: [ransomware, industrial-malware, cyber-physical, service-disruption, state-sponsored-prepositioning]
+      description: Investigations of the 2015 and 2016 Ukraine grid attacks reported that operators restored power by manually operating substations. Readiness includes procedures, trained staff, field communications and the ability to dispatch crews. TSA directives require covered pipeline operators to plan to continue operating if IT is compromised, and NERC EOP-008 requires planning for loss of control center functionality.
+      implementation_considerations:
+        - Document manual operating procedures for critical functions
+        - Train and drill staff in manual operations
+        - Maintain field communications independent of primary networks
+        - Know which sites must be staffed and how quickly
+      roles:
+        - Operations leadership
+        - Field crews
+        - Control room operators
+      evidence:
+        - Manual operating procedures
+        - Drill records
+      verification:
+        - Exercise manual operation scenarios
+      standards:
+        - NERC EOP-008 (loss of control center functionality)
+        - TSA pipeline security directives
+        - NIST SP 800-82 Rev. 3
+      limitations: Manual operation is slower and less precise; it may support only reduced service.
+      ot_safety_note: Manual operations must follow established procedures and worker safety rules.
+    sources: [cisa-ukraine-2016, tsa-pipeline, nerc-standards, nist-sp-800-82r3]
+    related:
+      - control:it-ot-separation
+      - control:business-continuity
+      - incident:ukraine-grid-attacks-2015-2016
+      - safety:control-room-management
+      - "GUIDED_BY regulation:nerc-reliability-standards"
+      - "GUIDED_BY regulation:tsa-pipeline-security-directives"
+    last_verified: 2026-12-19
+
+  - slug: substation-physical-protection
+    name: Substation physical protection
+    category: Operational safety integration
+    summary: Physical security measures that protect critical substations and control centers from intrusion, vandalism and attack, combined with plans to restore service if damage occurs.
+    details:
+      csf_function: Protect
+      objective: Deter, detect, delay and respond to physical threats to grid assets, and limit the consequences.
+      threats_addressed: [physical-attacks-on-grid-assets, cyber-physical, insider-threats]
+      description: Physical attacks on substations have caused outages and equipment damage. NERC CIP-014 requires certain transmission owners to perform risk assessments to identify critical transmission stations and substations, and to develop and implement physical security plans. NERC CIP-006 addresses physical security of BES Cyber Systems. Measures include barriers, surveillance, intrusion detection, coordination with law enforcement and spare equipment strategies.
+      implementation_considerations:
+        - Use risk assessments to prioritise sites
+        - Combine deterrence, detection, delay and response
+        - Plan for rapid replacement of critical equipment such as transformers
+        - Coordinate with local law enforcement
+      roles:
+        - Physical security lead
+        - Transmission operations
+        - Field engineering
+      evidence:
+        - Risk assessments and security plans
+        - Inspection and testing records
+      verification:
+        - Test intrusion detection and response times
+      standards:
+        - NERC CIP-014 (physical security)
+        - NERC CIP-006 (physical security of BES Cyber Systems)
+      limitations: Physical protection cannot eliminate all risk; long, exposed lines and many sites remain difficult to protect.
+      ot_safety_note: Security staff and responders entering substations must follow electrical safety rules and be escorted by qualified personnel.
+    sources: [nerc-cip, ferc-metcalf, doe-moore-county]
+    related:
+      - guidance:perimeter-and-substation-protection
+      - guidance:spare-equipment-security
+      - threat:physical-attacks-on-grid-assets
+      - incident:metcalf-substation-attack-2013
+      - incident:moore-county-substation-attacks-2022
+      - facility:transmission-substation
+      - "GUIDED_BY regulation:nerc-cip-014"
+    last_verified: 2026-12-19
