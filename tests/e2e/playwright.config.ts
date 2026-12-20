@@ -21,7 +21,10 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"], ...launch, ...(process.env.CI ? {} : { channel: "chrome" }) }, testMatch: /mobile\.spec\.ts/ },
   ],
   webServer: [
-    { command: "uv run atlas serve", url: "http://127.0.0.1:8000/api/health", reuseExistingServer: true, cwd: "../..", timeout: 120_000 },
+    // Every request reaches the API from the one Next server, so three parallel browsers share a single per-IP bucket.
+    // The default (240/min) is sized for one person's browsing, not a test suite; raise it for the API this config starts.
+    { command: "uv run atlas serve", url: "http://127.0.0.1:8000/api/health", reuseExistingServer: true, cwd: "../..", timeout: 120_000,
+      env: { ATLAS_RATE_LIMIT_PER_MINUTE: process.env.ATLAS_RATE_LIMIT_PER_MINUTE ?? "6000" } },
     { command: "pnpm dev:web", url: baseURL, reuseExistingServer: true, cwd: "../..", timeout: 180_000 },
   ],
 });
